@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Prime Fragrances -- Oud</title>
+<meta name="description" content="متجر بخور العود الكمبودي الهندي الأصلي -- Prime Fragrances. توصيل لجميع ولايات سلطنة عُمان.">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#c9963f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prime Oud">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230d0806'/%3E%3Ccircle cx='90' cy='90' r='70' fill='none' stroke='%23c9963f' stroke-width='7'/%3E%3Ctext x='90' y='112' font-family='serif' font-size='74' font-weight='bold' text-anchor='middle' fill='%23e8c07a'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#0d0806;--card:#1a110b;--card2:#24160e;--line:#332216;--line2:#4e3623;
+  --ink:#f2e8d5;--mute:#a89478;--gold:#c9963f;--gold2:#e8c07a;--gold3:#f5d9a0;
+  --ok:#8fae6a;--bad:#d9806a;--red:#e5484d;--r:18px;--maxw:420px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+:root[data-theme="light"]{
+  --bg:#f6eedd;--card:#fbf6ea;--card2:#efe3cb;--line:#dfd0b4;--line2:#c2aa80;
+  --ink:#2b1a10;--mute:#6d5a45;--gold:#8a5a14;--gold2:#6e450c;--gold3:#5a3708;
+  --ok:#4f6a2b;--bad:#a8432c;
+  --shadow:0 10px 28px rgba(43,26,16,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);font:15px/1.65 Tajawal,Tahoma,sans-serif;
+  padding:env(safe-area-inset-top,0px) 0 calc(84px + env(safe-area-inset-bottom,0px));
+  min-height:100vh;transition:background .3s,color .3s;overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:Amiri,serif;line-height:1.3}
+button,input,select,textarea{font:inherit;color:inherit;font-size:15px}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 14px}
+
+/* Broadcast Bar */
+.broadcast-bar{
+  background:linear-gradient(90deg,#b88628,#d4a135,#c9963f);
+  color:#fff;text-align:center;padding:6px 12px;font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.35;
+}
+.pwa-bar{background:var(--card2);border-bottom:1px solid var(--gold);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.pwa-bar span{color:var(--gold3)}
+.pwa-bar .cta{width:auto;min-height:0;padding:6px 12px;font-size:12px}
+
+/* Simplified Sticky Header */
+.top{position:sticky;top:0;z-index:25;background:rgba(13,8,6,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+:root[data-theme="light"] .top{background:rgba(246,238,221,.92)}
+.top .wrap{display:flex;align-items:center;gap:8px;height:56px}
+.logo{font-family:Amiri,serif;font-size:19px;font-weight:700;color:var(--gold2);flex:1;display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none}
+.icon-btn{
+  position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--gold2);display:grid;place-items:center;cursor:pointer;font-size:15px;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--gold)}
+.badge{position:absolute;top:-4px;inset-inline-start:-4px;background:var(--gold);color:var(--bg);font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+#ordBadge{background:var(--red);color:#fff;box-shadow:0 2px 6px rgba(229,72,77,.5)}
+
+/* Clean Dropdown Menu */
+.menu-drop{
+  position:fixed;top:60px;inset-inline-end:14px;z-index:35;background:var(--card);
+  border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow);padding:8px;min-width:190px;display:grid;gap:4px;
+  animation:fadeIn .18s ease both;
+}
+.menu-drop button,.menu-drop a{
+  width:100%;background:none;border:0;border-radius:10px;padding:10px 12px;text-align:start;
+  display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);cursor:pointer;text-decoration:none;
+}
+.menu-drop button:hover,.menu-drop a:hover{background:var(--card2);color:var(--gold2)}
+
+/* Integrated Hero Product Card (Above the Fold) */
+.hero-card{
+  margin-top:14px;background:var(--card);border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid rgba(201,150,63,.22);
+}
+.hero-img-wrap{position:relative;width:100%;aspect-ratio:1/1;background:#090503;overflow:hidden}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover;cursor:pointer;transition:transform .4s ease}
+.hero-overlay{
+  position:absolute;inset-inline:0;bottom:0;padding:36px 16px 14px;
+  background:linear-gradient(to top,rgba(13,8,6,.96) 20%,rgba(13,8,6,.55) 65%,transparent);
+}
+.hero-overlay h1{font-size:25px;color:var(--gold3);margin-bottom:2px}
+.hero-overlay p{font-size:13px;color:rgba(242,232,213,.82);line-height:1.45}
+.hero-thumbs{display:flex;gap:8px;padding:10px 14px 0}
+.hero-thumbs button{width:54px;height:54px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#000;cursor:pointer}
+.hero-thumbs button.on{border-color:var(--gold)}
+.hero-thumbs img{width:100%;height:100%;object-fit:cover}
+.hero-body{padding:12px 14px 16px}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.price{font-family:Amiri,serif;font-size:28px;color:var(--gold3);line-height:1}
+.price small{font:12px Tajawal,sans-serif;color:var(--mute);margin-inline-start:4px}
+.status-chips{display:flex;align-items:center;gap:6px;font-size:11px}
+.chip{padding:3px 9px;border-radius:20px;background:var(--card2);color:var(--gold2);font-weight:700}
+.chip.ok{background:rgba(143,174,106,.16);color:var(--ok)}
+.chip.bad{background:rgba(217,128,106,.18);color:var(--bad)}
+
+/* Quick Qty Selector on Hero */
+.quick-qty{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 12px}
+.quick-qty button{
+  position:relative;background:var(--card2);border:1px solid var(--line);border-radius:12px;
+  padding:9px 4px;cursor:pointer;font-size:14px;font-weight:700;color:var(--gold2);transition:.18s;
+}
+.quick-qty button.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.quick-qty button small{display:block;font-size:10px;font-weight:500;opacity:.88;margin-top:1px}
+.quick-qty button.best{border-color:rgba(201,150,63,.6)}
+.quick-qty button.best::before{
+  content:"الأوفر";position:absolute;top:-8px;left:50%;transform:translateX(-50%);
+  background:var(--gold);color:var(--bg);font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px;white-space:nowrap;
+}
+.hero-actions{display:flex;gap:8px;align-items:center}
+
+/* Buttons */
+.cta{
+  background:var(--gold);color:var(--bg);border:0;border-radius:40px;padding:13px 20px;font-weight:700;
+  cursor:pointer;font-size:15px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  text-decoration:none;transition:.2s;min-height:48px;
+}
+.cta:hover{background:var(--gold2)}
+.cta.ghost{background:none;border:1px solid var(--line2);color:var(--gold2)}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.pill{
+  background:none;border:1px solid var(--line);border-radius:30px;padding:6px 12px;cursor:pointer;
+  color:var(--gold2);font-size:12px;white-space:nowrap;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;gap:4px;
+}
+.pill.on{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}
+
+/* Last Order Card */
+.last-ord-card{
+  margin-top:12px;background:var(--card);border-radius:14px;padding:11px 13px;
+  display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);border:1px dashed rgba(201,150,63,.45);
+}
+.last-ord-card .lo-txt{flex:1;font-size:12px;line-height:1.4}
+.last-ord-card .lo-txt b{color:var(--gold3);display:block}
+.last-ord-card .cta{width:auto;min-height:0;padding:8px 14px;font-size:12px}
+
+/* Sections (Restructured Order for High Trust) */
+.sec{font-size:21px;color:var(--gold2);margin:26px 0 4px}
+.sub{color:var(--mute);font-size:13px;margin-bottom:10px}
+.reviews-box{background:var(--card);border-radius:var(--r);padding:12px;display:grid;gap:8px;box-shadow:var(--shadow)}
+.rv-item{padding:11px 12px;border-radius:12px;background:var(--card2);animation:fadeIn .35s both}
+.rv-item.buyer{border-inline-start:3px solid var(--ok);background:rgba(143,174,106,.07)}
+.rv-item.buyer .rv-name{color:var(--ok);font-weight:700}
+.rv-name{color:var(--gold2);font-weight:700;font-size:13px}
+.rv-stars{color:var(--gold);font-size:13px;letter-spacing:2px}
+.rv-text{color:var(--mute);font-size:13px;margin-top:2px}
+
+.perks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.perk{background:var(--card);border-radius:14px;padding:12px 10px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.perk b{color:var(--gold2);font-size:13px;display:block;margin-top:2px}
+.perk span{color:var(--mute);font-size:11px}
+
+details{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+summary{cursor:pointer;color:var(--gold2);font-size:14px;font-weight:500}
+details p{margin-top:6px;color:var(--mute);font-size:13px}
+.use-card{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:10px}
+.use-card ul{list-style:none;display:grid;gap:6px;font-size:13px;color:var(--ink)}
+.note{margin-top:10px;padding:9px 12px;border-inline-start:3px solid var(--bad);background:rgba(217,128,106,.08);border-radius:8px;font-size:12px;color:var(--mute)}
+
+/* Bottom Sheet (2-Step Fast Order) */
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.68);opacity:0;pointer-events:none;transition:.25s}
+.overlay.open{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:45;max-width:var(--maxw);margin:0 auto;
+  background:var(--card);border-top:1px solid rgba(201,150,63,.4);border-radius:22px 22px 0 0;
+  max-height:90vh;display:flex;flex-direction:column;transform:translateY(105%);transition:.28s cubic-bezier(.22,.8,.36,1);
+  box-shadow:0 -12px 36px rgba(0,0,0,.55);
+}
+.sheet.open{transform:translateY(0)}
+.sheet-handle{width:40px;height:4px;border-radius:4px;background:var(--line2);margin:10px auto 4px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 10px;border-bottom:1px solid var(--line)}
+.sheet-body{padding:14px 16px;overflow:auto;flex:1}
+.sheet-foot{padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card2)}
+
+.stepper{display:flex;gap:6px;background:var(--card2);border-radius:30px;padding:4px;margin-bottom:14px}
+.stepper button{flex:1;background:none;border:0;padding:8px 4px;cursor:pointer;color:var(--mute);font-size:13px;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:6px}
+.stepper button .num{width:20px;height:20px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:11px;font-weight:700}
+.stepper button.on{background:var(--gold);color:var(--bg);font-weight:700}
+.stepper button.on .num{background:var(--bg);color:var(--gold);border-color:var(--bg)}
+.stepper button.done{color:var(--ok)}
+.stepper button.done .num{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+
+.qty{display:flex;align-items:center;gap:12px;background:var(--card2);border-radius:14px;padding:8px 12px;margin-bottom:10px}
+.qty span{flex:1;color:var(--mute);font-size:14px}
+.qty button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--gold);background:none;color:var(--gold);font-size:22px;font-weight:700;cursor:pointer;display:grid;place-items:center}
+.qty output{min-width:34px;text-align:center;font-size:20px;font-weight:700;color:var(--gold3)}
+.freebar{background:var(--card2);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.freebar .fb-text{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;margin-bottom:5px}
+.freebar .fb-track{height:8px;background:var(--bg);border-radius:8px;overflow:hidden}
+.freebar .fb-fill{height:100%;width:0;background:linear-gradient(90deg,var(--bad),var(--gold));transition:width .35s}
+.freebar.done .fb-fill{background:var(--ok)}
+
+label{display:grid;gap:3px;font-size:13px;color:var(--mute);margin-bottom:10px}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--ink);font-size:15px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.req::after{content:" *";color:var(--bad)}
+.chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.phone-wrap{display:flex;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.phone-wrap span{padding:0 10px;color:var(--gold2);font-size:13px;border-inline-end:1px solid var(--line)}
+.phone-wrap input{border:0;border-radius:0;background:none}
+.coupon-row{display:flex;gap:8px;margin:10px 0}
+.coupon-row input{flex:1}
+.coupon-row button{padding:0 16px;border-radius:12px;border:1px solid var(--gold);background:none;color:var(--gold2);font-weight:700;cursor:pointer}
+.coupon-row .rm-coupon{border-color:var(--bad);color:var(--bad);padding:0 12px}
+.sum{background:var(--card2);border-radius:14px;padding:10px 14px;margin:10px 0}
+.sum div{display:flex;justify-content:space-between;padding:4px 0;font-size:13px;color:var(--mute)}
+.sum dd{color:var(--ink);font-weight:500}
+.sum .discount dd{color:var(--ok)}
+.sum .tt{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-size:17px;font-weight:700;color:var(--gold3)}
+.sum .tt dd{color:var(--gold3);font-family:Amiri,serif}
+
+/* Gift Card Designer */
+.gift{border:1px dashed rgba(201,150,63,.55);border-radius:14px;padding:12px;margin:10px 0;background:rgba(201,150,63,.04)}
+.gift-themes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.gift-themes button{padding:8px 4px;border-radius:10px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font-size:11px;font-weight:700;cursor:pointer}
+.gift-themes button.on{border-color:var(--gold);background:rgba(201,150,63,.16);color:var(--gold3)}
+.gcard{border-radius:14px;padding:16px;text-align:center;margin:8px 0;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.gcard .gc-brand{font-family:Amiri,serif;font-size:12px;letter-spacing:1.2px;opacity:.85;margin-bottom:4px}
+.gcard .gc-to{font-family:Amiri,serif;font-size:17px;font-weight:700;margin-bottom:6px}
+.gcard .gc-msg{font-size:13px;line-height:1.7;white-space:pre-wrap;min-height:36px}
+.gcard .gc-from{font-family:Amiri,serif;font-size:13px;font-weight:700;margin-top:8px;opacity:.92}
+.gcard.t-royal{background:linear-gradient(145deg,#180e08,#2a180d 55%,#120a05);border:2px solid #c9963f;color:#f5d9a0}
+.gcard.t-emerald{background:linear-gradient(145deg,#091c15,#123326 55%,#07140f);border:2px solid #59a880;color:#e6f6ee}
+.gcard.t-cream{background:linear-gradient(145deg,#fbf6ea,#efe2c6 55%,#f6ecd4);border:2px solid #b88b3a;color:#2b1a10}
+
+.nav{display:flex;gap:8px;margin-top:8px}
+.err-msg{background:rgba(217,128,106,.12);border:1px solid var(--bad);color:var(--bad);border-radius:10px;padding:9px 12px;font-size:13px;margin-bottom:10px;text-align:center}
+.ok-msg{background:rgba(143,174,106,.12);border:1px solid var(--ok);color:var(--ok);border-radius:10px;padding:8px 12px;font-size:12px;margin-bottom:10px;text-align:center}
+
+/* Drawer (Cart) */
+.drawer{position:fixed;top:0;bottom:0;right:0;width:100vw;max-width:420px;z-index:46;background:var(--card);border-left:1px solid var(--line);transform:translateX(100%);transition:.28s;display:flex;flex-direction:column}
+.drawer.open{transform:translateX(0)}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.d-body{flex:1;overflow:auto;padding:12px 16px;display:grid;gap:10px;align-content:start}
+.d-foot{padding:14px 16px;border-top:1px solid var(--line);background:var(--card2)}
+.cart-item{display:grid;grid-template-columns:54px 1fr auto;gap:10px;background:var(--card2);border-radius:12px;padding:10px;align-items:center}
+.cart-item img{width:54px;height:54px;object-fit:cover;border-radius:8px}
+.cart-item h4{font-size:14px;color:var(--gold2);font-family:Tajawal,sans-serif}
+.cart-item small{font-size:12px;color:var(--mute)}
+.cart-item .controls{display:flex;align-items:center;gap:6px}
+.cart-item .controls button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);background:none;color:var(--gold2);cursor:pointer;font-size:15px}
+.cart-empty{text-align:center;color:var(--mute);padding:40px 0}
+
+/* Sticky Bottom Bar with Circular WhatsApp Icon */
+.sticky-cta{
+  position:fixed;bottom:0;left:0;right:0;z-index:24;background:rgba(13,8,6,.94);
+  border-top:1px solid var(--line);backdrop-filter:blur(10px);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+  transition:transform .25s ease,opacity .25s ease;
+}
+:root[data-theme="light"] .sticky-cta{background:rgba(246,238,221,.95)}
+.sticky-cta.hide{transform:translateY(110%);opacity:0;pointer-events:none}
+.sticky-cta .wrap{display:flex;align-items:center;gap:10px;padding:0}
+.wa-circle{
+  width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#25a244;color:#fff;
+  display:grid;place-items:center;text-decoration:none;font-size:20px;box-shadow:0 4px 12px rgba(37,162,68,.35);
+}
+.sticky-cta .sc-info{flex:0 0 auto;line-height:1.2}
+.sticky-cta .sc-info small{display:block;font-size:11px;color:var(--mute)}
+.sticky-cta .sc-info b{font-family:Amiri,serif;font-size:18px;color:var(--gold3)}
+.sticky-cta .cta{flex:1;min-height:46px;padding:10px 16px;font-size:15px}
+
+/* Modals & Lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:#000e;display:grid;place-items:center;padding:50px 12px 12px}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+.lb .pill{position:fixed;top:14px;right:14px}
+.modal{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:16px}
+.modal-box{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:18px;max-width:360px;width:100%;max-height:90vh;overflow:auto;box-shadow:var(--shadow)}
+.modal-box h3{color:var(--gold2);margin-bottom:8px;font-size:20px;text-align:center}
+.star-picker{display:flex;justify-content:center;gap:8px;font-size:32px;margin:10px 0;cursor:pointer}
+.star-picker span{color:var(--line2)}.star-picker span.on{color:var(--gold)}
+.oc{border-radius:12px;padding:11px;margin:8px 0;background:var(--card2);font-size:13px}
+.oc-acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tl{display:flex;margin:10px 0 4px}
+.tl .st{flex:1;text-align:center;font-size:10px;color:var(--mute)}
+.tl .st i{display:block;width:15px;height:15px;border-radius:50%;border:2px solid var(--line2);margin:0 auto 4px;background:var(--bg)}
+.tl .st.on{color:var(--gold2)}.tl .st.on i{background:var(--gold);border-color:var(--gold)}
+.ord-nav{display:flex;align-items:center;gap:6px;margin:8px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.ord-nav .pill{flex:1;justify-content:center;padding:7px 8px;font-size:12px}
+.ord-nav .nb{background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:0 6px;border-radius:10px}
+.nt{display:flex;gap:8px;align-items:flex-start;border-radius:10px;padding:9px;margin:6px 0;font-size:12px;background:var(--card2)}
+.nt .dot{width:8px;height:8px;border-radius:50%;background:transparent;margin-top:6px;flex:none}
+.nt.un{border:1px solid var(--red)}.nt.un .dot{background:var(--red)}
+.nt-sec-t{font-size:11px;color:var(--mute);margin:10px 0 4px;font-weight:700}
+.auth-tabs{display:flex;gap:6px;margin:8px 0 12px}
+.auth-tabs .pill{flex:1;justify-content:center;padding:8px}
+footer{border-top:1px solid var(--line);padding:20px 0 10px;text-align:center;color:var(--mute);font-size:11px;margin-top:24px}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--bg);padding:10px 18px;border-radius:30px;font-weight:700;z-index:70;font-size:13px;text-align:center;max-width:90vw;box-shadow:0 4px 16px #0009}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.step-anim{animation:fadeIn .22s ease both}
+</style>
+</head>
+<body>
+
+<div class="broadcast-bar" id="broadcastBar" hidden>📢 <span id="broadcastText"></span></div>
+<div class="pwa-bar" id="pwaBar" hidden>
+  <span id="pwaText">📲 ثبّت متجر Prime Oud كتطبيق على هاتفك</span>
+  <div style="display:flex;gap:4px">
+    <button class="cta" id="pwaInstallBtn" type="button">تثبيت</button>
+    <button class="pill" id="pwaDismissBtn" type="button">✕</button>
+  </div>
+</div>
+
+<!-- Simplified Header: Logo + Orders + Cart + Menu -->
+<header class="top">
+  <div class="wrap">
+    <span class="logo" id="logoBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C7 2 3 6 3 11c0 5 4 9 9 11 5-2 9-6 9-11 0-5-4-9-9-9z"/><path d="M12 7v10M8 10l4 3 4-3"/></svg>
+      Prime Oud
+    </span>
+    <button class="icon-btn" id="ordBtn" title="طلباتي">📦<span class="badge" id="ordBadge" hidden>0</span></button>
+    <button class="icon-btn" id="cartBtn" title="السلة">🛒<span class="badge" id="cartBadge" hidden>0</span></button>
+    <button class="icon-btn" id="menuBtn" title="القائمة">☰</button>
+  </div>
+</header>
+
+<div class="menu-drop" id="menuDrop" hidden>
+  <button type="button" id="mAcc">👤 <span id="mAccTxt">حسابي (اختياري)</span></button>
+  <button type="button" id="mTheme">🌙 <span id="mThemeTxt">تبديل المظهر</span></button>
+  <button type="button" id="mLang">🌐 <span id="mLangTxt">English</span></button>
+  <a id="mWa" target="_blank" rel="noopener">💬 <span id="mWaTxt">تواصل عبر واتساب</span></a>
+</div>
+
+<main class="wrap">
+  <!-- Above-the-Fold Unified Hero Product Card -->
+  <section class="hero-card" id="mainPk">
+    <div class="hero-img-wrap">
+      <img id="prodImg" alt="Oudh Cambodi">
+      <div class="hero-overlay">
+        <h1 id="h1"></h1>
+        <p id="hp"></p>
+      </div>
+    </div>
+    <div class="hero-thumbs" id="galleryThumbs"></div>
+    <div class="hero-body">
+      <div class="meta-row">
+        <div class="price" id="prodPrice"></div>
+        <div class="status-chips">
+          <span class="chip" id="ratingChip">4.9 ★</span>
+          <span class="chip ok" id="stockChip">متوفر</span>
+        </div>
+      </div>
+      <div class="quick-qty" id="heroQty">
+        <button type="button" data-hq="1">1<small>حبة</small></button>
+        <button type="button" data-hq="3">3<small>حبات</small></button>
+        <button type="button" data-hq="5">5<small>حبات</small></button>
+        <button type="button" data-hq="10" class="best">10<small>شحن مجاني</small></button>
+      </div>
+      <div class="hero-actions">
+        <button class="cta" id="startOrder"></button>
+      </div>
+    </div>
+  </section>
+
+  <div id="lastOrdSlot"></div>
+
+  <!-- Social Proof FIRST (Directly after Product) -->
+  <section>
+    <h2 class="sec" id="secReviews"></h2>
+    <p class="sub" id="subReviews"></p>
+    <div class="reviews-box" id="reviewsBox"></div>
+    <button class="cta ghost" id="addReviewBtn" style="margin-top:10px">أضف تقييمك</button>
+  </section>
+
+  <!-- Why Prime Oud -->
+  <section>
+    <h2 class="sec" id="secWhy"></h2>
+    <div class="perks" id="perks"></div>
+  </section>
+
+  <!-- Compact Usage & Safety -->
+  <section>
+    <h2 class="sec" id="secUse"></h2>
+    <div class="use-card">
+      <ul id="uses"></ul>
+      <div class="note" id="safe"></div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section>
+    <h2 class="sec" id="secFaq"></h2>
+    <div id="faq"></div>
+  </section>
+
+  <footer>Prime Fragrances · Oudh Cambodi</footer>
+</main>
+
+<!-- Bottom Bar with Compact Circular WhatsApp Icon -->
+<div class="sticky-cta" id="stickyBar">
+  <div class="wrap">
+    <a class="wa-circle" id="waCircle" target="_blank" rel="noopener" title="واتساب">💬</a>
+    <div class="sc-info">
+      <small id="scLbl">الإجمالي</small>
+      <b id="scVal">1.500 ر.ع</b>
+    </div>
+    <button class="cta" id="scBtn" type="button">اطلب الآن</button>
+  </div>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- 2-Step Order Bottom Sheet -->
+<aside class="sheet" id="orderSheet" aria-label="إتمام الطلب">
+  <div class="sheet-handle"></div>
+  <div class="sheet-head">
+    <h3 id="sheetTitle" style="font-size:19px;color:var(--gold2)">إتمام الطلب</h3>
+    <button class="pill" id="sheetClose" type="button">✕</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+  <div class="sheet-foot" id="sheetFoot"></div>
+</aside>
+
+<!-- Cart Drawer -->
+<aside class="drawer" id="drawer">
+  <div class="d-head">
+    <h3 style="font-size:18px;color:var(--gold2)" id="cartTitle">سلة التسوق</h3>
+    <button class="pill" id="drawerClose" type="button">✕</button>
+  </div>
+  <div class="d-body" id="dBody"></div>
+  <div class="d-foot" id="dFoot"></div>
+</aside>
+
+<div class="lb" id="lb" hidden><button class="pill" id="lbx" type="button">✕</button><img id="lbi" alt=""></div>
+
+<!-- Optional Account Modal -->
+<div class="modal" id="accModal" hidden>
+  <div class="modal-box">
+    <h3 id="accTitle">👤 حسابي</h3>
+    <div id="accBody"></div>
+    <button class="pill" id="accClose" type="button" style="width:100%;justify-content:center;margin-top:10px">إغلاق</button>
+  </div>
+</div>
+
+<!-- Review Modal -->
+<div class="modal" id="reviewModal" hidden>
+  <div class="modal-box" style="text-align:center">
+    <h3 id="rvTitle">قيّم تجربتك</h3>
+    <p style="color:var(--mute);font-size:12px" id="rvSub">رأيك يهمنا ويساعد الآخرين</p>
+    <input id="reviewName" placeholder="الاسم *" autocomplete="name" style="margin:6px 0">
+    <div class="star-picker" id="starPicker">
+      <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+    </div>
+    <textarea id="reviewText" rows="3" placeholder="اكتب رأيك هنا..." style="margin:6px 0"></textarea>
+    <button class="cta" id="submitReview" type="button">إرسال التقييم</button>
+    <button class="pill" id="closeReview" type="button" style="margin-top:8px">إغلاق</button>
+  </div>
+</div>
+
+<!-- My Orders Modal -->
+<div class="modal" id="ordersModal" hidden>
+  <div class="modal-box">
+    <h3 id="ordT"></h3>
+    <div id="ordNote"></div>
+    <div id="ordList"></div>
+    <div id="ordFind"></div>
+    <button class="pill" id="ordX" type="button" style="margin-top:8px;width:100%;justify-content:center"></button>
+  </div>
+</div>
+
+<script type="application/json" id="pfdb">{"phone":"96895573743","price":1.5,"freeMin":10,"dlv":2,"stock":50,"freeWil":"بدبد","coupons":{"CR7":{"pct":10,"labelAr":"خصم خاص","labelEn":"Special discount"}},"reviews":[],"trk":{},"cloud":{"pub":"6b238c7c26847e55ce5f7c81","key":""}}</script>
+<script>
+"use strict";
+const WORKER_URL = "https://snowy-shadow-1a0f.3zzeezb.workers.dev";
+const DB = JSON.parse(document.getElementById("pfdb").textContent);
+let PHONE = DB.phone, PRICE = DB.price, FREE_MIN = DB.freeMin, DELIVERY_COST = DB.dlv, STOCK = DB.stock;
+let COUPONS = DB.coupons || {}, FREE_WILAYAT = DB.freeWil || "", PAUSED = false;
+
+try{
+  const cc = JSON.parse(localStorage.getItem("pf_cfg_cache") || "null");
+  if(cc){
+    if(cc.phone) PHONE = cc.phone;
+    if(typeof cc.price === "number") PRICE = cc.price;
+    if(typeof cc.freeMin === "number") FREE_MIN = cc.freeMin;
+    if(typeof cc.dlv === "number") DELIVERY_COST = cc.dlv;
+    if(typeof cc.stock === "number") STOCK = cc.stock;
+    if(typeof cc.freeWil === "string") FREE_WILAYAT = cc.freeWil;
+    if(typeof cc.paused === "boolean") PAUSED = cc.paused;
+    if(cc.coupons) COUPONS = cc.coupons;
+    if(typeof cc.broadcast === "string") DB.broadcast = cc.broadcast;
+    if(cc.ak && DB.cloud) DB.cloud.key = cc.ak;
+  }
+}catch(e){}
+
+const STATUS_KEYS = ["new","confirmed","processing","shipped","delivered","cancelled"];
+const STATUSES_AR = ["جديد","تم التأكيد","قيد التجهيز","خرج للتوصيل","تم التسليم","ملغي"];
+const STATUSES_EN = ["New","Confirmed","Preparing","Out for delivery","Delivered","Cancelled"];
+const CUST_AR = ["تم استلام طلبك وبانتظار التأكيد","تم تأكيد طلبك ✅","طلبك قيد التجهيز 📦","طلبك في الطريق إليك 🚚","تم تسليم طلبك، نتمنى لك تجربة رائعة 🌿","تم إلغاء الطلب"];
+const CUST_EN = ["We received your order, awaiting confirmation","Your order is confirmed ✅","Your order is being prepared 📦","Your order is on its way 🚚","Delivered. Enjoy! 🌿","Order cancelled"];
+const FLOW = ["new","confirmed","processing","shipped","delivered"];
+const FINAL = ["delivered","cancelled"];
+
+const GOVS = [
+  {a:"محافظة مسقط", e:"Muscat", w:[["مسقط","Muscat"],["مطرح","Muttrah"],["بوشر","Bawshar"],["السيب","Seeb"],["العامرات","Al Amerat"],["قريات","Quriyat"]]},
+  {a:"محافظة ظفار", e:"Dhofar", w:[["صلالة","Salalah"],["طاقة","Taqah"],["مرباط","Mirbat"],["سدح","Sadah"],["شليم وجزر الحلانيات","Shalim"],["المزيونة","Al Mazyunah"],["مقشن","Muqshin"],["رخيوت","Rakhyut"],["ضلكوت","Dhalkut"],["ثمريت","Thumrait"]]},
+  {a:"محافظة مسندم", e:"Musandam", w:[["خصب","Khasab"],["بخا","Bukha"],["دبا","Dibba"],["مدحاء","Madha"]]},
+  {a:"محافظة البريمي", e:"Al Buraimi", w:[["البريمي","Al Buraimi"],["محضة","Mahdah"],["السنينة","As Sunaynah"]]},
+  {a:"محافظة الداخلية", e:"Ad Dakhiliyah", w:[["نزوى","Nizwa"],["سمائل","Samail"],["بدبد","Bidbid"],["بهلاء","Bahla"],["الحمراء","Al Hamra"],["منح","Manah"],["إزكي","Izki"],["أدم","Adam"],["الجبل الأخضر","Jabal Akhdar"]]},
+  {a:"محافظة شمال الباطنة", e:"Al Batinah North", w:[["صحار","Sohar"],["شناص","Shinas"],["لوى","Liwa"],["صحم","Saham"],["الخابورة","Al Khaburah"],["السويق","As Suwaiq"]]},
+  {a:"محافظة جنوب الباطنة", e:"Al Batinah South", w:[["الرستاق","Rustaq"],["العوابي","Al Awabi"],["نخل","Nakhal"],["وادي المعاول","Wadi Al Maawil"],["بركاء","Barka"],["المصنعة","Al Musannah"]]},
+  {a:"محافظة شمال الشرقية", e:"Ash Sharqiyah North", w:[["إبراء","Ibra"],["المضيبي","Al Mudhaibi"],["بدية","Bidiyah"],["القابل","Al Qabil"],["وادي بني خالد","Wadi Bani Khalid"],["دماء والطائيين","Dima Wa Al Tayeen"],["سناو","Sinaw"]]},
+  {a:"محافظة جنوب الشرقية", e:"Ash Sharqiyah South", w:[["صور","Sur"],["الكامل والوافي","Al Kamil"],["جعلان بني بو حسن","Jaalan Bani Bu Hassan"],["جعلان بني بو علي","Jaalan Bani Bu Ali"],["مصيرة","Masirah"]]},
+  {a:"محافظة الظاهرة", e:"Ad Dhahirah", w:[["عبري","Ibri"],["ضنك","Dhank"],["ينقل","Yanqul"]]},
+  {a:"محافظة الوسطى", e:"Al Wusta", w:[["هيما","Haima"],["محوت","Mahout"],["الدقم","Duqm"],["الجازر","Al Jazer"]]}
+];
+const wilOpts = sel => GOVS.map(g => `<optgroup label="${esc(isAr()?g.a:g.e)}">${g.w.map(([ar,en]) => `<option value="${esc(ar)}" ${sel===ar?"selected":""}>${isAr()?ar:en}</option>`).join("")}</optgroup>`).join("");
+
+// استبدل هذه الروابط بصور المنتج الحقيقية
+const PRODUCT_IMAGES = [
+  "https://via.placeholder.com/600x600/1a110b/e8c07a?text=Prime+Oud+1",
+  "https://via.placeholder.com/600x600/1a110b/e8c07a?text=Prime+Oud+2",
+  "https://via.placeholder.com/600x600/1a110b/e8c07a?text=Prime+Oud+3"
+];
+
+const I18N = {
+  ar:{
+    h1:"بخور العود الكمبودي الهندي",hp:"رائحة فاخرة وثبات طويل للمجالس والمناسبات والهدايا.",
+    prodName:"بخور عود كمبودي هندي",perPiece:"للحبة",orderNow:"اطلب الآن",addToCart:"أضف للسلة",
+    secReviews:"آراء العملاء",subReviews:"تقييمات حقيقية من عملائنا",secWhy:"لماذا Prime Oud؟",
+    secUse:"طريقة الاستخدام والسلامة",secFaq:"أسئلة شائعة",
+    use1:"• ضع قطعة صغيرة على الفحم المشتعل",use2:"• اتركها تتصاعد منها الرائحة بهدوء",use3:"• احفظ العود في علبة محكمة الإغلاق",
+    safe:"للسلامة: لا تترك البخور مشتعلاً دون مراقبة، وأبعده عن الأطفال والستائر.",
+    faq1:"هل العود أصلي؟",faq1a:"نعم، عود كمبودي هندي طبيعي 100%.",
+    faq2:"متى يصل الطلب؟",faq2a:"التوصيل غداً أو بعد غد بإذن الله.",
+    faq3:"هل التوصيل مجاني؟",faq3a:"مجاني عند شراء 10 حبات أو أكثر، أو للاستلام من ولاية بدبد.",
+    faq4:"كيف أدفع؟",faq4a:"عند التسليم أو دفع مسبق.",
+    cartTitle:"سلة التسوق",cartEmpty:"السلة فارغة",qty:"عدد الحبات",
+    name:"الاسم",phone:"رقم الهاتف",city:"المدينة / الولاية",address:"العنوان بالتفصيل",
+    gift:"🎁 هذه هدية لمن أحب",giftName:"اسم المُهدى إليه",giftPhone:"هاتف المُهدى إليه",
+    giftCity:"ولاية المُهدى إليه",giftAddr:"عنوان المُهدى إليه",hideSender:"إخفاء اسمي (بدون توقيع)",notes:"ملاحظات",
+    payMethod:"طريقة الدفع",payCOD:"عند التسليم",payPrepaid:"دفع مسبق",prev:"السابق",next:"التالي",
+    confirmSend:"تأكيد الطلب وإرساله",subtotal:"قيمة المنتج",discount:"خصم الكوبون",delivery:"التوصيل",free:"مجاني",total:"الإجمالي",
+    couponPh:"كود الخصم",apply:"تطبيق",couponOk:"تم تطبيق الخصم",couponBad:"كود غير صحيح",
+    couponBlockedBidbid:"كود الخصم غير متاح لولاية بدبد (التوصيل مجاني)",fillAll:"الرجاء تعبئة كافة الحقول المطلوبة.",
+    phoneErr:"رقم الهاتف يجب أن يكون 8 أرقام.",prepared:"تم تجهيز الطلب رقم",
+    rvTitle:"قيّم تجربتك",rvSub:"رأيك يهمنا ويساعد الآخرين",rvSubmit:"إرسال التقييم",
+    rvPickStars:"اختر عدد النجوم أولاً",rvWrite:"اكتب رأيك أولاً",rvNameReq:"الرجاء كتابة الاسم",rvThanks:"شكراً لتقييمك 🌿",
+    stockLow:"متبقي {n} حبات",stockOk:"متوفر",stockOut:"نفد المخزون",
+    freeShipDone:"🎉 حصلت على توصيل مجاني",freeShipNeed:"أضف {n} حبات للتوصيل المجاني",freeBidbid:"🎉 توصيل مجاني لولاية بدبد",
+    close:"إغلاق",selectWilayat:"-- اختر --",addReview:"أضف تقييمك",invoiceBtn:"📄 فاتورة PDF"
+  },
+  en:{
+    h1:"Cambodian-Indian Oud Incense",hp:"Luxury aroma with long-lasting sillage for majlis & gifts.",
+    prodName:"Cambodian-Indian oud incense",perPiece:"per piece",orderNow:"Order now",addToCart:"Add to cart",
+    secReviews:"Customer reviews",subReviews:"Real reviews from our buyers",secWhy:"Why Prime Oud?",
+    secUse:"How to use & safety",secFaq:"FAQ",
+    use1:"• Place a small piece on lit charcoal",use2:"• Let the fragrance rise gently",use3:"• Store airtight to preserve aroma",
+    safe:"Safety: keep burning incense away from children and curtains.",
+    faq1:"Is it authentic?",faq1a:"Yes, 100% natural oud.",
+    faq2:"Delivery time?",faq2a:"Tomorrow or the day after.",
+    faq3:"Free delivery?",faq3a:"From 10 pcs or Bidbid.",
+    faq4:"Payment?",faq4a:"Cash on delivery or prepaid.",
+    cartTitle:"Shopping cart",cartEmpty:"Cart is empty",qty:"Quantity",
+    name:"Name",phone:"Phone",city:"Wilayat",address:"Address",
+    gift:"🎁 This is a gift",giftName:"Recipient name",giftPhone:"Recipient phone",
+    giftCity:"Recipient wilayat",giftAddr:"Recipient address",hideSender:"Hide my name",notes:"Notes",
+    payMethod:"Payment method",payCOD:"Cash on delivery",payPrepaid:"Prepaid",prev:"Back",next:"Next",
+    confirmSend:"Confirm & send order",subtotal:"Subtotal",discount:"Discount",delivery:"Delivery",free:"Free",total:"Total",
+    couponPh:"Coupon code",apply:"Apply",couponOk:"Coupon applied",couponBad:"Invalid code",
+    couponBlockedBidbid:"Coupon not available for Bidbid (free delivery)",fillAll:"Please fill all required fields.",
+    phoneErr:"Phone must be 8 digits.",prepared:"Order prepared:",
+    rvTitle:"Rate your experience",rvSub:"Your opinion matters",rvSubmit:"Submit review",
+    rvPickStars:"Pick stars first",rvWrite:"Write review first",rvNameReq:"Enter your name",rvThanks:"Thank you 🌿",
+    stockLow:"Only {n} left",stockOk:"In stock",stockOut:"Out of stock",
+    freeShipDone:"🎉 Free delivery unlocked",freeShipNeed:"Add {n} more for free delivery",freeBidbid:"🎉 Free delivery for Bidbid",
+    close:"Close",selectWilayat:"-- Select --",addReview:"Add review",invoiceBtn:"📄 PDF Invoice"
+  }
+};
+
+let LANG = "ar"; try{ LANG = localStorage.getItem("pf_lang") || "ar"; }catch(e){}
+const isAr = () => LANG === "ar";
+const T = k => (I18N[LANG] && I18N[LANG][k]) || (I18N.ar[k] || k);
+const L2 = (a,e) => isAr() ? a : e;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Number(n || 0).toFixed(3) + (isAr() ? " ر.ع" : " OMR");
+const digits = v => String(v || "").replace(/\D/g, "");
+const fh = s => { let h = 2166136261; for(const c of String(s)){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
+const dtf = ts => { try{ return new Date(ts).toLocaleString(isAr() ? "ar-OM-u-nu-latn" : "en-GB", {dateStyle:"medium", timeStyle:"short"}); }catch(e){ return String(ts).slice(0,16); } };
+const stLabel = k => { const i = STATUS_KEYS.indexOf(k); return (isAr() ? STATUSES_AR : STATUSES_EN)[i < 0 ? 0 : i]; };
+const stCust = k => { const i = STATUS_KEYS.indexOf(k); return (isAr() ? CUST_AR : CUST_EN)[i < 0 ? 0 : i]; };
+
+function toast(m){
+  const d = document.createElement("div"); d.className = "toast"; d.textContent = m;
+  document.body.appendChild(d);
+  setTimeout(() => { d.style.opacity = "0"; setTimeout(() => d.remove(), 260); }, 2500);
+}
+function playChime(){
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    const c = new AC(), now = c.currentTime;
+    [{f:587.33,t:0,d:.55,v:.07},{f:880,t:.11,d:.7,v:.06},{f:1174.66,t:.22,d:.85,v:.04}].forEach(n => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(n.f, now + n.t);
+      g.gain.setValueAtTime(0.0001, now + n.t);
+      g.gain.exponentialRampToValueAtTime(n.v, now + n.t + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+      o.connect(g); g.connect(c.destination); o.start(now + n.t); o.stop(now + n.t + n.d + 0.05);
+    });
+  }catch(e){}
+}
+function inlineConfirm(b){
+  if(b.dataset.c === "1") return true;
+  b.dataset.c = "1"; const old = b.textContent; b.textContent = L2("تأكيد؟","Sure?");
+  setTimeout(() => { b.dataset.c = ""; b.textContent = old; }, 2500);
+  return false;
+}
+
+/* PWA */
+let deferredPrompt = null;
+if("serviceWorker" in navigator){
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"}).then(reg => { reg.update().catch(()=>{}); }).catch(()=>{});
+  });
+}
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); deferredPrompt = e;
+  try{ if(localStorage.getItem("pf_pwa_hide") !== "1") $("#pwaBar").hidden = false; }catch(err){ $("#pwaBar").hidden = false; }
+});
+$("#pwaInstallBtn").onclick = async () => {
+  if(deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $("#pwaBar").hidden = true; }
+  else toast(L2("على آيفون: اضغط مشاركة ⬆️ ثم إضافة إلى الشاشة الرئيسية","iOS: Tap Share ⬆️ then Add to Home Screen"));
+};
+$("#pwaDismissBtn").onclick = () => { $("#pwaBar").hidden = true; try{ localStorage.setItem("pf_pwa_hide","1"); }catch(e){} };
+
+/* State */
+let cart = []; try{ cart = JSON.parse(localStorage.getItem("pf_cart") || "[]"); }catch(e){}
+let qty = 1, sheetStep = 1, isGift = false, showGiftCard = false, coupon = null, couponPct = 0, currentMainImage = 0, reviewStars = 0;
+let reviews = [];
+try{
+  const rc = JSON.parse(localStorage.getItem("pf_cloud_rv_cache") || "[]");
+  const rm = JSON.parse(localStorage.getItem("pf_reviews") || "[]");
+  reviews = rm.concat(rc.filter(c => !rm.some(l => l.ts === c.ts && l.name === c.name))).sort((a,b) => (b.ts||0)-(a.ts||0));
+}catch(e){}
+let orderData = { name:"", phone:"", city:"", addr:"", giftName:"", giftPhone:"", giftCity:"", giftAddr:"", giftMsg:"", giftTheme:"royal", hideSender:false, pay:"COD", notes:"" };
+try{ Object.assign(orderData, JSON.parse(localStorage.getItem("pf_customer") || "{}")); }catch(e){}
+
+const saveCart = () => { try{ localStorage.setItem("pf_cart", JSON.stringify(cart)); }catch(e){} };
+const saveCustomer = () => { try{ localStorage.setItem("pf_customer", JSON.stringify(orderData)); }catch(e){} };
+const isFreeWilayat = c => c === FREE_WILAYAT;
+const myOrders = () => { try{ return JSON.parse(localStorage.getItem("pf_orders") || "[]"); }catch(e){ return []; } };
+const isBuyer = () => myOrders().length > 0;
+
+/* Accounts */
+let accTab = "login";
+const getUsers = () => { try{ return JSON.parse(localStorage.getItem("pf_users") || "{}"); }catch(e){ return {}; } };
+const setUsers = u => { try{ localStorage.setItem("pf_users", JSON.stringify(u)); }catch(e){} };
+const currentUserEmail = () => { try{ return localStorage.getItem("pf_cur_user") || ""; }catch(e){ return ""; } };
+const currentUser = () => { const em = currentUserEmail(); return em ? (getUsers()[em] || null) : null; };
+function loadUserProfileIntoOrder(u){
+  if(!u) return;
+  if(u.name) orderData.name = u.name;
+  if(u.phone) orderData.phone = digits(u.phone).slice(-8);
+  if(u.city) orderData.city = u.city;
+  if(u.addr) orderData.addr = u.addr;
+  saveCustomer();
+}
+function renderAccModal(){
+  const u = currentUser(), body = $("#accBody");
+  if(u){
+    $("#accTitle").textContent = L2("👤 حسابي","👤 My Account");
+    body.innerHTML = `<div class="ok-msg">${L2("مسجّل كـ","Signed in as")} <b>${esc(u.email)}</b></div>
+      <label>${T("name")}<input id="pfUName" value="${esc(u.name||"")}"></label>
+      <label>${T("phone")}<div class="phone-wrap"><span>+968</span><input id="pfUPhone" type="tel" maxlength="8" value="${esc(digits(u.phone||"").slice(-8))}"></div></label>
+      <label>${T("city")}<select id="pfUCity"><option value="">${T("selectWilayat")}</option>${wilOpts(u.city||"")}</select></label>
+      <label>${T("address")}<textarea id="pfUAddr" rows="2">${esc(u.addr||"")}</textarea></label>
+      <button class="cta" id="pfUSave" type="button">${L2("حفظ بياناتي","Save profile")}</button>
+      <button class="cta ghost" id="pfULogout" type="button" style="margin-top:8px;color:var(--bad);border-color:var(--bad)">${L2("تسجيل الخروج","Sign out")}</button>`;
+  } else {
+    $("#accTitle").textContent = L2("👤 الحساب (اختياري)","👤 Account (optional)");
+    body.innerHTML = `<div class="auth-tabs">
+        <button type="button" class="pill ${accTab==="login"?"on":""}" data-atab="login">${L2("دخول","Sign in")}</button>
+        <button type="button" class="pill ${accTab==="reg"?"on":""}" data-atab="reg">${L2("حساب جديد","Create account")}</button>
+      </div>
+      <div class="err-msg" id="accErr" hidden></div>
+      ${accTab==="reg"?`<label>${T("name")}<input id="auName" autocomplete="name"></label>`:""}
+      <label>${L2("البريد الإلكتروني","Email")}<input id="auEmail" type="email" dir="ltr"></label>
+      <label>${L2("كلمة المرور","Password")}<input id="auPass" type="password" dir="ltr"></label>
+      <button class="cta" id="auSubmit" type="button">${accTab==="reg"?L2("إنشاء حساب","Create account"):L2("تسجيل الدخول","Sign in")}</button>`;
+  }
+}
+
+/* Cloud Sync (JSONBin + Worker) */
+const CL = DB.cloud = DB.cloud || {pub:"", key:""};
+const API = "https://api.jsonbin.io/v3";
+let CST = {}, lastCfg = "", lastPoll = 0, polling = false;
+try{ CST = JSON.parse(localStorage.getItem("pf_status_cache") || "{}"); }catch(e){}
+
+async function jbGetPub(){
+  const r = await fetch(API + "/b/" + CL.pub + "/latest", {cache:"no-store"});
+  if(!r.ok) throw new Error("HTTP " + r.status);
+  const j = await r.json();
+  return (j && j.record && j.metadata) ? j.record : j;
+}
+function applyBroadcast(text){
+  const bar = $("#broadcastBar"), txt = $("#broadcastText");
+  const msg = String(text || "").trim();
+  txt.textContent = msg; bar.hidden = !msg;
+}
+function applyCfg(c){
+  if(!c) return;
+  if(typeof c.ak === "string" && c.ak) CL.key = c.ak;
+  const sig = JSON.stringify(c); if(sig === lastCfg) return; lastCfg = sig;
+  if(c.phone) PHONE = String(c.phone);
+  if(typeof c.price === "number") PRICE = c.price;
+  if(typeof c.freeMin === "number") FREE_MIN = c.freeMin;
+  if(typeof c.dlv === "number") DELIVERY_COST = c.dlv;
+  if(typeof c.stock === "number") STOCK = c.stock;
+  if(typeof c.paused === "boolean") PAUSED = c.paused;
+  if(typeof c.freeWil === "string") FREE_WILAYAT = c.freeWil;
+  if(typeof c.broadcast === "string"){ DB.broadcast = c.broadcast; applyBroadcast(c.broadcast); }
+  if(c.couponsJ){ try{ COUPONS = JSON.parse(c.couponsJ); }catch(e){} }
+  try{ localStorage.setItem("pf_cfg_cache", JSON.stringify({phone:PHONE,price:PRICE,freeMin:FREE_MIN,dlv:DELIVERY_COST,stock:STOCK,paused:PAUSED,freeWil:FREE_WILAYAT,coupons:COUPONS,broadcast:DB.broadcast||"",ak:CL.key||""})); }catch(e){}
+  cart.forEach(i => { i.price = PRICE; }); saveCart();
+  applyLang();
+}
+function applyPub(d){
+  if(!d) return;
+  applyCfg(d.config);
+  const cloudRv = (Array.isArray(d.reviews) ? d.reviews : []).filter(r => r && r.text);
+  try{ localStorage.setItem("pf_cloud_rv_cache", JSON.stringify(cloudRv)); }catch(e){}
+  let mine = [];
+  try{ mine = JSON.parse(localStorage.getItem("pf_reviews") || "[]").filter(l => l && l.ts && !cloudRv.some(c => c.ts === l.ts && c.name === l.name)); }catch(e){}
+  reviews = mine.concat(cloudRv).sort((a,b) => (b.ts||0)-(a.ts||0));
+  renderReviews(); updateRatingChip();
+  CST = d.status || {};
+  try{ localStorage.setItem("pf_status_cache", JSON.stringify(CST)); }catch(e){}
+  checkNotify();
+  if(!$("#ordersModal").hidden) renderOrders();
+}
+async function pollStatus(){
+  if(!CL.pub || polling) return;
+  polling = true;
+  try{ applyPub(await jbGetPub()); lastPoll = Date.now(); }catch(e){}
+  polling = false;
+}
+setInterval(() => {
+  if(document.hidden || !CL.pub) return;
+  const open = !$("#ordersModal").hidden, age = Date.now() - lastPoll;
+  if((open && age > 5000) || (hasActive() && age > 15000) || age > 45000) pollStatus();
+}, 4000);
+
+/* Reviews (5 items, rotate every 2s) */
+function updateRatingChip(){
+  const el = $("#ratingChip"); if(!el) return;
+  if(!reviews.length){ el.textContent = "4.9 ★"; return; }
+  const avg = (reviews.reduce((s,r) => s + Number(r.stars||5), 0) / reviews.length).toFixed(1);
+  el.textContent = `${avg} ★ (${reviews.length})`;
+}
+let rvOffset = 0;
+function renderReviews(){
+  const box = $("#reviewsBox"); if(!box) return;
+  if(!reviews.length){
+    box.innerHTML = `<div class="rv-item"><div class="rv-text">${L2("لا توجد تقييمات بعد. كن أول من يقيّم.","No reviews yet.")}</div></div>`;
+    return;
+  }
+  const total = reviews.length, start = rvOffset % total, list = [];
+  for(let i = 0; i < Math.min(5, total); i++) list.push(reviews[(start + i) % total]);
+  box.innerHTML = list.map(r => `<div class="rv-item${r.buyer?" buyer":""}">
+    <div class="rv-name">${esc(r.name)}${r.buyer?" 🎖️":""}</div>
+    <div class="rv-stars">${"★".repeat(r.stars||5)}${"☆".repeat(Math.max(0,5-(r.stars||5)))}</div>
+    <div class="rv-text">${esc(r.text)}</div>
+  </div>`).join("");
+}
+setInterval(() => {
+  if(document.hidden || reviews.length <= 5) return;
+  rvOffset = (rvOffset + 5) % reviews.length;
+  renderReviews();
+}, 2000);
+
+/* My Orders & Notifications */
+function ordStatus(o){ const t = CST[o.orderNo] || DB.trk[o.orderNo]; return t ? t.s : "new"; }
+const hasActive = () => myOrders().some(o => !FINAL.includes(ordStatus(o)));
+const getLast = () => { try{ return JSON.parse(localStorage.getItem("pf_last") || "{}"); }catch(e){ return {}; } };
+const getNotes = () => { try{ return JSON.parse(localStorage.getItem("pf_notes") || "[]"); }catch(e){ return []; } };
+const setNotes = a => { try{ localStorage.setItem("pf_notes", JSON.stringify(a.slice(0,30))); }catch(e){} };
+let ordView = "orders";
+function getOrdStatusByRef(ref){
+  const t = CST[ref] || DB.trk[ref]; if(t && t.s) return t.s;
+  const o = myOrders().find(x => x.orderNo === ref); return o ? (o.status || "new") : "new";
+}
+function activeNotes(){ return getNotes().filter(n => !FINAL.includes(getOrdStatusByRef(n.ref))); }
+function historyNotes(){ return getNotes().filter(n => FINAL.includes(getOrdStatusByRef(n.ref))); }
+function paintBadge(){
+  const b = $("#ordBadge"); if(!b) return;
+  const n = activeNotes().filter(x => !x.read).length;
+  b.hidden = n === 0; b.textContent = n > 9 ? "9+" : String(n);
+}
+function markNotesRead(){ setNotes(getNotes().map(n => Object.assign({}, n, {read:true}))); paintBadge(); }
+function checkNotify(){
+  try{
+    const last = getLast(), notes = getNotes(); let changed = false;
+    myOrders().forEach(o => {
+      const s = ordStatus(o), prev = last[o.orderNo] || "new";
+      if(s !== prev){
+        notes.unshift({ref:o.orderNo, s, u:Date.now(), read:false});
+        last[o.orderNo] = s; changed = true;
+        toast("🔔 " + o.orderNo + ": " + stCust(s)); playChime();
+      }
+    });
+    if(changed){ setNotes(notes); localStorage.setItem("pf_last", JSON.stringify(last)); }
+    paintBadge();
+  }catch(e){}
+}
+function tlHtml(s){
+  if(s === "cancelled") return `<div class="err-msg">${stLabel(s)}</div>`;
+  const i = FLOW.indexOf(s);
+  return `<div class="tl">${FLOW.map((k,j) => `<div class="st ${j<=i?"on":""}"><i></i>${stLabel(k)}</div>`).join("")}</div>`;
+}
+function openInvoicePDF(o){
+  const s = ordStatus(o);
+  const items = Array.isArray(o.items) && o.items.length ? o.items : [{name:T("prodName"), qty:o.qty||1, price:PRICE}];
+  const subtotal = o.sub != null ? Number(o.sub) : items.reduce((a,i)=>a+i.price*i.qty,0);
+  const discount = Number(o.dis || 0);
+  const dlv = o.free ? 0 : (o.dlv != null ? Number(o.dlv) : Math.max(0, Number(o.total||0)-(subtotal-discount)));
+  const total = o.total != null ? Number(o.total) : (subtotal - discount + dlv);
+  const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>فاتورة ${esc(o.orderNo)}</title>
+  <style>body{font-family:Tajawal,sans-serif;background:#f7f3eb;color:#241710;padding:24px}.inv{max-width:680px;margin:auto;background:#fff;border:1px solid #d8c39b;border-radius:14px;overflow:hidden}.hdr{background:#120b07;color:#f5d9a0;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #c9963f}.body{padding:24px}table{width:100%;border-collapse:collapse;margin:14px 0}th{background:#28180f;color:#f5d9a0;padding:9px;text-align:right}td{padding:10px;border-bottom:1px solid #eadcc2}.grand{font-size:18px;font-weight:700;border-top:2px solid #c9963f;padding-top:8px;margin-top:8px}.print-btn{display:block;margin:16px auto;background:#c9963f;color:#120b07;border:0;border-radius:30px;padding:12px 28px;font-weight:700;cursor:pointer}@media print{.print-btn{display:none}}</style></head>
+  <body><div class="inv"><div class="hdr"><div><h2>Prime Fragrances</h2><small>عود كمبودي هندي أصلي</small></div><div><b>${esc(o.orderNo)}</b><br><small>${esc(stLabel(s))}</small></div></div>
+  <div class="body"><p><b>العميل:</b> ${esc(o.name||"-")} · <b>الهاتف:</b> ${esc(o.phone||"-")} · <b>الولاية:</b> ${esc(o.city||"-")}</p>
+  <table><thead><tr><th>المنتج</th><th>الكمية</th><th>السعر</th><th>المجموع</th></tr></thead><tbody>
+  ${items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${fmt(i.price)}</td><td>${fmt(i.price*i.qty)}</td></tr>`).join("")}
+  </tbody></table>
+  <p>المجموع الفرعي: ${fmt(subtotal)} | الخصم: -${fmt(discount)} | التوصيل: ${dlv===0?"مجاني":fmt(dlv)}</p>
+  <p class="grand">الإجمالي النهائي: ${fmt(total)}</p></div></div>
+  <button class="print-btn" onclick="window.print()">⬇️ حفظ كـ PDF / طباعة</button></body></html>`;
+  const w = window.open("", "_blank");
+  if(w){ w.document.open(); w.document.write(html); w.document.close(); }
+}
+function renderOrders(){
+  $("#ordT").textContent = L2("📦 طلباتي","📦 My orders");
+  const aNotes = activeNotes(), hNotes = historyNotes(), un = aNotes.filter(n => !n.read).length;
+  $("#ordNote").innerHTML = `<div class="ord-nav">
+    <button class="pill ${ordView==="orders"?"on":""}" type="button" data-ov="orders">📦 ${L2("الطلبات","Orders")}</button>
+    <button class="pill ${ordView==="notifs"?"on":""}" type="button" data-ov="notifs">🔔 ${L2("الإشعارات","Alerts")}${un?` <span class="nb">${un>9?"9+":un}</span>`:""}</button>
+    <button class="pill ${ordView==="history"?"on":""}" type="button" data-ov="history">🕒 ${L2("السجل","History")}</button>
+    <button class="pill" id="ordRef" type="button" style="flex:0 0 auto">🔄</button>
+  </div>`;
+  const os = myOrders().slice().reverse();
+  const activeOrders = os.filter(o => !FINAL.includes(ordStatus(o)));
+  const doneOrders = os.filter(o => FINAL.includes(ordStatus(o)));
+  const card = o => {
+    const s = ordStatus(o);
+    return `<div class="oc"><b>${esc(o.orderNo)}</b> <small style="color:var(--mute)">${dtf(o.date)}</small>
+      <div>${o.qty||1} ${L2("حبة","pcs")} · ${fmt(o.total)}</div>
+      ${tlHtml(s)}<p style="color:var(--gold2);font-weight:700">${stCust(s)}</p>
+      <div class="oc-acts"><button class="pill" type="button" data-inv="${esc(o.orderNo)}">${T("invoiceBtn")}</button></div>
+    </div>`;
+  };
+  if(ordView === "notifs"){
+    $("#ordList").innerHTML = aNotes.length ? aNotes.slice(0,10).map(n => `<div class="nt${n.read?"":" un"}"><span class="dot"></span><div><b>${esc(n.ref)}</b><div>${stCust(n.s)}</div></div></div>`).join("") : `<p class="sub" style="text-align:center">${L2("لا توجد إشعارات حالية.","No active alerts.")}</p>`;
+    $("#ordFind").innerHTML = "";
+  } else if(ordView === "history"){
+    $("#ordList").innerHTML = (doneOrders.map(card).join("") + hNotes.slice(0,15).map(n => `<div class="nt"><span class="dot"></span><div><b>${esc(n.ref)}</b><div>${stCust(n.s)}</div></div></div>`).join("")) || `<p class="sub" style="text-align:center">${L2("السجل فارغ.","Empty history.")}</p>`;
+    $("#ordFind").innerHTML = "";
+  } else {
+    $("#ordList").innerHTML = activeOrders.length ? activeOrders.map(card).join("") : `<p class="sub" style="text-align:center">${L2("لا توجد طلبات نشطة حالياً.","No active orders.")}</p>`;
+    $("#ordFind").innerHTML = `<div class="oc"><b>${L2("تتبّع طلب برقمه","Track order")}</b>
+      <input id="lkRef" placeholder="PF-1215-1234" dir="ltr" style="margin-top:6px">
+      <input id="lkP4" placeholder="${L2("آخر 4 أرقام من هاتفك","Last 4 digits")}" maxlength="4" dir="ltr" style="margin-top:6px">
+      <button class="cta" id="lkGo" type="button" style="margin-top:6px">${L2("بحث","Search")}</button><div id="lkRes"></div></div>`;
+  }
+  $("#ordX").textContent = T("close");
+}
+
+/* Gift Card Designer */
+const GIFT_THEME_META = {
+  royal:{bg1:"#180e08",bg2:"#2a180d",border:"#c9963f",ink:"#f5d9a0",brand:"#e8c07a",ar:"ملكي ذهبي",en:"Royal Gold"},
+  emerald:{bg1:"#091c15",bg2:"#123326",border:"#59a880",ink:"#e6f6ee",brand:"#86d4ab",ar:"زمردي فاخر",en:"Emerald"},
+  cream:{bg1:"#fbf6ea",bg2:"#efe2c6",border:"#b88b3a",ink:"#2b1a10",brand:"#8a5a14",ar:"كريمي ناعم",en:"Ivory Cream"}
+};
+const giftCardThemeName = k => { const m = GIFT_THEME_META[k] || GIFT_THEME_META.royal; return isAr() ? m.ar : m.en; };
+function renderGiftCardPreview(){
+  const box = $("#giftCardPreview"); if(!box) return;
+  const th = orderData.giftTheme || "royal";
+  const to = (orderData.giftName || "").trim() || L2("اسم المُهدى إليه","Recipient");
+  const msg = (orderData.giftMsg || "").trim() || L2("كل عام وأنت بخير، أتمنى لك أياماً مفعمة بالعطر والهناء 🌿","Best wishes filled with warmth & elegance 🌿");
+  const from = orderData.hideSender ? "" : ((orderData.name || "").trim() ? L2("مع التحية، ","With love, ") + orderData.name.trim() : "");
+  box.innerHTML = `<div class="gcard t-${esc(th)}"><div class="gc-brand">✦ PRIME FRAGRANCES ✦</div><div class="gc-to">${L2("إلى: ","To: ")}${esc(to)}</div><div class="gc-msg">${esc(msg)}</div>${from?`<div class="gc-from">${esc(from)}</div>`:""}</div>`;
+}
+function downloadGiftCardPNG(){
+  const th = orderData.giftTheme || "royal", m = GIFT_THEME_META[th] || GIFT_THEME_META.royal;
+  const c = document.createElement("canvas"); c.width = 900; c.height = 560;
+  const ctx = c.getContext("2d"), g = ctx.createLinearGradient(0,0,900,560);
+  g.addColorStop(0,m.bg1); g.addColorStop(1,m.bg2); ctx.fillStyle = g; ctx.fillRect(0,0,900,560);
+  ctx.strokeStyle = m.border; ctx.lineWidth = 8; ctx.strokeRect(24,24,852,512);
+  ctx.fillStyle = m.brand; ctx.textAlign = "center"; ctx.direction = isAr()?"rtl":"ltr";
+  ctx.font = "bold 24px Amiri, serif"; ctx.fillText("✦ PRIME FRAGRANCES ✦", 450, 96);
+  ctx.fillStyle = m.ink; ctx.font = "bold 36px Amiri, serif";
+  ctx.fillText(L2("إلى: ","To: ") + ((orderData.giftName||"").trim()||L2("اسم المُهدى إليه","Recipient")), 450, 165);
+  ctx.font = "28px Tajawal, sans-serif";
+  ctx.fillText((orderData.giftMsg||"").trim()||L2("كل عام وأنت بخير 🌿","Best wishes 🌿"), 450, 260);
+  if(!orderData.hideSender && (orderData.name||"").trim()){
+    ctx.fillStyle = m.brand; ctx.font = "bold 28px Amiri, serif";
+    ctx.fillText(L2("مع التحية، ","With love, ") + orderData.name.trim(), 450, 465);
+  }
+  const a = document.createElement("a"); a.download = "Prime-Gift-Card.png"; a.href = c.toDataURL("image/png"); a.click();
+  toast(L2("تم حفظ بطاقة الهدية كصورة ✅","Gift card saved as PNG ✅"));
+}
+
+/* Pricing helper */
+function calcOrder(q){
+  const subtotal = PRICE * q;
+  const freeCity = isFreeWilayat(orderData.city);
+  const hasFree = q >= FREE_MIN || freeCity;
+  const dlv = hasFree ? 0 : DELIVERY_COST;
+  const disc = Math.round(subtotal * (freeCity ? 0 : couponPct) / 100 * 1000) / 1000;
+  return {subtotal, qty:q, dlv, disc, total: subtotal - disc + dlv, hasFree, freeCity};
+}
+
+/* Bottom Sheet (2-Step Fast Order) */
+function openOrderSheet(startStep = 1){
+  if(PAUSED){ toast(L2("⏸️ المتجر متوقف مؤقتاً لاستقبال الطلبات","⏸️ Store temporarily paused")); return; }
+  if(Number(STOCK || 0) <= 0){ toast(L2("⛔ نفد المخزون حالياً","⛔ Out of stock")); return; }
+  sheetStep = startStep;
+  $("#overlay").classList.add("open");
+  $("#orderSheet").classList.add("open");
+  $("#stickyBar").classList.add("hide");
+  renderSheet();
+}
+function closeOrderSheet(){
+  $("#orderSheet").classList.remove("open");
+  if(!$("#drawer").classList.contains("open")) $("#overlay").classList.remove("open");
+  updateStickyBar();
+}
+function saveSheetFields(){
+  const g = id => { const el = $(id); return el ? el.value : null; };
+  if(g("#dName") !== null) orderData.name = g("#dName").trim();
+  if(g("#dPhone") !== null) orderData.phone = digits(g("#dPhone")).slice(-8);
+  if(g("#dZn") !== null) orderData.city = g("#dZn");
+  if(g("#dAddr") !== null) orderData.addr = g("#dAddr").trim();
+  if(g("#dNote") !== null) orderData.notes = g("#dNote").trim();
+  if(g("#dPay") !== null) orderData.pay = g("#dPay");
+  if(g("#gName") !== null) orderData.giftName = g("#gName").trim();
+  if(g("#gPhone") !== null) orderData.giftPhone = digits(g("#gPhone")).slice(-8);
+  if(g("#gCity") !== null) orderData.giftCity = g("#gCity");
+  if(g("#gAddr") !== null) orderData.giftAddr = g("#gAddr").trim();
+  if(g("#gMsg") !== null) orderData.giftMsg = g("#gMsg").trim();
+  if($("#gHide")) orderData.hideSender = $("#gHide").checked;
+  saveCustomer();
+}
+function renderSheet(){
+  const body = $("#sheetBody"), foot = $("#sheetFoot");
+  const t = calcOrder(qty);
+  $("#sheetTitle").textContent = L2("إتمام الطلب","Checkout");
+  const stepper = `<div class="stepper">
+    <button type="button" class="${sheetStep===1?"on":"done"}" data-ss="1"><span class="num">${sheetStep>1?"✓":1}</span>${L2("الطلب والخصم","Order")}</button>
+    <button type="button" class="${sheetStep===2?"on":""}" data-ss="2"><span class="num">2</span>${L2("التوصيل والدفع","Delivery & Pay")}</button>
+  </div>`;
+
+  if(sheetStep === 1){
+    body.innerHTML = `<div class="step-anim">${stepper}
+      <div class="freebar ${t.hasFree?"done":""}">
+        <div class="fb-text"><span>${t.hasFree?(t.freeCity?T("freeBidbid"):T("freeShipDone")):T("freeShipNeed").replace("{n}",Math.max(0,FREE_MIN-qty))}</span><span>${qty}/${FREE_MIN}</span></div>
+        <div class="fb-track"><div class="fb-fill" style="width:${Math.min(100,qty/FREE_MIN*100)}%"></div></div>
+      </div>
+      <div class="qty"><span>${T("qty")}</span><button type="button" id="sMinus">−</button><output>${qty}</output><button type="button" id="sPlus">+</button></div>
+      <div class="coupon-row">
+        <input id="sCoupon" placeholder="${T("couponPh")}" value="${esc(coupon||"")}" dir="ltr" ${t.freeCity?"disabled":""}>
+        <button type="button" id="sApplyCoupon" ${t.freeCity?"disabled":""}>${T("apply")}</button>
+        ${coupon&&!t.freeCity?`<button type="button" class="rm-coupon" id="sRmCoupon">✕</button>`:""}
+      </div>
+      ${t.freeCity?`<div class="err-msg">${T("couponBlockedBidbid")}</div>`:""}
+      <div class="gift">
+        <label class="chk"><input type="checkbox" id="sGiftChk" ${isGift?"checked":""}> ${T("gift")}</label>
+        ${isGift?`<div style="margin-top:8px">
+          <button type="button" class="pill" id="toggleGiftDesigner">${showGiftCard?L2("إخفاء مصمم البطاقة","Hide card designer"):L2("🎨 تصميم بطاقة الهدية (3 ثيمات)","🎨 Design gift card (3 themes)")}</button>
+          ${showGiftCard?`<div style="margin-top:8px">
+            <input id="gMsg" placeholder="${L2("اكتب رسالة الإهداء...","Gift message...")}" value="${esc(orderData.giftMsg||"")}">
+            <div class="gift-themes">
+              <button type="button" data-gt="royal" class="${(orderData.giftTheme||"royal")==="royal"?"on":""}">👑 ملكي ذهبي</button>
+              <button type="button" data-gt="emerald" class="${orderData.giftTheme==="emerald"?"on":""}">🌿 زمردي</button>
+              <button type="button" data-gt="cream" class="${orderData.giftTheme==="cream"?"on":""}">🤍 كريمي</button>
+            </div>
+            <div id="giftCardPreview"></div>
+            <button type="button" class="cta ghost" id="dlGiftCardBtn" style="min-height:0;padding:8px">🖼️ ${L2("حفظ البطاقة كصورة (PNG)","Save PNG")}</button>
+          </div>`:""}
+        </div>`:""}
+      </div>
+      <div class="sum">
+        <div><dt>${T("subtotal")}</dt><dd>${fmt(t.subtotal)}</dd></div>
+        ${t.disc>0?`<div class="discount"><dt>${T("discount")}</dt><dd>- ${fmt(t.disc)}</dd></div>`:""}
+        <div><dt>${T("delivery")}</dt><dd>${t.hasFree?T("free"):fmt(t.dlv)}</dd></div>
+        <div class="tt"><dt>${T("total")}</dt><dd>${fmt(t.total)}</dd></div>
+      </div>
+    </div>`;
+    foot.innerHTML = `<button type="button" class="cta" id="sTo2">${T("next")} ← ${L2("بيانات التوصيل","Delivery")}</button>`;
+
+    $("#sMinus").onclick = () => { if(qty>1){ qty--; renderSheet(); updateHeroQty(); updateStickyBar(); } };
+    $("#sPlus").onclick = () => { if(qty<STOCK){ qty++; renderSheet(); updateHeroQty(); updateStickyBar(); } };
+    $("#sApplyCoupon").onclick = () => {
+      const code = ($("#sCoupon").value||"").trim().toUpperCase();
+      if(COUPONS[code]){ coupon = code; couponPct = Number(COUPONS[code].pct||0); toast(T("couponOk")); }
+      else { coupon = null; couponPct = 0; toast(T("couponBad")); }
+      renderSheet(); updateStickyBar();
+    };
+    if($("#sRmCoupon")) $("#sRmCoupon").onclick = () => { coupon = null; couponPct = 0; renderSheet(); updateStickyBar(); };
+    $("#sGiftChk").onchange = e => { isGift = e.target.checked; if(!isGift) showGiftCard = false; renderSheet(); };
+    if($("#toggleGiftDesigner")) $("#toggleGiftDesigner").onclick = () => { saveSheetFields(); showGiftCard = !showGiftCard; renderSheet(); };
+    if(showGiftCard){
+      renderGiftCardPreview();
+      $$("#orderSheet [data-gt]").forEach(b => b.onclick = () => { saveSheetFields(); orderData.giftTheme = b.dataset.gt; renderSheet(); });
+      if($("#gMsg")) $("#gMsg").oninput = () => { saveSheetFields(); renderGiftCardPreview(); };
+      if($("#dlGiftCardBtn")) $("#dlGiftCardBtn").onclick = downloadGiftCardPNG;
+    }
+    $("#sTo2").onclick = () => { saveSheetFields(); sheetStep = 2; renderSheet(); };
+  } else {
+    body.innerHTML = `<div class="step-anim">${stepper}
+      <div class="err-msg" id="sErr" hidden></div>
+      <label class="req">${T("name")}<input id="dName" value="${esc(orderData.name)}"></label>
+      <label class="req">${T("phone")}<div class="phone-wrap"><span>+968</span><input id="dPhone" type="tel" inputmode="numeric" maxlength="8" value="${esc(orderData.phone)}"></div></label>
+      ${isGift?`<div class="gift">
+        <label class="req">${T("giftName")}<input id="gName" value="${esc(orderData.giftName)}"></label>
+        <label class="req">${T("giftPhone")}<div class="phone-wrap"><span>+968</span><input id="gPhone" type="tel" inputmode="numeric" maxlength="8" value="${esc(orderData.giftPhone)}"></div></label>
+        <label class="req">${T("giftCity")}<select id="gCity"><option value="">${T("selectWilayat")}</option>${wilOpts(orderData.giftCity)}</select></label>
+        <label class="req">${T("giftAddr")}<textarea id="gAddr" rows="2">${esc(orderData.giftAddr)}</textarea></label>
+        <label class="chk"><input type="checkbox" id="gHide" ${orderData.hideSender?"checked":""}> ${T("hideSender")}</label>
+      </div>`:`
+        <label class="req">${T("city")}<select id="dZn"><option value="">${T("selectWilayat")}</option>${wilOpts(orderData.city)}</select></label>
+        <label class="req">${T("address")}<textarea id="dAddr" rows="2">${esc(orderData.addr)}</textarea></label>`}
+      <label>${T("payMethod")}<select id="dPay"><option value="COD" ${orderData.pay==="COD"?"selected":""}>${T("payCOD")}</option><option value="PREPAID" ${orderData.pay==="PREPAID"?"selected":""}>${T("payPrepaid")}</option></select></label>
+      <label>${T("notes")}<textarea id="dNote" rows="2">${esc(orderData.notes)}</textarea></label>
+      <div class="sum"><div class="tt"><dt>${T("total")}</dt><dd>${fmt(t.total)}</dd></div></div>
+    </div>`;
+    foot.innerHTML = `<div class="nav">
+      <button type="button" class="cta ghost" id="sBack1" style="flex:0 0 96px">${T("prev")}</button>
+      <button type="button" class="cta" id="sConfirm">${T("confirmSend")}</button>
+    </div>`;
+
+    if($("#dZn")) $("#dZn").onchange = e => {
+      orderData.city = e.target.value;
+      if(isFreeWilayat(e.target.value)){ coupon = null; couponPct = 0; toast(T("freeBidbid")); }
+      saveCustomer(); renderSheet(); updateStickyBar();
+    };
+    ["#dName","#dPhone","#dAddr","#dNote","#gName","#gPhone","#gCity","#gAddr","#dPay"].forEach(sel => {
+      const el = $(sel); if(!el) return;
+      el.addEventListener(el.tagName==="SELECT"?"change":"input", () => {
+        if(sel==="#dPhone"||sel==="#gPhone") el.value = digits(el.value).slice(-8);
+        saveSheetFields();
+      });
+    });
+    $("#sBack1").onclick = () => { saveSheetFields(); sheetStep = 1; renderSheet(); };
+    $("#sConfirm").onclick = () => submitOrderFromSheet();
+  }
+  $$("#orderSheet .stepper button").forEach(b => b.onclick = () => { saveSheetFields(); sheetStep = +b.dataset.ss; renderSheet(); });
+}
+
+function buildOrderNo(){ const d = new Date(), p = n => String(n).padStart(2,"0"); return `PF-${p(d.getDate())}${p(d.getMonth()+1)}-${Math.floor(1000+Math.random()*9000)}`; }
+
+async function submitOrderFromSheet(){
+  saveSheetFields();
+  const err = $("#sErr");
+  const phone = digits(orderData.phone).slice(-8);
+  if(!/^\d{8}$/.test(phone)){ err.hidden = false; err.textContent = T("phoneErr"); return; }
+  if(isGift){
+    if(!orderData.name || !orderData.giftName || digits(orderData.giftPhone).length !== 8 || !orderData.giftCity || !orderData.giftAddr){
+      err.hidden = false; err.textContent = T("fillAll"); return;
+    }
+  } else {
+    if(!orderData.name || !orderData.city || !orderData.addr){
+      err.hidden = false; err.textContent = T("fillAll"); return;
+    }
+  }
+  err.hidden = true;
+  if(Number(STOCK||0) <= 0 || qty > Number(STOCK||0)){ toast(L2("⛔ المخزون غير كافٍ","⛔ Out of stock")); return; }
+
+  const btn = $("#sConfirm"); btn.disabled = true; btn.textContent = L2("جارٍ إرسال الطلب...","Sending...");
+  const tNow = calcOrder(qty), orderNo = buildOrderNo(), u = currentUser();
+  const msg = [
+    L2("طلب جديد","New order"),
+    L2("رقم الطلب: ","Order No: ") + orderNo,
+    L2("الكمية: ","Quantity: ") + qty,
+    L2("الإجمالي: ","Total: ") + fmt(tNow.total),
+    isGift ? `🎁 طلب هدية\nالمُهدى إليه: ${orderData.giftName}\nهاتفه: +968${orderData.giftPhone}\nولايته: ${orderData.giftCity}\nعنوانه: ${orderData.giftAddr}\nالثيم: ${giftCardThemeName(orderData.giftTheme)}\nالرسالة: ${orderData.giftMsg||"-"}\nإخفاء المرسل: ${orderData.hideSender?"نعم":"لا"}\nالمرسل: ${orderData.name} (+968${orderData.phone})`
+           : `${L2("الاسم: ","Name: ")}${orderData.name}\n${L2("الهاتف: ","Phone: ")}+968${orderData.phone}\n${L2("الولاية: ","Wilayat: ")}${orderData.city}\n${L2("العنوان: ","Address: ")}${orderData.addr}`,
+    L2("الدفع: ","Payment: ") + (orderData.pay==="PREPAID"?T("payPrepaid"):T("payCOD")),
+    L2("ملاحظات: ","Notes: ") + (orderData.notes || "-")
+  ].join("\n");
+
+  const ordRec = {
+    ref:orderNo, ts:Date.now(), name:orderData.name, phone:"+968"+orderData.phone, email:u?u.email:"",
+    city:isGift?orderData.giftCity:orderData.city, addr:isGift?orderData.giftAddr:orderData.addr,
+    qty, sub:tNow.subtotal, dis:tNow.disc, free:tNow.hasFree, tot:tNow.total, pv:Math.max(0,tNow.subtotal-tNow.disc),
+    pay:orderData.pay, notes:orderData.notes, raw:msg,
+    gift:isGift?{name:orderData.giftName,phone:"+968"+orderData.giftPhone,wil:orderData.giftCity,addr:orderData.giftAddr,msg:orderData.giftMsg||"",theme:giftCardThemeName(orderData.giftTheme),hide:!!orderData.hideSender}:null
+  };
+
+  const orders = myOrders();
+  orders.push({orderNo, date:new Date().toISOString(), msg, status:"new", p4:phone.slice(-4), qty, sub:tNow.subtotal, dis:tNow.disc, free:tNow.hasFree, dlv:tNow.dlv, total:tNow.total, name:orderData.name, phone:"+968"+orderData.phone, city:ordRec.city, addr:ordRec.addr, pay:orderData.pay, items:[{name:T("prodName"),qty,price:PRICE}]});
+  try{ localStorage.setItem("pf_orders", JSON.stringify(orders)); const l = getLast(); l[orderNo] = "new"; localStorage.setItem("pf_last", JSON.stringify(l)); }catch(e){}
+
+  try{
+    await fetch(`${WORKER_URL}/new-order`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(ordRec)});
+  }catch(e){}
+
+  playChime(); closeOrderSheet(); renderLastOrderCard();
+  toast(`${T("prepared")} ${orderNo} ✅`);
+  qty = 1; coupon = null; couponPct = 0; isGift = false; showGiftCard = false; updateHeroQty(); updateStickyBar();
+  const waUrl = `https://wa.me/${digits(PHONE)}?text=${encodeURIComponent(msg)}`;
+  setTimeout(() => { $("#reviewModal").hidden = false; }, 350);
+  setTimeout(() => { location.href = waUrl; }, 850);
+}
+
+/* Cart Drawer (if user uses Cart icon) */
+function updateBadge(){ const n = cart.reduce((a,i)=>a+i.qty,0); $("#cartBadge").hidden = n===0; $("#cartBadge").textContent = n; }
+function renderCart(){
+  const body = $("#dBody"), foot = $("#dFoot");
+  if(!cart.length){ body.innerHTML = `<div class="cart-empty">${T("cartEmpty")}</div>`; foot.innerHTML = ""; return; }
+  const q = cart.reduce((a,i)=>a+i.qty,0), t = calcOrder(q);
+  body.innerHTML = cart.map(i => `<div class="cart-item"><img src="${PRODUCT_IMAGES[0]}" alt=""><div><h4>${esc(i.name)}</h4><small>${fmt(i.price)} × ${i.qty}</small></div><div class="controls"><button type="button" data-cm="${i.id}">−</button><span>${i.qty}</span><button type="button" data-cp="${i.id}">+</button></div></div>`).join("");
+  foot.innerHTML = `<div class="sum"><div class="tt"><dt>${T("total")}</dt><dd>${fmt(t.total)}</dd></div></div><button type="button" class="cta" id="cartGoSheet">${T("orderNow")}</button>`;
+  $$("#dBody [data-cm]").forEach(b => b.onclick = () => { const i = cart.find(x=>x.id===b.dataset.cm); if(i&&i.qty>1){ i.qty--; saveCart(); renderCart(); updateBadge(); } else { cart = cart.filter(x=>x.id!==b.dataset.cm); saveCart(); renderCart(); updateBadge(); } });
+  $$("#dBody [data-cp]").forEach(b => b.onclick = () => { const i = cart.find(x=>x.id===b.dataset.cp); if(i){ i.qty++; saveCart(); renderCart(); updateBadge(); } });
+  $("#cartGoSheet").onclick = () => { qty = q; $("#drawer").classList.remove("open"); openOrderSheet(1); };
+}
+
+/* Gallery & UI Sync */
+function renderGallery(){
+  const main = $("#prodImg"), thumbs = $("#galleryThumbs");
+  main.src = PRODUCT_IMAGES[currentMainImage];
+  main.onclick = () => { $("#lbi").src = PRODUCT_IMAGES[currentMainImage]; $("#lb").hidden = false; };
+  thumbs.innerHTML = PRODUCT_IMAGES.map((src,i) => `<button type="button" class="${i===currentMainImage?"on":""}" data-idx="${i}"><img src="${src}" alt=""></button>`).join("");
+  $$("#galleryThumbs button").forEach(b => b.onclick = () => { currentMainImage = +b.dataset.idx; renderGallery(); });
+}
+function updateHeroQty(){
+  $$("#heroQty button").forEach(b => b.classList.toggle("on", +b.dataset.hq === qty));
+}
+function updateStickyBar(){
+  const bar = $("#stickyBar"); if(!bar) return;
+  const hidden = $("#orderSheet").classList.contains("open") || $("#drawer").classList.contains("open") || !$("#ordersModal").hidden || !$("#accModal").hidden || !$("#reviewModal").hidden;
+  bar.classList.toggle("hide", hidden);
+  const t = calcOrder(qty);
+  $("#scLbl").textContent = `${qty} ${L2(qty===1?"حبة":"حبات","pcs")} · ${t.hasFree?T("free"):L2("+ توصيل","+ dlv")}`;
+  $("#scVal").textContent = fmt(t.total);
+  $("#scBtn").disabled = PAUSED || Number(STOCK||0) <= 0;
+  $("#scBtn").textContent = PAUSED ? L2("متوقف مؤقتاً","Paused") : (Number(STOCK||0) <= 0 ? T("stockOut") : T("orderNow"));
+}
+function renderLastOrderCard(){
+  const slot = $("#lastOrdSlot"), os = myOrders();
+  if(!os.length){ slot.innerHTML = ""; return; }
+  const last = os[os.length - 1], q = last.qty || 1;
+  slot.innerHTML = `<div class="last-ord-card"><div class="lo-txt"><b>↺ ${L2("آخر طلب لك","Last order")}: ${q} ${L2("حبات","pcs")}</b><span>${fmt(last.total||q*PRICE)}</span></div><button class="cta" id="reorderBtn" type="button">${L2("إعادة الطلب","Reorder")}</button></div>`;
+  $("#reorderBtn").onclick = () => { qty = Math.min(Number(STOCK||q), q); updateHeroQty(); updateStickyBar(); openOrderSheet(1); };
+}
+
+function applyLang(){
+  document.documentElement.lang = LANG; document.documentElement.dir = isAr() ? "rtl" : "ltr";
+  $("#h1").textContent = T("h1"); $("#hp").textContent = T("hp");
+  $("#prodPrice").innerHTML = fmt(PRICE) + `<small>${T("perPiece")}</small>`;
+  const sc = $("#stockChip"), out = Number(STOCK||0) <= 0;
+  sc.className = "chip " + ((PAUSED||out) ? "bad" : "ok");
+  sc.textContent = PAUSED ? L2("متوقف مؤقتاً","Paused") : (out ? T("stockOut") : (STOCK<=15 ? T("stockLow").replace("{n}",STOCK) : T("stockOk")));
+  $("#startOrder").disabled = PAUSED || out;
+  $("#startOrder").textContent = PAUSED ? L2("المتجر متوقف مؤقتاً","Paused") : (out ? T("stockOut") : T("orderNow"));
+  $("#secReviews").textContent = T("secReviews"); $("#subReviews").textContent = T("subReviews");
+  $("#addReviewBtn").textContent = T("addReview");
+  $("#secWhy").textContent = T("secWhy");
+  const perks = isAr() ? [["🌿 أصلي 100%","عود طبيعي فاخر"],["🚚 توصيل سريع","غداً أو بعد غد"],["🎁 توصيل مجاني","10 حبات أو بدبد"],["💳 دفع مرن","عند التسليم أو مسبق"]] : [["🌿 100% Authentic","Natural aged oud"],["🚚 Fast Delivery","Tomorrow / day after"],["🎁 Free Shipping","10 pcs or Bidbid"],["💳 Easy Payment","COD or prepaid"]];
+  $("#perks").innerHTML = perks.map(([a,b]) => `<div class="perk"><b>${a}</b><span>${b}</span></div>`).join("");
+  $("#secUse").textContent = T("secUse"); $("#uses").innerHTML = [T("use1"),T("use2"),T("use3")].map(x=>`<li>${x}</li>`).join("");
+  $("#safe").textContent = T("safe");
+  $("#secFaq").textContent = T("secFaq");
+  $("#faq").innerHTML = [[T("faq1"),T("faq1a")],[T("faq2"),T("faq2a")],[T("faq3"),T("faq3a")],[T("faq4"),T("faq4a")]].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+  $("#waCircle").href = $("#mWa").href = `https://wa.me/${PHONE}?text=${encodeURIComponent(L2("مرحباً، أرغب بالاستفسار عن العود 🌿","Hello, asking about Oud 🌿"))}`;
+  $("#mLangTxt").textContent = isAr() ? "English" : "العربية";
+  $("#mAccTxt").textContent = currentUser() ? (currentUser().name || currentUser().email) : L2("حسابي (اختياري)","Account (optional)");
+  $("#cartTitle").textContent = T("cartTitle");
+  applyBroadcast(DB.broadcast || ""); renderGallery(); renderReviews(); updateRatingChip(); updateHeroQty(); updateStickyBar();
+}
+
+/* Events */
+$("#menuBtn").onclick = e => { e.stopPropagation(); $("#menuDrop").hidden = !$("#menuDrop").hidden; };
+document.addEventListener("click", e => { if(!e.target.closest("#menuDrop") && !e.target.closest("#menuBtn")) $("#menuDrop").hidden = true; });
+$("#mTheme").onclick = () => { const cur = document.documentElement.dataset.theme; document.documentElement.dataset.theme = cur==="light"?"dark":"light"; $("#menuDrop").hidden = true; };
+$("#mLang").onclick = () => { LANG = isAr()?"en":"ar"; try{ localStorage.setItem("pf_lang", LANG); }catch(e){} $("#menuDrop").hidden = true; applyLang(); };
+$("#mAcc").onclick = () => { $("#menuDrop").hidden = true; $("#accModal").hidden = false; renderAccModal(); updateStickyBar(); };
+$("#accClose").onclick = () => { $("#accModal").hidden = true; updateStickyBar(); };
+
+$$("#heroQty button").forEach(b => b.onclick = () => {
+  const n = +b.dataset.hq; if(n <= Math.max(1, Number(STOCK||10))){ qty = n; updateHeroQty(); updateStickyBar(); }
+});
+$("#startOrder").onclick = () => openOrderSheet(1);
+$("#scBtn").onclick = () => openOrderSheet(1);
+$("#sheetClose").onclick = closeOrderSheet;
+$("#cartBtn").onclick = () => { renderCart(); $("#drawer").classList.add("open"); $("#overlay").classList.add("open"); updateStickyBar(); };
+$("#drawerClose").onclick = () => { $("#drawer").classList.remove("open"); $("#overlay").classList.remove("open"); updateStickyBar(); };
+$("#overlay").onclick = () => { closeOrderSheet(); $("#drawer").classList.remove("open"); $("#overlay").classList.remove("open"); updateStickyBar(); };
+$("#lbx").onclick = () => { $("#lb").hidden = true; };
+$("#addReviewBtn").onclick = () => { $("#reviewName").value = orderData.name || ""; $("#reviewModal").hidden = false; updateStickyBar(); };
+$("#closeReview").onclick = () => { $("#reviewModal").hidden = true; updateStickyBar(); };
+$("#ordBtn").onclick = () => { ordView = activeNotes().some(n=>!n.read) ? "notifs" : "orders"; $("#ordersModal").hidden = false; renderOrders(); pollStatus(); updateStickyBar(); };
+$("#ordX").onclick = () => { $("#ordersModal").hidden = true; markNotesRead(); updateStickyBar(); };
+
+$("#accModal").addEventListener("click", e => {
+  const t = e.target;
+  if(t.dataset.atab){ accTab = t.dataset.atab; renderAccModal(); return; }
+  if(t.id === "pfULogout"){ try{ localStorage.removeItem("pf_cur_user"); }catch(x){} applyLang(); renderAccModal(); toast(L2("تم تسجيل الخروج","Signed out")); return; }
+  if(t.id === "pfUSave"){
+    const u = currentUser(); if(!u) return;
+    u.name = ($("#pfUName").value||"").trim(); u.phone = digits($("#pfUPhone").value||"").slice(-8);
+    u.city = $("#pfUCity").value; u.addr = ($("#pfUAddr").value||"").trim();
+    const users = getUsers(); users[u.email] = u; setUsers(users); loadUserProfileIntoOrder(u);
+    $("#accModal").hidden = true; applyLang(); updateStickyBar(); toast(L2("تم الحفظ ✅","Saved ✅")); return;
+  }
+  if(t.id === "auSubmit"){
+    const err = $("#accErr"), em = ($("#auEmail").value||"").trim().toLowerCase(), pw = ($("#auPass").value||"").trim();
+    if(!em.includes("@") || pw.length < 4){ err.hidden = false; err.textContent = L2("تأكد من البريد وكلمة المرور","Check email & password"); return; }
+    const users = getUsers(), h = fh("pfu|" + em + "|" + pw);
+    if(accTab === "reg"){
+      if(users[em]){ err.hidden = false; err.textContent = L2("البريد مسجل مسبقاً","Email exists"); return; }
+      const u = {email:em, passHash:h, name:($("#auName")?.value||"").trim(), phone:orderData.phone||"", city:orderData.city||"", addr:orderData.addr||"", ts:Date.now()};
+      users[em] = u; setUsers(users); localStorage.setItem("pf_cur_user", em); loadUserProfileIntoOrder(u);
+    } else {
+      const u = users[em]; if(!u || u.passHash !== h){ err.hidden = false; err.textContent = L2("بيانات الدخول غير صحيحة","Invalid credentials"); return; }
+      localStorage.setItem("pf_cur_user", em); loadUserProfileIntoOrder(u);
+    }
+    $("#accModal").hidden = true; applyLang(); updateStickyBar(); toast(L2("تم تسجيل الدخول ✅","Signed in ✅"));
+  }
+});
+
+$("#ordersModal").addEventListener("click", async e => {
+  const ov = e.target.closest("[data-ov]");
+  if(ov){ ordView = ov.dataset.ov; if(ordView==="notifs") markNotesRead(); renderOrders(); return; }
+  const t = e.target;
+  if(t.dataset.inv){ const o = myOrders().find(x => x.orderNo === t.dataset.inv); if(o) openInvoicePDF(o); return; }
+  if(t.id === "ordRef"){ await pollStatus(); renderOrders(); }
+  if(t.id === "lkGo"){
+    const ref = ($("#lkRef").value||"").trim().toUpperCase(), p4 = ($("#lkP4").value||"").trim(), r = $("#lkRes");
+    if(CL.pub) await pollStatus();
+    const tr = CST[ref] || DB.trk[ref];
+    r.innerHTML = (tr && fh(p4) === tr.h) ? `<div style="margin-top:8px">${tlHtml(tr.s)}<p style="color:var(--gold2);font-weight:700">${stCust(tr.s)}</p></div>` : `<div class="err-msg" style="margin-top:8px">${L2("لا توجد نتيجة مطابقة.","No match.")}</div>`;
+  }
+});
+
+$$("#starPicker span").forEach(s => s.onclick = () => {
+  reviewStars = +s.dataset.v;
+  $$("#starPicker span").forEach(x => x.classList.toggle("on", +x.dataset.v <= reviewStars));
+});
+$("#submitReview").onclick = async () => {
+  const name = ($("#reviewName").value||"").trim(), text = ($("#reviewText").value||"").trim();
+  if(!name) return toast(T("rvNameReq"));
+  if(!reviewStars) return toast(T("rvPickStars"));
+  if(!text) return toast(T("rvWrite"));
+  const rv = {name, stars:reviewStars, text, buyer:isBuyer(), ts:Date.now()};
+  reviews.unshift(rv);
+  try{ const sv = JSON.parse(localStorage.getItem("pf_reviews")||"[]"); sv.unshift(rv); localStorage.setItem("pf_reviews", JSON.stringify(sv.slice(0,20))); }catch(e){}
+  renderReviews(); updateRatingChip();
+  fetch(`${WORKER_URL}/new-review`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(rv)}).catch(()=>{});
+  $("#reviewModal").hidden = true; updateStickyBar(); toast(T("rvThanks"));
+};
+
+document.addEventListener("visibilitychange", () => { if(!document.hidden){ checkNotify(); pollStatus(); } });
+
+applyLang();
+updateBadge();
+renderLastOrderCard();
+paintBadge();
+pollStatus();
+</script>
+</body>
+</html>
