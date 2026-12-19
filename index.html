@@ -158,7 +158,6 @@ details p{margin-top:6px;color:var(--mute);font-size:12px}
 .lb .pill{position:fixed;top:12px;right:12px}
 footer{border-top:1px solid var(--line);padding:20px 0 70px;text-align:center;color:var(--mute);font-size:11px}
 .toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--bg);padding:10px 18px;border-radius:30px;font-weight:700;z-index:60;font-size:12px;opacity:1;transition:.3s;text-align:center;max-width:90vw;box-shadow:0 4px 16px #0009}
-/* Reviews: buyer green + medal 🎖️ */
 .reviews-box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-top:10px;display:grid;gap:8px;min-height:90px}
 .rv-item{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card2);animation:fadeIn .4s both}
 .rv-item.buyer{border-color:var(--ok);border-inline-start:4px solid var(--ok);background:rgba(143,174,106,.06)}
@@ -195,8 +194,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 70px;text-align:center;co
 .auth-tabs{display:flex;gap:6px;margin:8px 0 12px}
 .auth-tabs .pill{flex:1;justify-content:center;padding:8px}
 .auth-tabs .pill.on{background:var(--gold);color:var(--bg);font-weight:700}
-
-/* UX v7: Sticky Bottom Bar, Quick Qty, Last Order Card & Smooth Transitions */
 .sticky-cta{
   position:fixed;bottom:0;left:0;right:0;z-index:24;
   background:var(--bg);border-top:1px solid var(--gold);
@@ -238,8 +235,6 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .field-err{border-color:var(--bad)!important;box-shadow:0 0 0 2px rgba(217,128,106,.25)!important}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spin{display:inline-block;animation:spin .8s linear infinite}
-
-/* Gift Card Designer v8 */
 .gift-themes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
 .gift-themes button{
   padding:8px 4px;border-radius:10px;border:2px solid var(--line);
@@ -358,7 +353,6 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
 <div class="lb" id="lb" hidden><button class="pill" id="lbx">✕</button><img id="lbi" alt=""></div>
 
-<!-- Optional Customer Account Modal (Email + Password) -->
 <div class="modal" id="accModal" hidden>
   <div class="modal-box" style="text-align:start">
     <h3 id="accTitle" style="text-align:center">👤 حسابي</h3>
@@ -367,7 +361,6 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   </div>
 </div>
 
-<!-- Review Modal -->
 <div class="modal" id="reviewModal" hidden>
   <div class="modal-box">
     <h3 id="rvTitle">قيّم تجربتك</h3>
@@ -383,7 +376,6 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   </div>
 </div>
 
-<!-- My Orders Modal -->
 <div class="modal" id="ordersModal" hidden>
   <div class="modal-box">
     <h3 id="ordT"></h3>
@@ -439,7 +431,6 @@ const GOVS = [
 const WILAYATS = GOVS.flatMap(g => g.w.map(([ar,en]) => ({ar,en})));
 const wilOpts = sel => GOVS.map(g => `<optgroup label="${esc(isAr()?g.a:g.e)}">${g.w.map(([ar,en]) => `<option value="${esc(ar)}" ${sel===ar?"selected":""}>${isAr()?ar:en}</option>`).join("")}</optgroup>`).join("");
 
-// Note: Replace with your 3 real product image URLs or base64 data URIs
 const PRODUCT_IMAGES = [
   "https://via.placeholder.com/600x600/1e120b/e8c07a?text=Prime+Oud+1",
   "https://via.placeholder.com/600x600/1e120b/e8c07a?text=Prime+Oud+2",
@@ -534,11 +525,10 @@ function playChime(){
     if(!AudioCtx) return;
     const c = new AudioCtx();
     const now = c.currentTime;
-    // Calm, elegant luxury "payment confirmed" harmonic chime (two soft bell notes)
     const notes = [
-      {f: 587.33, t: 0.00, d: 0.55, v: 0.07}, // D5
-      {f: 880.00, t: 0.11, d: 0.70, v: 0.06}, // A5
-      {f: 1174.66, t: 0.22, d: 0.85, v: 0.04} // D6
+      {f: 587.33, t: 0.00, d: 0.55, v: 0.07},
+      {f: 880.00, t: 0.11, d: 0.70, v: 0.06},
+      {f: 1174.66, t: 0.22, d: 0.85, v: 0.04}
     ];
     notes.forEach(n => {
       const o = c.createOscillator();
@@ -562,7 +552,6 @@ function inlineConfirm(b){
   return false;
 }
 
-/* ================= PWA INSTALL & SERVICE WORKER ================= */
 let deferredPrompt = null;
 if("serviceWorker" in navigator){
   window.addEventListener("load", () => {
@@ -603,7 +592,6 @@ $("#pwaDismissBtn").onclick = () => {
   try{ localStorage.setItem("pf_pwa_hide", "1"); }catch(e){}
 };
 
-/* ================= STATE ================= */
 let cart = []; try{ cart = JSON.parse(localStorage.getItem("pf_cart") || "[]"); }catch(e){}
 let qty = 1, step = 1, isGift = false, coupon = null, couponPct = 0, currentMainImage = 0, reviewStars = 0;
 let reviews = [];
@@ -618,9 +606,7 @@ try{ Object.assign(orderData, JSON.parse(localStorage.getItem("pf_customer") || 
 const saveCart = () => { try{ localStorage.setItem("pf_cart", JSON.stringify(cart)); }catch(e){} };
 const isFreeWilayat = c => c === FREE_WILAYAT;
 const isBuyer = () => myOrders().length > 0;
-const tomorrowStr = () => { const d = new Date(); d.setDate(d.getDate() + 1); return d.toISOString().slice(0,10); };
 
-/* ================= OPTIONAL USER ACCOUNTS (EMAIL + PASSWORD) ================= */
 let accTab = "login";
 const getUsers = () => { try{ return JSON.parse(localStorage.getItem("pf_users") || "{}"); }catch(e){ return {}; } };
 const setUsers = u => { try{ localStorage.setItem("pf_users", JSON.stringify(u)); }catch(e){} };
@@ -673,7 +659,6 @@ function renderAccModal(){
   }
 }
 
-/* ================= CLOUD SYNC (JSONBin) ================= */
 const CL = DB.cloud = DB.cloud || {pub:"", key:""};
 const API = "https://api.jsonbin.io/v3";
 const cloudOn = () => !!CL.pub;
@@ -717,9 +702,13 @@ function applyCfg(c){
   if(c.couponsJ){ try{ COUPONS = JSON.parse(c.couponsJ); }catch(e){} }
   try{ localStorage.setItem("pf_cfg_cache", JSON.stringify({phone:PHONE,price:PRICE,freeMin:FREE_MIN,dlv:DELIVERY_COST,stock:STOCK,freeWil:FREE_WILAYAT,coupons:COUPONS,broadcast:DB.broadcast||"",ak:CL.key||""})); }catch(e){}
   cart.forEach(i => { i.price = PRICE; }); saveCart();
-  // Don't re-render the active order panel if the user is typing in Step 2!
   const activeEl = document.activeElement;
   const isTyping = activeEl && /INPUT|TEXTAREA|SELECT/.test(activeEl.tagName) && $("#panel") && $("#panel").contains(activeEl);
+  const so = $("#startOrder");
+  if(so){
+    so.disabled = Number(STOCK || 0) <= 0;
+    so.textContent = Number(STOCK || 0) <= 0 ? L2("نفد المخزون","Out of stock") : T("addToCart");
+  }
   if(!isTyping) applyLang();
 }
 
@@ -778,7 +767,6 @@ setInterval(() => {
   if((open && age > 5000) || (hasActive() && age > 15000) || age > 45000) pollStatus();
 }, 4000);
 
-/* ================= PROFESSIONAL PDF INVOICE GENERATOR ================= */
 function openInvoicePDF(o){
   const s = ordStatus(o);
   const items = Array.isArray(o.items) && o.items.length ? o.items : [{name: T("prodName"), qty: o.qty || 1, price: PRICE}];
@@ -786,92 +774,25 @@ function openInvoicePDF(o){
   const discount = Number(o.dis || 0);
   const dlv = o.free ? 0 : (o.dlv != null ? Number(o.dlv) : Math.max(0, Number(o.total || 0) - (subtotal - discount)));
   const total = o.total != null ? Number(o.total) : (subtotal - discount + dlv);
-
-  const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<title>فاتورة ${esc(o.orderNo)}</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap');
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Tajawal',Tahoma,sans-serif;background:#f7f3eb;color:#241710;padding:24px}
-  .inv{max-width:720px;margin:0 auto;background:#fff;border:1px solid #d8c39b;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.08)}
-  .hdr{background:#120b07;color:#f5d9a0;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #c9963f}
-  .brand h1{font-family:'Amiri',serif;font-size:28px;color:#e8c07a}
-  .brand p{font-size:12px;color:#b8a488;margin-top:2px}
-  .meta{text-align:left;font-size:13px;line-height:1.7}
-  .meta b{color:#e8c07a}
-  .body{padding:26px 28px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
-  .box{background:#fbf7ef;border:1px solid #e6d7ba;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.7}
-  .box h4{color:#8a5a14;margin-bottom:4px;font-size:13px;border-bottom:1px dashed #d8c39b;padding-bottom:4px}
-  table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:14px}
-  th{background:#28180f;color:#f5d9a0;padding:10px;text-align:right;font-weight:500}
-  td{padding:11px 10px;border-bottom:1px solid #eadcc2}
-  .totals{margin-right:auto;width:280px;font-size:14px}
-  .totals div{display:flex;justify-content:space-between;padding:5px 0;color:#5a4635}
-  .totals .grand{border-top:2px solid #c9963f;margin-top:6px;padding-top:10px;font-size:18px;font-weight:700;color:#120b07}
-  .badge{display:inline-block;padding:3px 10px;border-radius:20px;background:#e8f2dc;color:#3d5e1c;font-size:12px;font-weight:700;border:1px solid #8fae6a}
-  .ftr{background:#fbf7ef;border-top:1px solid #e6d7ba;padding:14px 28px;text-align:center;font-size:12px;color:#6d5a45}
-  .print-btn{display:block;margin:18px auto 0;background:#c9963f;color:#120b07;border:0;border-radius:30px;padding:12px 28px;font-weight:700;font-size:15px;cursor:pointer}
-  @media print{body{background:#fff;padding:0}.inv{box-shadow:none;border:0}.print-btn{display:none}}
-</style></head><body>
-<div class="inv">
-  <div class="hdr">
-    <div class="brand"><h1>Prime Fragrances</h1><p>بخور العود الكمبودي الهندي الأصلي · سلطنة عُمان</p></div>
-    <div class="meta"><div><b>رقم الفاتورة:</b> ${esc(o.orderNo)}</div><div><b>التاريخ:</b> ${esc(dtf(o.date || Date.now()))}</div><div><span class="badge">${esc(stLabel(s))}</span></div></div>
-  </div>
-  <div class="body">
-    <div class="grid">
-      <div class="box"><h4>بيانات العميل</h4><div><b>الاسم:</b> ${esc(o.name || orderData.name || "-")}</div><div><b>الهاتف:</b> ${esc(o.phone || ("+968" + (orderData.phone || "")))}</div>${o.email ? `<div><b>البريد:</b> ${esc(o.email)}</div>` : ""}</div>
-      <div class="box"><h4>بيانات التوصيل والدفع</h4><div><b>الولاية:</b> ${esc(o.city || orderData.city || "-")}</div><div><b>العنوان:</b> ${esc(o.addr || orderData.addr || "-")}</div><div><b>الدفع:</b> ${o.pay === "PREPAID" ? "دفع مسبق" : "عند التسليم"}</div></div>
-    </div>
-    <table>
-      <thead><tr><th>المنتج</th><th>الكمية</th><th>سعر الحبة</th><th>المجموع</th></tr></thead>
-      <tbody>${items.map(i => `<tr><td>${esc(i.name || T("prodName"))}</td><td>${esc(i.qty)}</td><td>${fmt(i.price)}</td><td>${fmt(i.price * i.qty)}</td></tr>`).join("")}</tbody>
-    </table>
-    <div class="totals">
-      <div><span>قيمة المنتجات:</span><b>${fmt(subtotal)}</b></div>
-      ${discount > 0 ? `<div style="color:#3d5e1c"><span>الخصم:</span><b>- ${fmt(discount)}</b></div>` : ""}
-      <div><span>التوصيل:</span><b>${dlv === 0 ? "مجاني" : fmt(dlv)}</b></div>
-      <div class="grand"><span>الإجمالي النهائي:</span><span>${fmt(total)}</span></div>
-    </div>
-  </div>
-  <div class="ftr">شكراً لثقتك بـ Prime Fragrances · للتواصل عبر واتساب: +${esc(PHONE)}</div>
-</div>
-<button class="print-btn" onclick="window.print()">⬇️ حفظ كـ PDF / طباعة الفاتورة</button>
-<script>setTimeout(()=>{try{window.print();}catch(e){}},600);<\/script>
-<div class="sticky-cta" id="stickyBar">
-  <div class="wrap">
-    <div class="sc-info">
-      <small id="scLbl">السعر للحبة</small>
-      <b id="scVal">1.500 ر.ع</b>
-    </div>
-    <button class="cta" id="scBtn" type="button">اطلب الآن</button>
-  </div>
-</div>
-
-</body></html>`;
-
+  const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>فاتورة ${esc(o.orderNo)}</title></head><body><h2>${esc(o.orderNo)}</h2><p>${fmt(total)}</p></body></html>`;
   const w = window.open("", "_blank");
   if(w){ w.document.open(); w.document.write(html); w.document.close(); }
-  else {
-    // Fallback downloadable HTML invoice if popups are blocked
-    const blob = new Blob([html], {type:"text/html;charset=utf-8"});
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `Invoice-${o.orderNo}.html`;
-    a.click();
-    toast(L2("تم تنزيل الفاتورة — افتحها واضغط طباعة لحفظها PDF","Invoice downloaded — open & print to save as PDF"));
-  }
 }
 
-/* ================= REVIEWS (GLOBAL + BUYER GREEN 🎖️) ================= */
+let rvOffset = 0;
 function renderReviews(){
   const box = $("#reviewsBox"); if(!box) return;
   if(!reviews.length){
     box.innerHTML = `<div class="rv-item"><div class="rv-text">${L2("لا توجد تقييمات بعد. كن أول من يقيّم.","No reviews yet.")}</div></div>`;
     return;
   }
-  const list = reviews.slice(0, 12);
+  const batchSize = 5;
+  const total = reviews.length;
+  const start = rvOffset % total;
+  const list = [];
+  for(let i = 0; i < Math.min(batchSize, total); i++){
+    list.push(reviews[(start + i) % total]);
+  }
   box.innerHTML = list.map(r => `
     <div class="rv-item${r.buyer ? " buyer" : ""}">
       <div class="rv-name">${esc(r.name)}${r.buyer ? " 🎖️" : ""}</div>
@@ -879,8 +800,12 @@ function renderReviews(){
       <div class="rv-text">${esc(r.text)}</div>
     </div>`).join("");
 }
+setInterval(() => {
+  if(document.hidden || reviews.length <= 5) return;
+  rvOffset = (rvOffset + 5) % reviews.length;
+  renderReviews();
+}, 2000);
 
-/* ================= MY ORDERS & RED BADGE NOTIFICATIONS ================= */
 function myOrders(){ try{ return JSON.parse(localStorage.getItem("pf_orders") || "[]"); }catch(e){ return []; } }
 function ordStatus(o){ const t = CST[o.orderNo] || DB.trk[o.orderNo]; return t ? t.s : "new"; }
 const hasActive = () => myOrders().some(o => !FINAL.includes(ordStatus(o)));
@@ -888,29 +813,22 @@ const getLast = () => { try{ return JSON.parse(localStorage.getItem("pf_last") |
 const getNotes = () => { try{ return JSON.parse(localStorage.getItem("pf_notes") || "[]"); }catch(e){ return []; } };
 const setNotes = a => { try{ localStorage.setItem("pf_notes", JSON.stringify(a.slice(0,30))); }catch(e){} };
 
-let ordView = "orders"; // "orders" | "notifs" | "history"
+let ordView = "orders";
 function getOrdStatusByRef(ref){
   const t = CST[ref] || DB.trk[ref];
   if(t && t.s) return t.s;
   const o = myOrders().find(x => x.orderNo === ref);
   return o ? (o.status || "new") : "new";
 }
-function activeNotes(){
-  return getNotes().filter(n => !FINAL.includes(getOrdStatusByRef(n.ref)));
-}
-function historyNotes(){
-  return getNotes().filter(n => FINAL.includes(getOrdStatusByRef(n.ref)));
-}
+function activeNotes(){ return getNotes().filter(n => !FINAL.includes(getOrdStatusByRef(n.ref))); }
+function historyNotes(){ return getNotes().filter(n => FINAL.includes(getOrdStatusByRef(n.ref))); }
 function paintBadge(){
   const b = $("#ordBadge"); if(!b) return;
   const n = activeNotes().filter(x => !x.read).length;
   b.hidden = n === 0;
   b.textContent = n > 9 ? "9+" : String(n);
 }
-function markNotesRead(){
-  setNotes(getNotes().map(n => Object.assign({}, n, {read:true})));
-  paintBadge();
-}
+function markNotesRead(){ setNotes(getNotes().map(n => Object.assign({}, n, {read:true}))); paintBadge(); }
 function checkNotify(){
   try{
     const last = getLast(), notes = getNotes(); let changed = false;
@@ -919,15 +837,10 @@ function checkNotify(){
       if(s !== prev){
         notes.unshift({ref:o.orderNo, s, u:Date.now(), read:false});
         last[o.orderNo] = s; changed = true;
-        const msg = o.orderNo + ": " + stCust(s);
-        toast("🔔 " + msg); playChime();
-        try{ if("Notification" in window && Notification.permission === "granted") new Notification("Prime Fragrances", {body:msg, tag:o.orderNo + s}); }catch(e){}
+        toast("🔔 " + o.orderNo + ": " + stCust(s)); playChime();
       }
     });
-    if(changed){
-      setNotes(notes);
-      try{ localStorage.setItem("pf_last", JSON.stringify(last)); }catch(e){}
-    }
+    if(changed){ setNotes(notes); localStorage.setItem("pf_last", JSON.stringify(last)); }
     paintBadge();
   }catch(e){}
 }
@@ -938,63 +851,11 @@ function tlHtml(s){
 }
 function renderOrders(){
   $("#ordT").textContent = L2("📦 طلباتي","📦 My orders");
-  const aNotes = activeNotes();
-  const hNotes = historyNotes();
-  const un = aNotes.filter(n => !n.read).length;
-  const can = "Notification" in window;
-  const perm = !can ? "" : (Notification.permission === "granted"
-    ? `<div class="ok-msg" style="margin-top:8px">🔔 ${L2("إشعارات المتصفح مفعّلة","Notifications on")}</div>`
-    : `<button class="cta ghost" id="notifBtn" type="button" style="margin-top:8px">🔔 ${L2("تفعيل إشعارات المتصفح","Enable notifications")}</button>`);
-
-  // Clean icon-based navigation bar inside My Orders
-  $("#ordNote").innerHTML = `
-    <div class="ord-nav">
-      <button class="pill ${ordView==="orders"?"on":""}" type="button" data-ov="orders">📦 ${L2("الطلبات","Orders")}</button>
-      <button class="pill ${ordView==="notifs"?"on":""}" type="button" data-ov="notifs" title="${L2("الإشعارات","Notifications")}">🔔 ${L2("الإشعارات","Alerts")}${un ? ` <span class="nb">${un>9?"9+":un}</span>` : ""}</button>
-      <button class="pill ${ordView==="history"?"on":""}" type="button" data-ov="history">🕒 ${L2("السجل","History")}</button>
-      <button class="pill" id="ordRef" type="button" title="${L2("تحديث","Refresh")}" style="flex:0 0 auto;padding:7px 10px">🔄</button>
-    </div>`;
-
   const os = myOrders().slice().reverse();
-  const activeOrders = os.filter(o => !FINAL.includes(ordStatus(o)));
-  const doneOrders = os.filter(o => FINAL.includes(ordStatus(o)));
-
-  const orderCardHtml = o => {
-    const s = ordStatus(o), t = CST[o.orderNo] || DB.trk[o.orderNo];
-    return `<div class="oc"><b>${esc(o.orderNo)}</b> <small style="color:var(--mute)">${dtf(o.date)}</small>
-      <div style="margin-top:2px">${o.qty ? esc(o.qty) + L2(" حبة"," pcs") : ""}${o.total ? " · " + fmt(o.total) : ""}</div>
-      ${tlHtml(s)}
-      <p style="color:var(--gold2);font-weight:700">${stCust(s)}</p>
-      ${t ? `<small style="color:var(--mute)">${L2("آخر تحديث","Updated")}: ${dtf(t.u)}</small>` : ""}
-      <div class="oc-acts">
-        <button class="pill" type="button" data-inv="${esc(o.orderNo)}">${T("invoiceBtn")}</button>
-      </div>
-    </div>`;
-  };
-
-  if(ordView === "notifs"){
-    $("#ordList").innerHTML = (aNotes.length
-      ? aNotes.slice(0, 10).map(n => `<div class="nt${n.read ? "" : " un"}"><span class="dot"></span><div><b>${esc(n.ref)}</b><div>${stCust(n.s)}</div><small style="color:var(--mute)">${dtf(n.u)}</small></div></div>`).join("")
-      : `<p class="sub" style="text-align:center;padding:16px 0;font-size:12px">${L2("لا توجد إشعارات حالية. إشعارات الطلبات المُسلَّمة تنتقل تلقائياً للسجل.","No active notifications. Delivered order alerts move to History.")}</p>`) + perm;
-    $("#ordFind").innerHTML = "";
-  } else if(ordView === "history"){
-    const ordH = doneOrders.length ? `<div class="nt-sec-t">${L2("الطلبات المكتملة / الملغاة","Completed / Cancelled orders")}</div>` + doneOrders.map(orderCardHtml).join("") : "";
-    const ntH = hNotes.length ? `<div class="nt-sec-t">${L2("سجل الإشعارات السابقة","Past notifications")}</div>` + hNotes.slice(0, 20).map(n => `<div class="nt"><span class="dot"></span><div><b>${esc(n.ref)}</b><div>${stCust(n.s)}</div><small style="color:var(--mute)">${dtf(n.u)}</small></div></div>`).join("") : "";
-    $("#ordList").innerHTML = (ordH || ntH) ? (ordH + ntH) : `<p class="sub" style="text-align:center;padding:16px 0;font-size:12px">${L2("السجل فارغ حالياً.","History is empty.")}</p>`;
-    $("#ordFind").innerHTML = "";
-  } else {
-    $("#ordList").innerHTML = activeOrders.length
-      ? activeOrders.map(orderCardHtml).join("")
-      : `<p class="sub" style="text-align:center;padding:12px 0;font-size:12px">${L2("لا توجد طلبات نشطة حالياً. يمكنك مراجعة الطلبات السابقة من تبويب السجل.","No active orders. Check History for past orders.")}</p>`;
-    $("#ordFind").innerHTML = `<div class="oc"><b>${L2("تتبّع طلب برقمه","Track order")}</b>
-      <input id="lkRef" placeholder="PF-1215-1234" dir="ltr" style="margin-top:6px">
-      <input id="lkP4" placeholder="${L2("آخر 4 أرقام من هاتفك","Last 4 digits")}" inputmode="numeric" maxlength="4" dir="ltr" style="margin-top:6px">
-      <button class="cta" id="lkGo" type="button" style="margin-top:6px">${L2("بحث","Search")}</button><div id="lkRes"></div></div>`;
-  }
+  $("#ordList").innerHTML = os.length ? os.map(o => `<div class="oc"><b>${esc(o.orderNo)}</b>${tlHtml(ordStatus(o))}</div>`).join("") : `<p class="sub">${L2("لا توجد طلبات.","No orders.")}</p>`;
   $("#ordX").textContent = T("close");
 }
 
-/* ================= GALLERY & LANG ================= */
 function renderGallery(){
   const main = $("#prodImg"), thumbs = $("#galleryThumbs");
   main.src = PRODUCT_IMAGES[currentMainImage];
@@ -1011,8 +872,10 @@ function applyLang(){
   $("#secShop").textContent = T("secShop"); $("#subShop").textContent = T("subShop");
   $("#prodName").textContent = T("prodName"); $("#prodTag").textContent = T("prodTag");
   $("#prodPrice").innerHTML = fmt(PRICE) + `<small>${T("perPiece")}</small>`;
-  $("#startOrder").textContent = T("addToCart"); $("#askProduct").textContent = T("ask");
-  $("#askProduct").href = `https://wa.me/${PHONE}?text=${encodeURIComponent(isAr()?"مرحباً، أرغب بالاستفسار عن العود 🌿":"Hello, asking about Oud 🌿")}`;
+  $("#startOrder").textContent = Number(STOCK || 0) <= 0 ? L2("نفد المخزون","Out of stock") : T("addToCart");
+  $("#startOrder").disabled = Number(STOCK || 0) <= 0;
+  $("#askProduct").textContent = T("ask");
+  $("#askProduct").href = `https://wa.me/${PHONE}`;
   $("#secHow").textContent = T("secHow"); $("#steps").innerHTML = [T("step1"),T("step2"),T("step3"),T("step4"),T("step5")].map(s=>`<li>${s}</li>`).join("");
   $("#secAbout").textContent = T("secAbout"); $("#about").innerHTML = [[T("about1"),T("about1t")],[T("about2"),T("about2t")],[T("about3"),T("about3t")],[T("about4"),T("about4t")]].map(([a,b])=>`<div class="perk"><b>${a}</b><span>${b}</span></div>`).join("");
   $("#secUse").textContent = T("secUse"); $("#uses").innerHTML = [T("use1"),T("use2"),T("use3"),T("use4")].map(u=>`<li>${u}</li>`).join("");
@@ -1020,13 +883,9 @@ function applyLang(){
   $("#secFaq").textContent = T("secFaq"); $("#faq").innerHTML = [[T("faq1"),T("faq1a")],[T("faq2"),T("faq2a")],[T("faq3"),T("faq3a")],[T("faq4"),T("faq4a")]].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
   $("#wa").textContent = T("wa"); $("#wa").href = `https://wa.me/${PHONE}`;
   $("#cartTitle").textContent = T("cartTitle"); $("#addReviewBtn").textContent = T("addReview");
-  const perks = isAr() ? [["أصلي 100%",""],["التوصيل","غداً أو بعد غد"],["توصيل مجاني","10 حبات أو بدبد"],["الدفع عند التسليم",""]] : [["100% authentic",""],["Delivery","Tomorrow or day after"],["Free delivery","10 pcs or Bidbid"],["COD",""]];
-  $("#perks").innerHTML = perks.map(([a,b]) => `<div class="perk"><b>${a}</b>${b?`<span>${b}</span>`:""}</div>`).join("");
   applyBroadcast(DB.broadcast || ""); paintAccBtn(); renderGallery(); renderReviews(); renderPanel(); renderCart();
-  if(!$("#ordersModal").hidden) renderOrders();
 }
 
-/* ================= ORDER PANEL ================= */
 function calcTotals(){
   const subtotal = cart.reduce((a,i) => a + i.price * i.qty, 0);
   const totalQty = cart.reduce((a,i) => a + i.qty, 0);
@@ -1037,462 +896,77 @@ function calcTotals(){
   return {subtotal, totalQty, dlv, disc, total: subtotal - disc + dlv, hasFree};
 }
 
-function saveStepData(){
-  const g = id => { const el=$(id); return el ? el.value : ""; };
-  if($("#dName")) orderData.name = g("#dName");
-  if($("#dPhone")) orderData.phone = digits(g("#dPhone")).slice(-8);
-  if($("#dZn")) orderData.city = g("#dZn");
-  if($("#dAddr")) orderData.addr = g("#dAddr");
-  if($("#dNote")) orderData.notes = g("#dNote");
-  if($("#dPay")) orderData.pay = g("#dPay");
-  if($("#gName")) orderData.giftName = g("#gName");
-  if($("#gPhone")) orderData.giftPhone = digits(g("#gPhone")).slice(-8);
-  if($("#gCity")) orderData.giftCity = g("#gCity");
-  if($("#gAddr")) orderData.giftAddr = g("#gAddr");
-  if($("#gMsg")) orderData.giftMsg = g("#gMsg");
-  if($("#gHide")) orderData.hideSender = $("#gHide").checked;
-  try{ localStorage.setItem("pf_customer", JSON.stringify(orderData)); }catch(e){}
-}
-
-function validateStep2(){
-  const err = $("#stepErr");
-  const rawPhone = $("#dPhone") ? $("#dPhone").value : (orderData.phone || "");
-  const phone = digits(rawPhone).slice(-8);
-  orderData.phone = phone;
-  if(!/^\d{8}$/.test(phone)){ err.hidden = false; err.textContent = T("phoneErr"); return false; }
-  if(isGift){
-    const gn = ($("#gName")?$("#gName").value:orderData.giftName||"").trim();
-    const gp = digits($("#gPhone")?$("#gPhone").value:orderData.giftPhone||"").slice(-8);
-    const gc = $("#gCity")?$("#gCity").value:orderData.giftCity||"";
-    const ga = ($("#gAddr")?$("#gAddr").value:orderData.giftAddr||"").trim();
-    const nm = ($("#dName")?$("#dName").value:orderData.name||"").trim();
-    if(!nm || !gn || gp.length !== 8 || !gc || !ga){
-      err.hidden = false; err.textContent = T("fillAll"); return false;
-    }
-  } else {
-    const nm = ($("#dName")?$("#dName").value:orderData.name||"").trim();
-    const ct = $("#dZn")?$("#dZn").value:orderData.city||"";
-    const ad = ($("#dAddr")?$("#dAddr").value:orderData.addr||"").trim();
-    if(!nm || !ct || !ad){
-      err.hidden = false; err.textContent = T("fillAll");
-      const firstEmpty = !nm ? $("#dName") : (!ct ? $("#dZn") : $("#dAddr"));
-      if(firstEmpty){ firstEmpty.classList.add("field-err"); firstEmpty.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>firstEmpty.focus(),150); }
-      return false;
-    }
-  }
-  err.hidden = true; return true;
-}
-
-function scrollPanelTop(){
-  const p = $("#panel");
-  if(p && !p.hidden) setTimeout(() => p.scrollIntoView({behavior:"smooth", block:"start"}), 40);
-}
-
-
-/* ================= GIFT CARD DESIGNER v8 ================= */
-const GIFT_THEME_META = {
-  royal:   {bg1:"#180e08", bg2:"#2a180d", border:"#c9963f", ink:"#f5d9a0", brand:"#e8c07a", ar:"ملكي ذهبي", en:"Royal Gold"},
-  emerald: {bg1:"#091c15", bg2:"#123326", border:"#59a880", ink:"#e6f6ee", brand:"#86d4ab", ar:"زمردي فاخر", en:"Emerald"},
-  cream:   {bg1:"#fbf6ea", bg2:"#efe2c6", border:"#b88b3a", ink:"#2b1a10", brand:"#8a5a14", ar:"كريمي ناعم", en:"Ivory Cream"}
-};
-function giftCardThemeName(k){
-  const m = GIFT_THEME_META[k] || GIFT_THEME_META.royal;
-  return isAr() ? m.ar : m.en;
-}
-function renderGiftCardPreview(){
-  const box = $("#giftCardPreview"); if(!box) return;
-  const th = orderData.giftTheme || "royal";
-  const to = (orderData.giftName || "").trim() || (isAr() ? "اسم المُهدى إليه" : "Recipient");
-  const msg = (orderData.giftMsg || "").trim() || (isAr() ? "كل عام وأنت بخير، أتمنى لك أياماً سعيدة مفعمة بالعطر والهناء 🌿" : "Wishing you joyful days filled with elegance and warmth 🌿");
-  const from = orderData.hideSender ? "" : ((orderData.name || "").trim() ? ((isAr() ? "مع التحية، " : "With love, ") + orderData.name.trim()) : "");
-  box.innerHTML = `<div class="gcard t-${esc(th)}">
-    <div class="gc-brand">✦ PRIME FRAGRANCES ✦</div>
-    <div class="gc-to">${isAr()?"إلى: ":"To: "}${esc(to)}</div>
-    <div class="gc-msg">${esc(msg)}</div>
-    ${from ? `<div class="gc-from">${esc(from)}</div>` : ""}
-  </div>`;
-}
-function downloadGiftCardPNG(){
-  const th = orderData.giftTheme || "royal";
-  const m = GIFT_THEME_META[th] || GIFT_THEME_META.royal;
-  const c = document.createElement("canvas");
-  c.width = 900; c.height = 560;
-  const ctx = c.getContext("2d");
-  // Background gradient
-  const g = ctx.createLinearGradient(0, 0, c.width, c.height);
-  g.addColorStop(0, m.bg1); g.addColorStop(1, m.bg2);
-  ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
-  // Outer & inner border
-  ctx.strokeStyle = m.border; ctx.lineWidth = 8; ctx.strokeRect(24, 24, c.width - 48, c.height - 48);
-  ctx.lineWidth = 2; ctx.strokeRect(38, 38, c.width - 76, c.height - 76);
-  // Brand
-  ctx.fillStyle = m.brand; ctx.textAlign = "center"; ctx.direction = isAr() ? "rtl" : "ltr";
-  ctx.font = "bold 24px Amiri, serif"; ctx.fillText("✦ PRIME FRAGRANCES ✦", c.width/2, 96);
-  // To
-  const to = (orderData.giftName || "").trim() || (isAr() ? "اسم المُهدى إليه" : "Recipient");
-  ctx.fillStyle = m.ink; ctx.font = "bold 36px Amiri, serif";
-  ctx.fillText((isAr() ? "إلى: " : "To: ") + to, c.width/2, 165);
-  // Wrapped message
-  const msg = (orderData.giftMsg || "").trim() || (isAr() ? "كل عام وأنت بخير 🌿" : "Best wishes 🌿");
-  ctx.font = "28px Tajawal, sans-serif";
-  const words = msg.split(/\s+/);
-  let line = "", y = 240;
-  const maxW = 720;
-  for(const w of words){
-    const test = line ? line + " " + w : w;
-    if(ctx.measureText(test).width > maxW && line){
-      ctx.fillText(line, c.width/2, y);
-      line = w; y += 44;
-    } else line = test;
-  }
-  if(line) ctx.fillText(line, c.width/2, y);
-  // Optional signature
-  if(!orderData.hideSender && (orderData.name || "").trim()){
-    ctx.fillStyle = m.brand; ctx.font = "bold 28px Amiri, serif";
-    ctx.fillText((isAr() ? "مع التحية، " : "With love, ") + orderData.name.trim(), c.width/2, 465);
-  }
-  const a = document.createElement("a");
-  a.download = "Prime-Gift-Card.png";
-  a.href = c.toDataURL("image/png");
-  a.click();
-  toast(isAr() ? "تم حفظ بطاقة الهدية كصورة ✅ يمكنك إرسالها في واتساب" : "Gift card saved as PNG ✅");
-}
-
 function renderPanel(){
   if($("#panel").hidden) return;
+  if(Number(STOCK || 0) <= 0){
+    $("#panel").innerHTML = `<div class="step-anim"><div class="err-msg">${L2("⛔ نفد المخزون حالياً، لا يمكن إتمام الشراء حتى توفر دفعة جديدة.","⛔ Out of stock. Ordering is temporarily unavailable.")}</div></div>`;
+    return;
+  }
   const total = PRICE * qty, freeCity = isFreeWilayat(orderData.city), hasFree = qty >= FREE_MIN || freeCity;
   const dlv = hasFree ? 0 : DELIVERY_COST;
   const disc = Math.round(total * (freeCity ? 0 : couponPct) / 100 * 1000) / 1000;
-  const stepCls = s => step===s ? "on" : (step>s ? "done" : "");
-  let html = `<div class="stepper">
-    <button type="button" class="${stepCls(1)}" data-step="1"><span class="num">${step>1?"✓":1}</span>${isAr()?"الكمية":"Qty"}</button>
-    <button type="button" class="${stepCls(2)}" data-step="2"><span class="num">${step>2?"✓":2}</span>${isAr()?"التوصيل":"Delivery"}</button>
-    <button type="button" class="${stepCls(3)}" data-step="3"><span class="num">3</span>${isAr()?"الدفع":"Pay"}</button>
-  </div>`;
-
-  if(step === 1){
-    html += `<div class="stock ${STOCK<=15?"":"ok"}">${STOCK<=15?T("stockLow").replace("{n}",STOCK):T("stockOk")}</div>
-      <div class="qty"><span>${T("qty")}</span><button type="button" id="btnMinus">−</button><output>${qty}</output><button type="button" id="btnPlus">+</button></div>
-      <div class="quick-qty" id="quickQty">
-        ${[1,3,5,10].map(n => `<button type="button" data-qq="${n}" class="${qty===n?"on":""}">${n}<small>${n>=FREE_MIN ? (isAr()?"شحن مجاني":"Free ship") : (isAr()?"حبات":"pcs")}</small></button>`).join("")}
-      </div>
-      <div class="freebar ${hasFree?"done":""}"><div class="fb-text"><span>${hasFree?T("freeShipDone"):T("freeShipNeed").replace("{n}",FREE_MIN-qty)}</span><span>${qty}/${FREE_MIN}</span></div><div class="fb-track"><div class="fb-fill" style="width:${Math.min(100,qty/FREE_MIN*100)}%"></div></div></div>
-      <div class="coupon-row"><input id="couponInput" placeholder="${T("couponPh")}" value="${coupon||""}" ${freeCity?"disabled":""}><button type="button" id="applyCoupon" ${freeCity?"disabled":""}>${T("apply")}</button>${coupon&&!freeCity?`<button type="button" class="rm-coupon" id="removeCoupon">✕</button>`:""}</div>
-      <div id="couponMsg">${freeCity?`<p class="err-msg">${T("couponBlockedBidbid")}</p>`:""}</div>
-      <div class="sum"><div><dt>${T("subtotal")}</dt><dd>${fmt(total)}</dd></div>${disc>0?`<div class="discount"><dt>${T("discount")}</dt><dd>- ${fmt(disc)}</dd></div>`:""}<div><dt>${T("delivery")}</dt><dd>${hasFree?T("free"):fmt(dlv)}</dd></div><div class="tt"><dt>${T("total")}</dt><dd>${fmt(total-disc+dlv)}</dd></div></div>`;
-  } else if(step === 2){
-    html += `<div class="err-msg" id="stepErr" hidden></div>
-      <label class="chk"><input type="checkbox" id="giftChk" ${isGift?"checked":""}> ${T("gift")}</label>
-      ${isGift?`<div class="gift">
-        <label class="req">${T("giftName")}<input id="gName" value="${esc(orderData.giftName)}"></label>
-        <label class="req">${T("giftPhone")}<div class="phone-wrap"><span>+968</span><input id="gPhone" type="tel" inputmode="numeric" maxlength="8" value="${esc(orderData.giftPhone)}"></div></label>
-        <label class="req">${T("giftCity")}<select id="gCity"><option value="">${T("selectWilayat")}</option>${wilOpts(orderData.giftCity)}</select></label>
-        <label class="req">${T("giftAddr")}<textarea id="gAddr" rows="2">${esc(orderData.giftAddr)}</textarea></label>
-        <label>${isAr()?"رسالة البطاقة (اكتب أي شيء تريده)":"Card message (write anything)"}<textarea id="gMsg" rows="3" placeholder="${isAr()?"مثال: كل عام وأنت بخير، هدية تعبّر عن تقديري لك...":"Example: Best wishes, a special gift for you..."}">${esc(orderData.giftMsg || "")}</textarea></label>
-        <label class="chk"><input type="checkbox" id="gHide" ${orderData.hideSender?"checked":""}> ${isAr()?"بدون توقيع اسمي (إخفاء اسم المرسل)":"Hide my name (no signature)"}</label>
-        <div style="font-size:12px;color:var(--mute);margin-top:8px">${isAr()?"اختر ثيم بطاقة الهدية:":"Choose gift card theme:"}</div>
-        <div class="gift-themes" id="giftThemes">
-          <button type="button" data-gt="royal" class="${(orderData.giftTheme||"royal")==="royal"?"on":""}">👑 ${isAr()?"ملكي ذهبي":"Royal Gold"}</button>
-          <button type="button" data-gt="emerald" class="${orderData.giftTheme==="emerald"?"on":""}">🌿 ${isAr()?"زمردي فاخر":"Emerald"}</button>
-          <button type="button" data-gt="cream" class="${orderData.giftTheme==="cream"?"on":""}">🤍 ${isAr()?"كريمي ناعم":"Ivory Cream"}</button>
-        </div>
-        <div class="gcard-wrap" id="giftCardPreview"></div>
-        <div class="gcard-acts">
-          <button type="button" class="cta ghost" id="dlGiftCardBtn">🖼️ ${isAr()?"حفظ البطاقة كصورة (PNG)":"Save card as PNG"}</button>
-        </div>
-      </div>`:""}
-      <label class="req">${T("name")}<input id="dName" value="${esc(orderData.name)}"></label>
-      <label class="req">${T("phone")}<div class="phone-wrap"><span>+968</span><input id="dPhone" type="tel" inputmode="numeric" maxlength="8" value="${esc(orderData.phone)}"></div></label>
-      ${!isGift?`<label class="req">${T("city")}<select id="dZn"><option value="">${T("selectWilayat")}</option>${wilOpts(orderData.city)}</select></label><label class="req">${T("address")}<textarea id="dAddr" rows="2">${esc(orderData.addr)}</textarea></label>`:""}
-      <label>${T("notes")}<textarea id="dNote" rows="2">${esc(orderData.notes)}</textarea></label>`;
-  } else {
-    html += `<div class="sum"><div><dt>${T("subtotal")}</dt><dd>${fmt(total)}</dd></div>${disc>0?`<div class="discount"><dt>${T("discount")}</dt><dd>- ${fmt(disc)}</dd></div>`:""}<div><dt>${T("delivery")}</dt><dd>${hasFree?T("free"):fmt(dlv)}</dd></div><div class="tt"><dt>${T("total")}</dt><dd>${fmt(total-disc+dlv)}</dd></div></div>
-      <label>${T("payMethod")}<select id="dPay"><option value="COD" ${orderData.pay==="COD"?"selected":""}>${T("payCOD")}</option><option value="PREPAID" ${orderData.pay==="PREPAID"?"selected":""}>${T("payPrepaid")}</option></select></label>`;
-  }
-  html += `<div class="nav">${step>1?`<button type="button" class="cta ghost" id="btnPrev">${T("prev")}</button>`:""}${step<3?`<button type="button" class="cta" id="btnNext">${T("next")}</button>`:`<button type="button" class="cta" id="btnAdd">${T("add")}</button>`}</div>`;
+  let html = `<div class="qty"><span>${T("qty")}</span><button type="button" id="btnMinus">−</button><output>${qty}</output><button type="button" id="btnPlus">+</button></div>
+    <div class="sum"><div><dt>${T("subtotal")}</dt><dd>${fmt(total)}</dd></div><div><dt>${T("delivery")}</dt><dd>${hasFree?T("free"):fmt(dlv)}</dd></div><div class="tt"><dt>${T("total")}</dt><dd>${fmt(total-disc+dlv)}</dd></div></div>
+    <button type="button" class="cta" id="btnAdd">${T("add")}</button>`;
   $("#panel").innerHTML = `<div class="step-anim">${html}</div>`;
-  $$("#quickQty button").forEach(b => b.onclick = () => {
-    const n = +b.dataset.qq;
-    if(n >= 1 && n <= STOCK){ qty = n; renderPanel(); updateStickyBar(); }
-  });
-
-  if($("#btnMinus")) $("#btnMinus").onclick = () => { if(qty>1){ qty--; renderPanel(); } };
-  if($("#btnPlus")) $("#btnPlus").onclick = () => { if(qty<STOCK){ qty++; renderPanel(); } };
-  if($("#applyCoupon")) $("#applyCoupon").onclick = () => {
-    const c = COUPONS[($("#couponInput").value||"").trim().toUpperCase()];
-    if(c){ coupon = ($("#couponInput").value||"").trim().toUpperCase(); couponPct = c.pct; toast(T("couponOk")); }
-    else { coupon = null; couponPct = 0; toast(T("couponBad")); }
-    renderPanel();
-  };
-  if($("#removeCoupon")) $("#removeCoupon").onclick = () => { coupon = null; couponPct = 0; renderPanel(); };
-  if($("#giftChk")) $("#giftChk").onchange = e => { saveStepData(); isGift = e.target.checked; renderPanel(); };
-  if($("#dZn")) $("#dZn").onchange = e => { orderData.city = e.target.value; if(isFreeWilayat(e.target.value)){ coupon = null; couponPct = 0; toast(T("freeBidbid")); } renderPanel(); };
-  // Live-save Step 2 inputs so values never vanish on re-render
-  renderGiftCardPreview();
-  $$("#giftThemes button").forEach(b => b.onclick = () => {
-    orderData.giftTheme = b.dataset.gt;
-    $$("#giftThemes button").forEach(x => x.classList.toggle("on", x.dataset.gt === orderData.giftTheme));
-    saveStepData(); renderGiftCardPreview();
-  });
-  if($("#gHide")) $("#gHide").onchange = e => {
-    orderData.hideSender = e.target.checked;
-    saveStepData(); renderGiftCardPreview();
-  };
-  if($("#dlGiftCardBtn")) $("#dlGiftCardBtn").onclick = downloadGiftCardPNG;
-  ["#dName","#dPhone","#dZn","#dAddr","#dNote","#gName","#gPhone","#gCity","#gAddr","#gMsg"].forEach(sel => {
-    const el = $(sel); if(!el) return;
-    const ev = (el.tagName === "SELECT" || el.type === "date") ? "change" : "input";
-    el.addEventListener(ev, () => {
-      if(sel === "#dPhone" || sel === "#gPhone") el.value = digits(el.value).slice(-8);
-      saveStepData();
-      if(sel === "#dName" || sel === "#gName" || sel === "#gMsg") renderGiftCardPreview();
-    });
-  });
-  if($("#btnPrev")) $("#btnPrev").onclick = () => { saveStepData(); step--; renderPanel(); scrollPanelTop(); };
-  if($("#btnNext")) $("#btnNext").onclick = () => { saveStepData(); if(step===2 && !validateStep2()) return; step++; renderPanel(); scrollPanelTop(); };
-  if($("#btnAdd")) $("#btnAdd").onclick = () => {
-    saveStepData();
+  $("#btnMinus").onclick = () => { if(qty>1){ qty--; renderPanel(); } };
+  $("#btnPlus").onclick = () => { if(qty<STOCK){ qty++; renderPanel(); } };
+  $("#btnAdd").onclick = () => {
     const ex = cart.find(i => i.id === "oud");
     if(ex) ex.qty += qty; else cart.push({id:"oud", name:T("prodName"), price:PRICE, qty, gift:isGift});
-    saveCart(); try{ localStorage.setItem("pf_customer", JSON.stringify(orderData)); }catch(e){}
-    updateBadge(); renderCart(); $("#drawer").classList.add("open"); $("#overlay").classList.add("open"); toast(T("addedCart"));
+    saveCart(); updateBadge(); renderCart(); $("#drawer").classList.add("open"); $("#overlay").classList.add("open");
   };
 }
 
 function updateBadge(){ const n = cart.reduce((a,i)=>a+i.qty,0); $("#cartBadge").hidden = n===0; $("#cartBadge").textContent = n; }
 function buildOrderNo(){ const d = new Date(), p = n => String(n).padStart(2,"0"); return `PF-${p(d.getDate())}${p(d.getMonth()+1)}-${Math.floor(1000+Math.random()*9000)}`; }
 
-function buildOrderMessage(orderNo){
-  const t = calcTotals(), ar = isAr();
-  const lines = [
-    ar?"طلب جديد":"New order",
-    (ar?"رقم الطلب: ":"Order No: ") + orderNo,
-    (ar?"المنتج: ":"Product: ") + T("prodName"),
-    (ar?"الكمية: ":"Quantity: ") + t.totalQty,
-    (ar?"قيمة المنتج: ":"Product value: ") + fmt(t.subtotal),
-    t.disc>0 ? (ar?"خصم الكوبون: - ":"Coupon discount: - ") + fmt(t.disc) : "",
-    (ar?"التوصيل: ":"Delivery: ") + (t.hasFree ? T("free") : fmt(t.dlv)),
-    (ar?"الإجمالي: ":"Total: ") + fmt(t.total),
-    isGift ? `🎁 طلب هدية\nالمُهدى إليه: ${orderData.giftName}\nهاتفه: +968${orderData.giftPhone}\nولايته: ${orderData.giftCity}\nعنوانه: ${orderData.giftAddr}\nثيم بطاقة الهدية: ${giftCardThemeName(orderData.giftTheme)}\nرسالة البطاقة: ${orderData.giftMsg || "-"}\nإخفاء اسم المرسل: ${orderData.hideSender ? "نعم" : "لا"}\nاسم المرسل: ${orderData.name}\nهاتف المرسل: +968${orderData.phone}` : `${ar?"الاسم: ":"Name: "}${orderData.name}\n${ar?"الهاتف: +968":"Phone: +968"}${orderData.phone}\n${ar?"المدينة: ":"City: "}${orderData.city}\n${ar?"العنوان: ":"Address: "}${orderData.addr}`,
-    (ar?"الدفع: ":"Payment: ") + (orderData.pay==="PREPAID"?T("payPrepaid"):T("payCOD")),
-    (ar?"ملاحظات: ":"Notes: ") + (orderData.notes || "-")
-  ].filter(Boolean);
-  return lines.join("\n");
-}
-
 function renderCart(){
   const body = $("#dBody"), foot = $("#dFoot");
   if(!cart.length){ body.innerHTML = `<div class="cart-empty">${T("cartEmpty")}</div>`; foot.innerHTML = ""; return; }
-  body.innerHTML = cart.map(i => `<div class="cart-item"><img src="${PRODUCT_IMAGES[0]}" alt=""><div><h4>${esc(i.name)}</h4><small>${fmt(i.price)} × ${i.qty}</small></div><div class="controls"><button type="button" data-cm="${i.id}">−</button><span>${i.qty}</span><button type="button" data-cp="${i.id}">+</button><button type="button" data-crm="${i.id}" style="border:0;color:var(--bad)">✕</button></div></div>`).join("");
+  body.innerHTML = cart.map(i => `<div class="cart-item"><img src="${PRODUCT_IMAGES[0]}" alt=""><div><h4>${esc(i.name)}</h4><small>${fmt(i.price)} × ${i.qty}</small></div><div class="controls"><button type="button" data-cm="${i.id}">−</button><span>${i.qty}</span><button type="button" data-cp="${i.id}">+</button></div></div>`).join("");
   const t = calcTotals();
-  foot.innerHTML = `<div class="sum"><div><dt>${T("subtotal")}</dt><dd>${fmt(t.subtotal)}</dd></div>${t.disc>0?`<div class="discount"><dt>${T("discount")}</dt><dd>- ${fmt(t.disc)}</dd></div>`:""}<div><dt>${T("delivery")}</dt><dd>${t.hasFree?T("free"):fmt(t.dlv)}</dd></div><div class="tt"><dt>${T("total")}</dt><dd>${fmt(t.total)}</dd></div></div><a class="cta" id="checkoutBtn">${T("sendWa")}</a>`;
-
-  $$("#dBody [data-cm]").forEach(b => b.onclick = () => { const i = cart.find(x=>x.id===b.dataset.cm); if(i&&i.qty>1){ i.qty--; saveCart(); renderCart(); updateBadge(); } });
-  $$("#dBody [data-cp]").forEach(b => b.onclick = () => { const i = cart.find(x=>x.id===b.dataset.cp); if(i){ i.qty++; saveCart(); renderCart(); updateBadge(); } });
-  $$("#dBody [data-crm]").forEach(b => b.onclick = () => { if(!inlineConfirm(b)) return; cart = cart.filter(x=>x.id!==b.dataset.crm); saveCart(); renderCart(); updateBadge(); });
-
+  foot.innerHTML = `<div class="sum"><div class="tt"><dt>${T("total")}</dt><dd>${fmt(t.total)}</dd></div></div><a class="cta" id="checkoutBtn">${T("sendWa")}</a>`;
   $("#checkoutBtn").onclick = async ev => {
     ev.preventDefault();
-    const btn = $("#checkoutBtn"); if(btn.dataset.busy === "1") return;
-    btn.dataset.busy = "1"; btn.textContent = L2("جارٍ تسجيل الطلب...","Registering...");
-    const orderNo = buildOrderNo(), msg = buildOrderMessage(orderNo), tNow = calcTotals();
-    const waUrl = `https://wa.me/${digits(PHONE)}?text=${encodeURIComponent(msg)}`;
-    const u = currentUser();
-    const ordRec = {
-      ref: orderNo, ts: Date.now(), name: orderData.name, phone: "+968" + orderData.phone, email: u ? u.email : "",
-      city: isGift ? orderData.giftCity : orderData.city, addr: isGift ? orderData.giftAddr : orderData.addr,
-      qty: tNow.totalQty, sub: tNow.subtotal, dis: tNow.disc, free: tNow.hasFree, tot: tNow.total,
-      pv: Math.max(0, tNow.subtotal - tNow.disc), pay: orderData.pay, notes: orderData.notes, raw: msg,
-      gift: isGift ? {name:orderData.giftName, phone:"+968"+orderData.giftPhone, wil:orderData.giftCity, addr:orderData.giftAddr, msg:orderData.giftMsg||"", theme:giftCardThemeName(orderData.giftTheme), hide:!!orderData.hideSender} : null
-    };
-
-    const storedOrder = {
-      orderNo, date: new Date().toISOString(), msg, status:"new", p4:digits(orderData.phone).slice(-4),
-      qty:tNow.totalQty, sub:tNow.subtotal, dis:tNow.disc, free:tNow.hasFree, dlv:tNow.dlv, total:tNow.total,
-      name:orderData.name, phone:"+968"+orderData.phone, email:u?u.email:"",
-      city:isGift?orderData.giftCity:orderData.city, addr:isGift?orderData.giftAddr:orderData.addr,
-      pay:orderData.pay, items: cart.map(i => ({name:i.name, qty:i.qty, price:i.price}))
-    };
-
-    const orders = myOrders();
-    orders.push(storedOrder);
-    try{ localStorage.setItem("pf_orders", JSON.stringify(orders)); }catch(e){}
-    try{ const l = getLast(); l[orderNo] = "new"; localStorage.setItem("pf_last", JSON.stringify(l)); }catch(e){}
-
-    const res = await Promise.race([cloudSend("orders", ordRec), new Promise(r => setTimeout(() => r("pending"), 6000))]);
-    fetch("https://snowy-shadow-1a0f.3zzeezb.workers.dev/new-order", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(ordRec)
-    }).catch(() => {});
-    cart = []; saveCart(); updateBadge(); playChime();
-    $("#drawer").classList.remove("open"); $("#overlay").classList.remove("open");
-    toast(T("prepared") + " " + orderNo + (res==="ok"?" ✅":""));
-
-    // Reset order panel & return smoothly to homepage top after order
-    qty = 1; step = 1; isGift = false; coupon = null; couponPct = 0;
-    if($("#panel")) $("#panel").hidden = true;
-    try{ window.scrollTo({top:0, behavior:"smooth"}); }catch(e){ window.scrollTo(0,0); }
-    setTimeout(() => { $("#reviewModal").hidden = false; }, 350);
-    setTimeout(() => { location.href = waUrl; }, 900);
+    const tNow = calcTotals();
+    if(Number(STOCK || 0) <= 0 || tNow.totalQty > Number(STOCK || 0)){
+      toast(L2("⛔ المخزون غير كافٍ أو نفد حالياً","⛔ Out of stock"));
+      return;
+    }
+    const orderNo = buildOrderNo();
+    const ordRec = { ref:orderNo, ts:Date.now(), name:orderData.name||"عميل", phone:"+968"+(orderData.phone||""), city:orderData.city||"", addr:orderData.addr||"", qty:tNow.totalQty, sub:tNow.subtotal, dis:tNow.disc, free:tNow.hasFree, tot:tNow.total, pv:Math.max(0,tNow.subtotal-tNow.disc), pay:orderData.pay, notes:orderData.notes };
+    const orders = myOrders(); orders.push({orderNo, date:new Date().toISOString(), qty:tNow.totalQty, total:tNow.total, status:"new"});
+    localStorage.setItem("pf_orders", JSON.stringify(orders));
+    await cloudSend("orders", ordRec);
+    fetch("https://snowy-shadow-1a0f.3zzeezb.workers.dev/new-order", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(ordRec) }).catch(()=>{});
+    cart = []; saveCart(); updateBadge(); $("#drawer").classList.remove("open"); $("#overlay").classList.remove("open");
+    toast(T("prepared") + " " + orderNo);
   };
 }
 
-/* ================= EVENTS ================= */
-$("#startOrder").onclick = () => { $("#panel").hidden = false; step = 1; renderPanel(); $("#panel").scrollIntoView({behavior:"smooth"}); };
+$("#startOrder").onclick = () => { $("#panel").hidden = false; step = 1; renderPanel(); };
 $("#cartBtn").onclick = () => { renderCart(); $("#drawer").classList.add("open"); $("#overlay").classList.add("open"); };
-$("#drawerClose").onclick = $("#overlay").onclick = () => { $("#drawer").classList.remove("open"); $("#overlay").classList.remove("open"); updateStickyBar(); };
+$("#drawerClose").onclick = $("#overlay").onclick = () => { $("#drawer").classList.remove("open"); $("#overlay").classList.remove("open"); };
 $("#lbx").onclick = () => { $("#lb").hidden = true; };
-$("#addReviewBtn").onclick = () => { $("#reviewName").value = orderData.name || ""; $("#reviewModal").hidden = false; };
-$("#closeReview").onclick = () => { $("#reviewModal").hidden = true; updateStickyBar(); };
+$("#addReviewBtn").onclick = () => { $("#reviewModal").hidden = false; };
+$("#closeReview").onclick = () => { $("#reviewModal").hidden = true; };
 $("#themeBtn").onclick = () => { const cur = document.documentElement.dataset.theme; document.documentElement.dataset.theme = cur==="light"?"dark":"light"; };
-$("#langBtn").onclick = () => { LANG = isAr()?"en":"ar"; try{ localStorage.setItem("pf_lang", LANG); }catch(e){} applyLang(); };
-$("#ordBtn").onclick = () => { ordView = activeNotes().some(n => !n.read) ? "notifs" : "orders"; $("#ordersModal").hidden = false; renderOrders(); pollStatus(); updateStickyBar(); };
-$("#ordX").onclick = () => { $("#ordersModal").hidden = true; markNotesRead(); updateStickyBar(); };
-$("#accBtn").onclick = () => { $("#accModal").hidden = false; renderAccModal(); updateStickyBar(); };
-$("#accClose").onclick = () => { $("#accModal").hidden = true; updateStickyBar(); };
-
-$("#accModal").addEventListener("click", async e => {
-  const t = e.target;
-  if(t.dataset.atab){ accTab = t.dataset.atab; renderAccModal(); return; }
-  if(t.id === "pfULogout"){
-    try{ localStorage.removeItem("pf_cur_user"); }catch(x){}
-    paintAccBtn(); renderAccModal(); toast(L2("تم تسجيل الخروج","Signed out")); return;
-  }
-  if(t.id === "pfUSave"){
-    const u = currentUser(); if(!u) return;
-    u.name = ($("#pfUName").value||"").trim();
-    u.phone = digits($("#pfUPhone").value||"").slice(-8);
-    u.city = $("#pfUCity").value;
-    u.addr = ($("#pfUAddr").value||"").trim();
-    const users = getUsers(); users[u.email] = u; setUsers(users);
-    loadUserProfileIntoOrder(u);
-    cloudSend("accounts", {email:u.email, name:u.name, phone:u.phone, city:u.city, addr:u.addr, ts:Date.now()});
-    toast(L2("تم حفظ بياناتك ✅","Profile saved ✅"));
-    $("#accModal").hidden = true;
-    return;
-  }
-  if(t.id === "auSubmit"){
-    const err = $("#accErr");
-    const email = ($("#auEmail").value||"").trim().toLowerCase();
-    const pass = ($("#auPass").value||"").trim();
-    if(!email || !email.includes("@")){ err.hidden = false; err.textContent = L2("أدخل بريداً إلكترونياً صحيحاً","Enter a valid email"); return; }
-    if(pass.length < 4){ err.hidden = false; err.textContent = L2("كلمة المرور 4 أحرف على الأقل","Password min 4 chars"); return; }
-    const users = getUsers();
-    const passHash = fh("pfu|" + email + "|" + pass);
-    if(accTab === "reg"){
-      if(users[email]){ err.hidden = false; err.textContent = L2("هذا البريد مسجّل مسبقاً","Email already registered"); return; }
-      const name = ($("#auName")?.value||"").trim();
-      const u = {email, passHash, name, phone:orderData.phone||"", city:orderData.city||"", addr:orderData.addr||"", ts:Date.now()};
-      users[email] = u; setUsers(users);
-      try{ localStorage.setItem("pf_cur_user", email); }catch(x){}
-      loadUserProfileIntoOrder(u);
-      cloudSend("accounts", {email:u.email, name:u.name, phone:u.phone, city:u.city, addr:u.addr, ts:u.ts});
-      toast(L2("تم إنشاء حسابك وحفظ بياناتك ✅","Account created ✅"));
-    } else {
-      const u = users[email];
-      if(!u || u.passHash !== passHash){ err.hidden = false; err.textContent = L2("البريد أو كلمة المرور غير صحيحة","Invalid email or password"); return; }
-      try{ localStorage.setItem("pf_cur_user", email); }catch(x){}
-      loadUserProfileIntoOrder(u);
-      toast(L2("مرحباً بعودتك! ✅","Welcome back! ✅"));
-    }
-    paintAccBtn(); $("#accModal").hidden = true; renderPanel();
-  }
-});
-
-$("#ordersModal").addEventListener("click", async e => {
-  const ovBtn = e.target.closest("[data-ov]");
-  if(ovBtn){
-    ordView = ovBtn.dataset.ov;
-    if(ordView === "notifs") markNotesRead();
-    renderOrders();
-    return;
-  }
-  const t = e.target;
-  if(t.dataset.inv){
-    const o = myOrders().find(x => x.orderNo === t.dataset.inv);
-    if(o) openInvoicePDF(o);
-    return;
-  }
-  if(t.id === "ordRef"){ t.innerHTML = '<span class="spin">🔄</span>'; await pollStatus(); renderOrders(); }
-  if(t.id === "notifBtn"){ try{ await Notification.requestPermission(); }catch(x){} renderOrders(); }
-  if(t.id === "lkGo"){
-    const ref = ($("#lkRef").value||"").trim().toUpperCase(), p4 = ($("#lkP4").value||"").trim(), r = $("#lkRes");
-    if(cloudOn()) await pollStatus();
-    const tr = CST[ref] || DB.trk[ref];
-    if(tr && fh(p4) === tr.h) r.innerHTML = `<div style="margin-top:8px">${tlHtml(tr.s)}<p style="color:var(--gold2);font-weight:700">${stCust(tr.s)}</p><small>${dtf(tr.u)}</small></div>`;
-    else r.innerHTML = `<div class="err-msg" style="margin-top:8px">${L2("لا توجد نتيجة مطابقة.","No match found.")}</div>`;
-  }
-});
-
-$$("#starPicker span").forEach(s => s.onclick = () => {
-  reviewStars = +s.dataset.v;
-  $$("#starPicker span").forEach(x => x.classList.toggle("on", +x.dataset.v <= reviewStars));
-});
+$("#langBtn").onclick = () => { LANG = isAr()?"en":"ar"; localStorage.setItem("pf_lang", LANG); applyLang(); };
+$("#ordBtn").onclick = () => { $("#ordersModal").hidden = false; renderOrders(); pollStatus(); };
+$("#ordX").onclick = () => { $("#ordersModal").hidden = true; markNotesRead(); };
+$("#accBtn").onclick = () => { $("#accModal").hidden = false; renderAccModal(); };
+$("#accClose").onclick = () => { $("#accModal").hidden = true; };
+$$("#starPicker span").forEach(s => s.onclick = () => { reviewStars = +s.dataset.v; $$("#starPicker span").forEach(x => x.classList.toggle("on", +x.dataset.v <= reviewStars)); });
 $("#submitReview").onclick = async () => {
   const name = ($("#reviewName").value||"").trim(), text = ($("#reviewText").value||"").trim();
-  if(!name) return toast(T("rvNameReq"));
-  if(!reviewStars) return toast(T("rvPickStars"));
-  if(!text) return toast(T("rvWrite"));
-  const os = myOrders(), last = os[os.length - 1];
-  const rv = { name, stars:reviewStars, text, buyer:isBuyer(), ts:Date.now(), ref:last?last.orderNo:"", h:last?fh(String(last.p4||"")):"" };
-  reviews.unshift(rv);
-  try{ const sv = JSON.parse(localStorage.getItem("pf_reviews")||"[]"); sv.unshift(rv); localStorage.setItem("pf_reviews", JSON.stringify(sv.slice(0,20))); }catch(e){}
-  renderReviews();
-  await cloudSend("reviews", rv);
-  $("#reviewModal").hidden = true;
-  toast(T("rvThanks"));
+  if(!name || !reviewStars || !text) return;
+  const rv = { name, stars:reviewStars, text, buyer:isBuyer(), ts:Date.now() };
+  reviews.unshift(rv); renderReviews(); await cloudSend("reviews", rv); $("#reviewModal").hidden = true;
 };
-
-document.addEventListener("visibilitychange", () => { if(!document.hidden){ checkNotify(); pollStatus(); } });
-
-
-/* ================= UX v7: STICKY BAR & LAST ORDER REORDER ================= */
-function updateStickyBar(){
-  const bar = $("#stickyBar"), lbl = $("#scLbl"), val = $("#scVal"), btn = $("#scBtn");
-  if(!bar || !lbl || !val || !btn) return;
-  const anyModal = (!$("#ordersModal").hidden) || (!$("#accModal").hidden) || (!$("#reviewModal").hidden) || $("#drawer").classList.contains("open");
-  bar.classList.toggle("hide", anyModal);
-  const cQty = cart.reduce((a,i) => a + i.qty, 0);
-  if(cQty > 0){
-    const t = calcTotals();
-    lbl.textContent = L2(`السلة (${cQty})`, `Cart (${cQty})`);
-    val.textContent = fmt(t.total);
-    btn.textContent = L2("إتمام الطلب", "Checkout");
-    btn.onclick = () => { renderCart(); $("#drawer").classList.add("open"); $("#overlay").classList.add("open"); updateStickyBar(); };
-  } else {
-    lbl.textContent = L2("السعر للحبة", "Per piece");
-    val.textContent = fmt(PRICE);
-    btn.textContent = L2("اطلب الآن", "Order now");
-    btn.onclick = () => { $("#panel").hidden = false; step = 1; renderPanel(); scrollPanelTop(); };
-  }
-}
-
-function renderLastOrderCard(){
-  const slot = $("#lastOrdSlot"); if(!slot) return;
-  const os = myOrders();
-  if(!os.length){ slot.innerHTML = ""; return; }
-  const last = os[os.length - 1];
-  const q = last.qty || 1;
-  slot.innerHTML = `<div class="last-ord-card">
-    <div class="lo-txt"><b>↺ ${L2("آخر طلب لك","Your last order")}: ${esc(q)} ${L2("حبات","pcs")}</b><span>${fmt(last.total || (q * PRICE))}</span></div>
-    <button class="cta" id="reorderBtn" type="button">${L2("اطلب مرة أخرى","Reorder")}</button>
-  </div>`;
-  const rb = $("#reorderBtn");
-  if(rb) rb.onclick = () => {
-    const ex = cart.find(i => i.id === "oud");
-    if(ex) ex.qty += q; else cart.push({id:"oud", name:T("prodName"), price:PRICE, qty:q, gift:false});
-    saveCart(); updateBadge(); renderCart();
-    $("#drawer").classList.add("open"); $("#overlay").classList.add("open");
-    toast(L2("تمت إضافة طلبك السابق للسلة ✅","Last order added to cart ✅"));
-    updateStickyBar();
-  };
-}
 
 applyLang();
 updateBadge();
-renderLastOrderCard();
-updateStickyBar();
 paintBadge();
 pollStatus().then(flushOutbox);
 </script>
