@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Prime Oud — لوحة التحكم الكاملة</title>
+<meta name="description" content="لوحة تحكم متجر Prime Oud — تأكيد وحذف الطلبات سحابياً، تعديل وحذف التقييمات، المنتجات، الكوبونات، أختام الولاء، وتطبيق PWA.">
+<link rel="manifest" href="./admin-manifest.json">
+<meta name="theme-color" content="#c9963f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prime Admin">
+<link rel="apple-touch-icon" href="./oud2.JPEG">
+<link rel="icon" type="image/jpeg" href="./oud2.JPEG">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#0d0806;--card:#1a110b;--card2:#24160e;--line:#332216;--line2:#4e3623;
+  --ink:#f2e8d5;--mute:#a89478;--gold:#c9963f;--gold2:#e8c07a;--gold3:#f5d9a0;
+  --ok:#8fae6a;--bad:#d9806a;--red:#e5484d;--r:18px;--maxw:460px;
+  --shadow:0 12px 32px rgba(0,0,0,.42);
+}
+:root[data-theme="light"]{
+  --bg:#f6eedd;--card:#fbf6ea;--card2:#efe3cb;--line:#dfd0b4;--line2:#c2aa80;
+  --ink:#2b1a10;--mute:#6d5a45;--gold:#8a5a14;--gold2:#6e450c;--gold3:#5a3708;
+  --ok:#4f6a2b;--bad:#a8432c;
+  --shadow:0 10px 28px rgba(43,26,16,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;scroll-behavior:smooth;overflow-x:hidden;width:100%}
+body{
+  background:var(--bg);color:var(--ink);font:15px/1.65 Tajawal,Tahoma,sans-serif;
+  padding:env(safe-area-inset-top,0px) 0 calc(88px + env(safe-area-inset-bottom,0px));
+  min-height:100vh;transition:background .3s,color .3s;
+}
+h1,h2,h3,h4{font-family:Amiri,serif;color:var(--gold3);line-height:1.3}
+button,input,select,textarea{font:inherit;color:inherit;font-size:16px}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 14px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:30;background:rgba(13,8,6,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+:root[data-theme="light"] .top{background:rgba(246,238,221,.95)}
+.top .wrap{display:flex;align-items:center;gap:8px;height:56px}
+.logo{font-family:Amiri,serif;font-size:19px;font-weight:700;color:var(--gold2);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gold2);display:grid;place-items:center;cursor:pointer;font-size:15px;flex:none}
+.badge{position:absolute;top:-4px;inset-inline-start:-4px;background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.pill{background:var(--card2);border:1px solid var(--line2);color:var(--gold2);border-radius:30px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+
+/* PWA Bar */
+.pwa-bar{background:var(--card2);border-bottom:1px solid var(--gold);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.pwa-bar span{color:var(--gold3)}
+
+/* Auth */
+.auth-card{margin-top:26px;background:var(--card);border:1px solid rgba(201,150,63,.35);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.err-box{background:rgba(217,128,106,.14);border:1px solid var(--bad);color:var(--bad);border-radius:12px;padding:9px 12px;font-size:13px;text-align:center;margin-bottom:10px}
+
+/* KPIs */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.kpi b{display:block;font-family:Amiri,serif;font-size:20px;color:var(--gold3);line-height:1.15}
+.kpi span{font-size:11px;color:var(--mute)}
+
+/* Tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--mute);border-radius:30px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+
+/* Cards & Inputs */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:10px;box-shadow:var(--shadow)}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute);margin-bottom:10px}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stack{display:grid;gap:10px;margin-top:10px}
+.item{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--card);border:1px solid var(--line2);color:var(--gold2);font-weight:700}
+.tag.ok{color:var(--ok);border-color:rgba(143,174,106,.45)}
+.tag.bad{color:var(--bad);border-color:rgba(217,128,106,.45)}
+.st-sel{width:auto;padding:6px 10px;font-size:12px;border-radius:20px}
+
+.cta{background:var(--gold);color:var(--bg);border:0;border-radius:40px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:14px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px}
+.cta.ghost{background:none;border:1px solid var(--line2);color:var(--gold2)}
+.cta.ok{background:rgba(143,174,106,.18);border:1px solid var(--ok);color:var(--ok)}
+.cta.bad{background:rgba(217,128,106,.16);border:1px solid var(--bad);color:var(--bad)}
+.cta.sm{width:auto;min-height:36px;padding:6px 12px;font-size:12px}
+
+/* Image Upload */
+.up-box{border:1.5px dashed rgba(201,150,63,.55);background:rgba(201,150,63,.05);border-radius:14px;padding:12px;text-align:center;margin-bottom:10px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.thumb{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;border:1px solid var(--line2);background:#090503}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.8);color:#fff;font-size:11px;cursor:pointer}
+.prod-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center}
+.prod-row img{width:72px;height:72px;object-fit:cover;border-radius:10px;background:#090503}
+
+/* Bottom Dock */
+.dock{position:fixed;bottom:0;left:0;right:0;z-index:28;background:rgba(13,8,6,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+:root[data-theme="light"] .dock{background:rgba(246,238,221,.96)}
+.dock .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0}
+.dock button{background:var(--card);border:1px solid var(--line);color:var(--gold2);border-radius:12px;padding:7px 4px;font-size:11px;font-weight:700;cursor:pointer}
+.dock button.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--bg);padding:10px 18px;border-radius:30px;font-weight:700;z-index:90;font-size:13px;max-width:90vw;text-align:center}
+
+@media (min-width:768px){
+  :root{--maxw:760px}
+  .dock{display:none}
+  body{padding-bottom:32px}
+}
+</style>
+</head>
+<body>
+
+<div class="pwa-bar" id="pwaBar" hidden>
+  <span>📲 ثبّت لوحة Prime Admin كتطبيق</span>
+  <div class="row" style="gap:4px">
+    <button class="pill" id="pwaInstallBtn" type="button">تثبيت</button>
+    <button class="pill" id="pwaDismissBtn" type="button">✕</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo">👑 Prime Admin</div>
+    <a class="pill" href="./index.html">🛍️ المتجر</a>
+    <button class="icon-btn" id="themeBtn" type="button" title="المظهر">🌙</button>
+    <button class="icon-btn" id="syncBtn" type="button" title="مزامنة سحابية">🔄<span class="badge" id="newBadge" hidden>0</span></button>
+    <button class="pill" id="logoutBtn" type="button" hidden>خروج</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Auth -->
+  <section class="auth-card" id="authCard">
+    <h2 style="text-align:center;margin-bottom:4px">🔐 دخول الإدارة</h2>
+    <p style="text-align:center;color:var(--mute);font-size:13px;margin-bottom:14px">الرقم السري الافتراضي: 2041</p>
+    <div class="err-box" id="authErr" hidden></div>
+    <label>الرقم السري
+      <input id="pinInput" type="password" inputmode="numeric" dir="ltr" placeholder="••••" autocomplete="current-password">
+    </label>
+    <button class="cta" id="loginBtn" type="button">دخول</button>
+  </section>
+
+  <!-- App -->
+  <section id="adminApp" hidden>
+    <div class="kpi-grid">
+      <div class="kpi"><b id="kOrders">0</b><span>الطلبات</span></div>
+      <div class="kpi"><b id="kProducts">0</b><span>المنتجات</span></div>
+      <div class="kpi"><b id="kReviews">0</b><span>التقييمات</span></div>
+    </div>
+
+    <nav class="tabs" id="topTabs">
+      <button class="on" type="button" data-tab="orders">📦 الطلبات</button>
+      <button type="button" data-tab="reviews">⭐ التقييمات</button>
+      <button type="button" data-tab="products">🛍️ المنتجات</button>
+      <button type="button" data-tab="coupons">🎟️ الكوبونات</button>
+      <button type="button" data-tab="loyalty">👑 الولاء</button>
+      <button type="button" data-tab="settings">⚙️ الإعدادات</button>
+      <button type="button" data-tab="pin">🔑 الرقم السري</button>
+    </nav>
+
+    <!-- 1. Orders -->
+    <div class="card" id="panel-orders">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <h3>📦 تأكيد وحذف الطلبات</h3>
+        <select id="ordFilter" class="st-sel">
+          <option value="all">الكل</option>
+          <option value="new">جديد</option>
+          <option value="confirmed">مؤكد</option>
+          <option value="processing">قيد التجهيز</option>
+          <option value="shipped">خرج للتوصيل</option>
+          <option value="delivered">تم التسليم</option>
+          <option value="cancelled">ملغي</option>
+        </select>
+      </div>
+      <div class="stack" id="ordersList"></div>
+    </div>
+
+    <!-- 2. Reviews -->
+    <div class="card" id="panel-reviews" hidden>
+      <h3>⭐ تعديل وحذف التقييمات (سحابياً)</h3>
+      <div class="row" style="margin-bottom:8px">
+        <input id="rvName" placeholder="اسم العميل" style="flex:1">
+        <select id="rvStars" class="st-sel"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option></select>
+      </div>
+      <input id="rvText" placeholder="إضافة تقييم جديد..." style="margin-bottom:8px">
+      <button class="cta sm" id="addRvBtn" type="button">+ إضافة ونشر</button>
+      <div class="stack" id="reviewsList"></div>
+    </div>
+
+    <!-- 3. Products -->
+    <div class="card" id="panel-products" hidden>
+      <h3 id="prodTitle">➕ إضافة منتج</h3>
+      <input type="hidden" id="editProdId">
+      <div class="grid2">
+        <label>الاسم (عربي) *<input id="pNameAr" placeholder="أعواد عود"></label>
+        <label>الاسم (إنجليزي)<input id="pNameEn" dir="ltr" placeholder="Oud Sticks"></label>
+      </div>
+      <div class="grid2">
+        <label>السعر (ر.ع) *<input id="pPrice" type="number" step="0.050" min="0" value="1.500"></label>
+        <label>المخزون *<input id="pStock" type="number" min="0" value="50"></label>
+      </div>
+      <label>الوصف<textarea id="pDesc" rows="2"></textarea></label>
+      <div class="up-box">
+        <b style="color:var(--gold3);display:block;margin-bottom:4px">🖼️ صور المنتج</b>
+        <div class="row" style="justify-content:center">
+          <label class="pill" style="margin:0;cursor:pointer">📁 من الجهاز<input id="pFiles" type="file" accept="image/*" multiple hidden></label>
+          <input id="pUrl" dir="ltr" placeholder="./oud2.JPEG" style="max-width:190px;padding:6px 10px;font-size:14px">
+          <button class="pill" id="pAddUrl" type="button">+ رابط</button>
+        </div>
+        <div class="thumbs" id="pThumbs"></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink)">
+        <input id="pActive" type="checkbox" checked style="width:18px;height:18px;accent-color:var(--gold)"> تفعيل المنتج
+      </label>
+      <div class="row">
+        <button class="cta" id="saveProdBtn" type="button">💾 حفظ ونشر المنتج</button>
+        <button class="cta ghost" id="cancelEditBtn" type="button" hidden>إلغاء</button>
+      </div>
+      <div class="stack" id="productsList"></div>
+    </div>
+
+    <!-- 4. Coupons -->
+    <div class="card" id="panel-coupons" hidden>
+      <h3>🎟️ الكوبونات</h3>
+      <div class="grid2">
+        <label>الرمز<input id="cpCode" dir="ltr" placeholder="OUD20"></label>
+        <label>الخصم (%)<input id="cpPct" type="number" min="1" max="90" value="10"></label>
+      </div>
+      <button class="cta" id="addCpBtn" type="button">+ حفظ ونشر الكوبون</button>
+      <div class="stack" id="couponsList"></div>
+    </div>
+
+    <!-- 5. Loyalty -->
+    <div class="card" id="panel-loyalty" hidden>
+      <h3>👑 أختام الولاء (7 أختام = الثامنة مجاناً)</h3>
+      <div class="grid2">
+        <label>رقم الهاتف (8 أرقام)<input id="lyPhone" dir="ltr" placeholder="95573743"></label>
+        <label>الأختام (0-8)<input id="lyStamps" type="number" min="0" max="8" value="0"></label>
+      </div>
+      <button class="cta" id="saveLyBtn" type="button">💾 حفظ ونشر الأختام</button>
+      <div class="stack" id="loyaltyList"></div>
+    </div>
+
+    <!-- 6. Settings -->
+    <div class="card" id="panel-settings" hidden>
+      <h3>⚙️ إعدادات المتجر والمزامنة</h3>
+      <div class="grid2">
+        <label>رقم واتساب<input id="cfgPhone" dir="ltr" value="96895573743"></label>
+        <label>ولاية التوصيل المجاني<input id="cfgFreeWil" value="بدبد"></label>
+        <label>حد الشحن المجاني<input id="cfgFreeMin" type="number" min="1" value="10"></label>
+        <label>رسوم التوصيل (ر.ع)<input id="cfgDlv" type="number" step="0.050" min="0" value="2"></label>
+      </div>
+      <label>شريط الإعلانات<input id="cfgBroadcast"></label>
+      <label>رابط Worker<input id="cfgWorker" dir="ltr"></label>
+      <label>معرّف JSONBin<input id="cfgBin" dir="ltr"></label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink)">
+        <input id="cfgPaused" type="checkbox" style="width:18px;height:18px;accent-color:var(--gold)"> إيقاف استقبال الطلبات مؤقتاً
+      </label>
+      <div class="row">
+        <button class="cta" id="saveCfgBtn" type="button">💾 حفظ ونشر للسحابة</button>
+        <button class="cta ghost" id="pullBtn" type="button">⬇️ سحب من السحابة</button>
+      </div>
+    </div>
+
+    <!-- 7. PIN -->
+    <div class="card" id="panel-pin" hidden>
+      <h3>🔑 تغيير الرقم السري</h3>
+      <label>الرقم الحالي<input id="curPin" type="password" inputmode="numeric" dir="ltr"></label>
+      <label>الرقم الجديد (4 أرقام+)<input id="newPin" type="password" inputmode="numeric" dir="ltr"></label>
+      <label>تأكيد الرقم الجديد<input id="confPin" type="password" inputmode="numeric" dir="ltr"></label>
+      <button class="cta" id="savePinBtn" type="button">حفظ الرقم السري</button>
+    </div>
+  </section>
+</main>
+
+<div class="dock" id="dockBar" hidden>
+  <div class="wrap">
+    <button type="button" class="on" data-tab="orders">📦 الطلبات</button>
+    <button type="button" data-tab="reviews">⭐ التقييمات</button>
+    <button type="button" data-tab="products">🛍️ المنتجات</button>
+    <button type="button" data-tab="settings">⚙️ الإعدادات</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+if("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("load", () => { if(!location.hash) window.scrollTo(0,0); });
+
+const DEFAULT_WORKER = "https://snowy-shadow-1a0f.3zzeezb.workers.dev";
+const DEFAULT_BIN = "6b238c7c26847e55ce5f7c81";
+const DEFAULT_PIN = "2041";
+const STATUS_AR = { new:"جديد", confirmed:"مؤكد", processing:"قيد التجهيز", shipped:"خرج للتوصيل", delivered:"تم التسليم", cancelled:"ملغي" };
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digits = v => String(v || "").replace(/\D/g, "");
+
+function toast(m){
+  const d = document.createElement("div"); d.className = "toast"; d.textContent = m;
+  document.body.appendChild(d);
+  setTimeout(() => { d.style.opacity = "0"; setTimeout(() => d.remove(), 240); }, 2200);
+}
+
+/* PWA */
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); deferredPrompt = e;
+  try{ if(localStorage.getItem("pf_admin_pwa_hide") !== "1") $("#pwaBar").hidden = false; }catch(err){ $("#pwaBar").hidden = false; }
+});
+$("#pwaInstallBtn").onclick = async () => {
+  if(deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $("#pwaBar").hidden = true; }
+  else toast("على آيفون: مشاركة ⬆️ ثم إضافة إلى الشاشة الرئيسية");
+};
+$("#pwaDismissBtn").onclick = () => { $("#pwaBar").hidden = true; try{ localStorage.setItem("pf_admin_pwa_hide","1"); }catch(e){} };
+
+if("serviceWorker" in navigator){
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if(refreshing) return; refreshing = true; location.reload();
+  });
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"}).then(reg => {
+      reg.update().catch(()=>{});
+      if(reg.waiting) reg.waiting.postMessage({type:"SKIP_WAITING"});
+    }).catch(()=>{});
+  });
+}
+
+let admin = {
+  worker: DEFAULT_WORKER,
+  bin: DEFAULT_BIN,
+  pin: DEFAULT_PIN,
+  authed: false,
+  config: { phone:"96895573743", price:1.5, freeMin:10, dlv:2, stock:50, freeWil:"بدبد", paused:false, broadcast:"" },
+  products: [{ id:"prod-oud-cambodi", nameAr:"أعواد العود الكمبودي الهندي", nameEn:"Cambodian-Indian Oud Sticks", price:1.5, stock:50, tag:"أصلي 100% · عود كمبودي", desc:"أعواد بخور طويلة فاخرة بدون فحم.", images:["./oud2.JPEG","./oud3.JPEG","./oud1.JPEG"], active:true }],
+  orders: [],
+  reviews: [],
+  coupons: { "CR7":{ pct:10, labelAr:"خصم خاص", labelEn:"Special discount" } },
+  loyalty: {},
+  statusMap: {},
+  deletedOrders: [],
+  deletedReviews: []
+};
+let draftImages = [];
+
+function rvKey(r){ return String(r.id || r.ts || "") + "|" + String(r.name || ""); }
+function rvFullKey(r){ return rvKey(r) + "|" + String(r.text || ""); }
+
+function loadLocal(){
+  try{
+    const s = JSON.parse(localStorage.getItem("pf_admin_v6") || "null");
+    if(s && typeof s === "object") admin = Object.assign({}, admin, s);
+    const localOrders = JSON.parse(localStorage.getItem("pf_orders") || "[]");
+    if(Array.isArray(localOrders) && localOrders.length) mergeOrders(localOrders);
+    const localRv = JSON.parse(localStorage.getItem("pf_reviews") || "[]");
+    if(Array.isArray(localRv) && localRv.length) mergeReviews(localRv);
+  }catch(e){}
+}
+
+function saveLocal(){
+  try{
+    localStorage.setItem("pf_admin_v6", JSON.stringify(admin));
+    const delO = new Set(admin.deletedOrders || []);
+    localStorage.setItem("pf_orders", JSON.stringify((admin.orders || []).filter(o => !delO.has(o.orderNo || o.ref))));
+    const delR = new Set(admin.deletedReviews || []);
+    localStorage.setItem("pf_reviews", JSON.stringify((admin.reviews || []).filter(r => !delR.has(rvKey(r)) && !delR.has(rvFullKey(r)))));
+    localStorage.setItem("pf_status_cache", JSON.stringify(admin.statusMap || {}));
+    localStorage.setItem("pf_cfg_cache", JSON.stringify(Object.assign({}, admin.config, { coupons:admin.coupons })));
+  }catch(e){}
+}
+
+function mergeOrders(list){
+  if(!Array.isArray(list)) return;
+  const delO = new Set(admin.deletedOrders || []);
+  const map = new Map();
+  (admin.orders || []).forEach(o => {
+    const ref = o && (o.orderNo || o.ref);
+    if(ref && !delO.has(ref)) map.set(ref, Object.assign({}, o, { orderNo:ref }));
+  });
+  list.forEach(o => {
+    const ref = o && (o.orderNo || o.ref);
+    if(ref && !delO.has(ref)){
+      const st = (admin.statusMap && admin.statusMap[ref] && admin.statusMap[ref].s) || o.status || "new";
+      map.set(ref, Object.assign({}, map.get(ref), o, { orderNo:ref, status:st }));
+    }
+  });
+  admin.orders = Array.from(map.values());
+}
+
+function mergeReviews(list){
+  if(!Array.isArray(list)) return;
+  const delR = new Set(admin.deletedReviews || []);
+  const map = new Map();
+  (admin.reviews || []).forEach(r => {
+    if(!r || !r.text) return;
+    const k = rvKey(r);
+    if(!delR.has(k) && !delR.has(rvFullKey(r))) map.set(k, r);
+  });
+  list.forEach(r => {
+    if(!r || !r.text) return;
+    const k = rvKey(r);
+    if(!delR.has(k) && !delR.has(rvFullKey(r))) map.set(k, r);
+  });
+  admin.reviews = Array.from(map.values()).sort((a,b) => (b.ts||0)-(a.ts||0));
+}
+
+function showApp(){
+  $("#authCard").hidden = !!admin.authed;
+  $("#adminApp").hidden = !admin.authed;
+  $("#dockBar").hidden = !admin.authed;
+  $("#logoutBtn").hidden = !admin.authed;
+  if(admin.authed){
+    fillSettings();
+    renderOrders();
+    renderReviews();
+    renderDraftThumbs();
+    renderProducts();
+    renderCoupons();
+    renderLoyalty();
+    updateKPIs();
+  }
+}
+
+function updateKPIs(){
+  const delO = new Set(admin.deletedOrders || []);
+  const visO = (admin.orders || []).filter(o => !delO.has(o.orderNo || o.ref));
+  const delR = new Set(admin.deletedReviews || []);
+  const visR = (admin.reviews || []).filter(r => !delR.has(rvKey(r)) && !delR.has(rvFullKey(r)));
+  $("#kOrders").textContent = String(visO.length);
+  $("#kProducts").textContent = String(admin.products.length);
+  $("#kReviews").textContent = String(visR.length);
+  const newCnt = visO.filter(o => (o.status || "new") === "new").length;
+  const b = $("#newBadge");
+  if(b){ b.hidden = newCnt === 0; b.textContent = newCnt > 9 ? "9+" : String(newCnt); }
+}
+
+function setTab(tab){
+  $$("#topTabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  $$("#dockBar button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  ["orders","reviews","products","coupons","loyalty","settings","pin"].forEach(t => {
+    const el = $("#panel-" + t); if(el) el.hidden = t !== tab;
+  });
+}
+$("#topTabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if(b) setTab(b.dataset.tab); });
+$("#dockBar").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if(b) setTab(b.dataset.tab); });
+
+/* Cloud Sync (True Cloud Delete + Confirm + Orders) */
+async function syncCloud(silent = false){
+  let ok = false;
+  try{
+    const wr = await fetch(`${admin.worker}/orders`, { cache:"no-store" });
+    if(wr.ok){
+      const wj = await wr.json();
+      const list = Array.isArray(wj) ? wj : (Array.isArray(wj.orders) ? wj.orders : []);
+      mergeOrders(list); ok = true;
+    }
+  }catch(e){}
+
+  try{
+    const r = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(admin.bin)}/latest`, { cache:"no-store" });
+    if(r.ok){
+      const j = await r.json(); const rec = (j && j.record) ? j.record : j;
+      if(rec.config) admin.config = Object.assign({}, admin.config, rec.config);
+      if(Array.isArray(rec.products) && rec.products.length) admin.products = rec.products;
+      if(Array.isArray(rec.deletedOrders)) admin.deletedOrders = Array.from(new Set([...(admin.deletedOrders||[]), ...rec.deletedOrders]));
+      if(Array.isArray(rec.deletedReviews)) admin.deletedReviews = Array.from(new Set([...(admin.deletedReviews||[]), ...rec.deletedReviews]));
+      if(rec.status && typeof rec.status === "object") admin.statusMap = Object.assign({}, rec.status, admin.statusMap);
+      if(Array.isArray(rec.orders)) mergeOrders(rec.orders);
+      if(Array.isArray(rec.reviews)) mergeReviews(rec.reviews);
+      if(rec.coupons) admin.coupons = rec.coupons;
+      if(rec.loyalty) admin.loyalty = rec.loyalty;
+      ok = true;
+    }
+  }catch(e){}
+
+  saveLocal();
+  if(admin.authed){ renderOrders(); renderReviews(); renderProducts(); renderCoupons(); renderLoyalty(); updateKPIs(); }
+  if(!silent) toast(ok ? "تمت المزامنة ✅" : "تعذّر التحديث");
+}
+
+async function pushCloud(msg = "تم النشر للسحابة ✅"){
+  saveLocal();
+  const delO = new Set(admin.deletedOrders || []);
+  const delR = new Set(admin.deletedReviews || []);
+  const cleanOrders = (admin.orders || []).filter(o => !delO.has(o.orderNo || o.ref));
+  const cleanReviews = (admin.reviews || []).filter(r => !delR.has(rvKey(r)) && !delR.has(rvFullKey(r)));
+  const payload = {
+    config: Object.assign({}, admin.config, { couponsJ: JSON.stringify(admin.coupons || {}) }),
+    products: admin.products,
+    orders: cleanOrders,
+    reviews: cleanReviews,
+    status: admin.statusMap,
+    coupons: admin.coupons,
+    loyalty: admin.loyalty,
+    deletedOrders: admin.deletedOrders,
+    deletedReviews: admin.deletedReviews
+  };
+  try{
+    const r = await fetch(`${admin.worker}/admin-sync`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payload)
+    });
+    if(r.ok){ toast(msg); return true; }
+  }catch(e){}
+  toast("تم الحفظ محلياً (تحقق من /admin-sync)");
+  return false;
+}
+
+/* Orders: Confirm & Cloud Delete */
+function renderOrders(){
+  const fl = $("#ordFilter").value || "all";
+  const delO = new Set(admin.deletedOrders || []);
+  const list = (admin.orders || []).filter(o => {
+    const ref = o.orderNo || o.ref || "";
+    if(delO.has(ref)) return false;
+    return fl === "all" || (o.status || "new") === fl;
+  }).slice().reverse();
+  const box = $("#ordersList");
+  if(!list.length){ box.innerHTML = `<p style="color:var(--mute);text-align:center">لا توجد طلبات.</p>`; return; }
+  box.innerHTML = list.map(o => {
+    const ref = o.orderNo || o.ref || "";
+    const st = (admin.statusMap && admin.statusMap[ref] && admin.statusMap[ref].s) || o.status || "new";
+    return `<div class="item">
+      <div class="row" style="justify-content:space-between">
+        <b>${esc(ref)}</b>
+        <span class="tag ${st==="cancelled"?"bad":"ok"}">${STATUS_AR[st] || st}</span>
+      </div>
+      <div style="font-size:13px;margin-top:4px">${esc(o.name || "-")} · ${esc(o.phone || "-")} · ${esc(o.city || "-")}</div>
+      <div style="font-size:12px;color:var(--mute)">الكمية: ${Number(o.qty||1)} · الإجمالي: ${Number(o.total||0).toFixed(3)} ر.ع</div>
+      <div class="row" style="margin-top:8px">
+        ${st==="new" ? `<button class="cta ok sm" type="button" data-confirm="${esc(ref)}">✅ تأكيد الطلب</button>` : ""}
+        <select class="st-sel" data-stref="${esc(ref)}">
+          ${Object.entries(STATUS_AR).map(([k,v]) => `<option value="${k}" ${st===k?"selected":""}>${v}</option>`).join("")}
+        </select>
+        <button class="cta bad sm" type="button" data-delord="${esc(ref)}">🗑️ حذف نهائي</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+$("#ordFilter").onchange = renderOrders;
+
+async function setOrderStatus(ref, status){
+  const o = admin.orders.find(x => (x.orderNo || x.ref) === ref);
+  if(o) o.status = status;
+  admin.statusMap[ref] = { s: status, u: Date.now() };
+  if(status === "confirmed" && o){
+    const ph = digits(o.phone || "").slice(-8);
+    if(ph.length === 8) admin.loyalty[ph] = Math.min(8, Number(admin.loyalty[ph] || 0) + 1);
+  }
+  saveLocal(); renderOrders(); renderLoyalty(); updateKPIs();
+  fetch(`${admin.worker}/update-status`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ ref, orderNo:ref, status }) }).catch(()=>{});
+  await pushCloud("تم تحديث الطلب سحابياً ✅");
+}
+
+$("#ordersList").addEventListener("change", e => {
+  const sel = e.target.closest("[data-stref]");
+  if(sel) setOrderStatus(sel.dataset.stref, sel.value);
+});
+$("#ordersList").addEventListener("click", async e => {
+  const cf = e.target.closest("[data-confirm]");
+  if(cf){ await setOrderStatus(cf.dataset.confirm, "confirmed"); return; }
+  const dl = e.target.closest("[data-delord]");
+  if(dl){
+    const ref = dl.dataset.delord;
+    if(!admin.deletedOrders.includes(ref)) admin.deletedOrders.push(ref);
+    admin.orders = admin.orders.filter(x => (x.orderNo || x.ref) !== ref);
+    delete admin.statusMap[ref];
+    saveLocal(); renderOrders(); updateKPIs();
+    fetch(`${admin.worker}/delete-order`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ ref, orderNo:ref }) }).catch(()=>{});
+    await pushCloud("تم حذف الطلب من السحابة ✅");
+  }
+});
+
+/* Reviews: Add, Edit, Delete from Cloud */
+$("#addRvBtn").onclick = async () => {
+  const name = ($("#rvName").value || "").trim(), text = ($("#rvText").value || "").trim();
+  if(!name || !text) return toast("أدخل الاسم والتقييم");
+  admin.reviews.unshift({ id:"rv_"+Date.now(), name, stars:Number($("#rvStars").value||5), text, buyer:true, ts:Date.now() });
+  $("#rvName").value = $("#rvText").value = "";
+  saveLocal(); renderReviews(); updateKPIs();
+  await pushCloud("تمت إضافة ونشر التقييم ✅");
+};
+
+function renderReviews(){
+  const delR = new Set(admin.deletedReviews || []);
+  const list = (admin.reviews || []).filter(r => !delR.has(rvKey(r)) && !delR.has(rvFullKey(r)));
+  const box = $("#reviewsList");
+  if(!list.length){ box.innerHTML = `<p style="color:var(--mute);text-align:center">لا توجد تقييمات.</p>`; return; }
+  box.innerHTML = list.map((r, i) => {
+    const key = rvKey(r);
+    return `<div class="item" data-rvkey="${esc(key)}">
+      <div class="row" style="justify-content:space-between"><b>${esc(r.name)} ${r.buyer?"🎖️":""}</b><span class="tag">${"★".repeat(Number(r.stars||5))}</span></div>
+      <div class="row" style="margin-top:8px">
+        <input type="text" class="rv-txt" value="${esc(r.text)}" style="flex:1;padding:7px 10px;font-size:14px">
+        <select class="st-sel rv-stars">${[5,4,3,2,1].map(n => `<option value="${n}" ${Number(r.stars||5)===n?"selected":""}>${n} ★</option>`).join("")}</select>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="cta ok sm" type="button" data-rv-save="${i}">💾 حفظ التعديل</button>
+        <button class="pill" type="button" data-rv-buyer="${i}">${r.buyer?"إزالة 🎖️":"شارة 🎖️"}</button>
+        <button class="cta bad sm" type="button" data-rv-del="${i}">🗑️ حذف من السحابة</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+$("#reviewsList").addEventListener("click", async e => {
+  const item = e.target.closest(".item"); if(!item) return;
+  const key = item.dataset.rvkey;
+  const idx = admin.reviews.findIndex(r => rvKey(r) === key);
+  if(idx < 0) return;
+
+  if(e.target.closest("[data-rv-save]")){
+    const text = item.querySelector(".rv-txt").value.trim();
+    const stars = Number(item.querySelector(".rv-stars").value || 5);
+    if(!text) return toast("التقييم فارغ");
+    admin.reviews[idx] = Object.assign({}, admin.reviews[idx], { text, stars });
+    saveLocal(); renderReviews();
+    await pushCloud("تم تعديل التقييم سحابياً ✅");
+    return;
+  }
+  if(e.target.closest("[data-rv-buyer]")){
+    admin.reviews[idx].buyer = !admin.reviews[idx].buyer;
+    saveLocal(); renderReviews();
+    await pushCloud("تم تحديث شارة المشتري ✅");
+    return;
+  }
+  if(e.target.closest("[data-rv-del]")){
+    const rv = admin.reviews[idx];
+    if(!admin.deletedReviews.includes(key)) admin.deletedReviews.push(key);
+    admin.deletedReviews.push(rvFullKey(rv));
+    admin.reviews.splice(idx, 1);
+    saveLocal(); renderReviews(); updateKPIs();
+    fetch(`${admin.worker}/delete-review`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ key, review:rv }) }).catch(()=>{});
+    await pushCloud("تم حذف التقييم من السحابة ✅");
+  }
+});
+
+/* Products + Images */
+function compressImage(file, maxW = 900, q = 0.72){
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const sc = Math.min(1, maxW / img.width);
+        const c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.width * sc));
+        c.height = Math.max(1, Math.round(img.height * sc));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL("image/jpeg", q));
+      };
+      img.onerror = rej; img.src = ev.target.result;
+    };
+    r.onerror = rej; r.readAsDataURL(file);
+  });
+}
+function renderDraftThumbs(){
+  $("#pThumbs").innerHTML = draftImages.length ? draftImages.map((src,i) => `<div class="thumb"><img src="${esc(src)}" alt=""><button type="button" data-rm="${i}">✕</button></div>`).join("") : `<small style="color:var(--mute)">لا توجد صور</small>`;
+}
+$("#pFiles").onchange = async e => {
+  for(const f of Array.from(e.target.files || [])){ try{ draftImages.push(await compressImage(f)); }catch(err){} }
+  e.target.value = ""; renderDraftThumbs();
+};
+$("#pAddUrl").onclick = () => {
+  const u = ($("#pUrl").value || "").trim(); if(!u) return;
+  draftImages.push(u); $("#pUrl").value = ""; renderDraftThumbs();
+};
+$("#pThumbs").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if(b){ draftImages.splice(+b.dataset.rm,1); renderDraftThumbs(); } });
+function resetProdForm(){
+  $("#editProdId").value = ""; $("#prodTitle").textContent = "➕ إضافة منتج";
+  $("#pNameAr").value = $("#pNameEn").value = $("#pDesc").value = "";
+  $("#pPrice").value = "1.500"; $("#pStock").value = "50"; $("#pActive").checked = true;
+  draftImages = []; $("#cancelEditBtn").hidden = true; renderDraftThumbs();
+}
+$("#saveProdBtn").onclick = async () => {
+  const nameAr = ($("#pNameAr").value || "").trim(); if(!nameAr) return toast("أدخل اسم المنتج");
+  const id = $("#editProdId").value || ("prod-" + Date.now());
+  const prod = { id, nameAr, nameEn:($("#pNameEn").value||nameAr).trim(), price:Number($("#pPrice").value||0), stock:Math.max(0,parseInt($("#pStock").value||"0",10)), desc:($("#pDesc").value||"").trim(), images:draftImages.length?draftImages.slice():["./oud2.JPEG"], active:$("#pActive").checked };
+  const i = admin.products.findIndex(x => x.id === id);
+  if(i >= 0) admin.products[i] = prod; else admin.products.unshift(prod);
+  const first = admin.products.find(x => x.active) || prod;
+  admin.config.price = Number(first.price || admin.config.price);
+  admin.config.stock = Number(first.stock || admin.config.stock);
+  saveLocal(); resetProdForm(); renderProducts(); updateKPIs();
+  await pushCloud("تم حفظ ونشر المنتج ✅");
+};
+$("#cancelEditBtn").onclick = resetProdForm;
+function renderProducts(){
+  $("#productsList").innerHTML = admin.products.map(p => `<div class="item prod-row">
+    <img src="${esc((p.images&&p.images[0])||"./oud2.JPEG")}" alt="">
+    <div><b>${esc(p.nameAr)}</b>
+      <div class="tags"><span class="tag">${Number(p.price).toFixed(3)} ر.ع</span><span class="tag">المخزون: ${Number(p.stock||0)}</span><span class="tag ${p.active?"ok":"bad"}">${p.active?"نشط":"متوقف"}</span></div>
+      <div class="row" style="margin-top:8px">
+        <button class="pill" type="button" data-editp="${esc(p.id)}">✏️ تعديل</button>
+        <button class="pill" type="button" data-delp="${esc(p.id)}" style="border-color:var(--bad);color:var(--bad)">🗑️ حذف</button>
+      </div>
+    </div>
+  </div>`).join("");
+}
+$("#productsList").addEventListener("click", async e => {
+  const ed = e.target.closest("[data-editp]");
+  if(ed){ const p = admin.products.find(x => x.id === ed.dataset.editp); if(!p) return;
+    $("#editProdId").value = p.id; $("#prodTitle").textContent = "✏️ تعديل: " + p.nameAr;
+    $("#pNameAr").value = p.nameAr; $("#pNameEn").value = p.nameEn||""; $("#pPrice").value = p.price; $("#pStock").value = p.stock; $("#pDesc").value = p.desc||""; $("#pActive").checked = !!p.active;
+    draftImages = (p.images||[]).slice(); $("#cancelEditBtn").hidden = false; renderDraftThumbs(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  const dl = e.target.closest("[data-delp]");
+  if(dl){ admin.products = admin.products.filter(x => x.id !== dl.dataset.delp); saveLocal(); renderProducts(); updateKPIs(); await pushCloud("تم حذف المنتج ✅"); }
+});
+
+/* Coupons & Loyalty */
+$("#addCpBtn").onclick = async () => {
+  const code = ($("#cpCode").value||"").trim().toUpperCase(); if(!code) return toast("أدخل الرمز");
+  admin.coupons[code] = { pct:Math.min(90,Math.max(1,Number($("#cpPct").value||10))), labelAr:"خصم خاص", labelEn:"Special discount" };
+  $("#cpCode").value = ""; saveLocal(); renderCoupons(); await pushCloud("تم نشر الكوبون ✅");
+};
+function renderCoupons(){
+  const entries = Object.entries(admin.coupons || {});
+  $("#couponsList").innerHTML = entries.length ? entries.map(([c,v]) => `<div class="item row" style="justify-content:space-between"><b>${esc(c)} · ${esc(v.pct)}%</b><button class="pill" type="button" data-delcp="${esc(c)}" style="border-color:var(--bad);color:var(--bad)">حذف</button></div>`).join("") : `<p style="color:var(--mute);text-align:center">لا توجد كوبونات.</p>`;
+}
+$("#couponsList").addEventListener("click", async e => { const b = e.target.closest("[data-delcp]"); if(b){ delete admin.coupons[b.dataset.delcp]; saveLocal(); renderCoupons(); await pushCloud("تم حذف الكوبون ✅"); } });
+
+$("#saveLyBtn").onclick = async () => {
+  const ph = digits($("#lyPhone").value).slice(-8); if(ph.length < 8) return toast("أدخل رقم 8 أرقام");
+  admin.loyalty[ph] = Math.min(8, Math.max(0, parseInt($("#lyStamps").value||"0",10)));
+  $("#lyPhone").value = ""; saveLocal(); renderLoyalty(); await pushCloud("تم نشر الأختام ✅");
+};
+function renderLoyalty(){
+  const entries = Object.entries(admin.loyalty || {});
+  $("#loyaltyList").innerHTML = entries.length ? entries.map(([ph,st]) => `<div class="item row" style="justify-content:space-between"><b>${esc(ph)} · ${Number(st)}/7</b><button class="pill" type="button" data-dely="${esc(ph)}" style="border-color:var(--bad);color:var(--bad)">حذف</button></div>`).join("") : `<p style="color:var(--mute);text-align:center">لا توجد أختام.</p>`;
+}
+$("#loyaltyList").addEventListener("click", async e => { const b = e.target.closest("[data-dely]"); if(b){ delete admin.loyalty[b.dataset.dely]; saveLocal(); renderLoyalty(); await pushCloud("تم حذف الأختام ✅"); } });
+
+/* Settings & PIN */
+function fillSettings(){
+  $("#cfgPhone").value = admin.config.phone || "96895573743";
+  $("#cfgFreeWil").value = admin.config.freeWil || "بدبد";
+  $("#cfgFreeMin").value = admin.config.freeMin ?? 10;
+  $("#cfgDlv").value = admin.config.dlv ?? 2;
+  $("#cfgBroadcast").value = admin.config.broadcast || "";
+  $("#cfgWorker").value = admin.worker || DEFAULT_WORKER;
+  $("#cfgBin").value = admin.bin || DEFAULT_BIN;
+  $("#cfgPaused").checked = !!admin.config.paused;
+}
+$("#saveCfgBtn").onclick = async () => {
+  admin.config.phone = digits($("#cfgPhone").value) || "96895573743";
+  admin.config.freeWil = ($("#cfgFreeWil").value || "بدبد").trim();
+  admin.config.freeMin = Math.max(1, parseInt($("#cfgFreeMin").value||"10",10));
+  admin.config.dlv = Math.max(0, Number($("#cfgDlv").value||0));
+  admin.config.broadcast = ($("#cfgBroadcast").value||"").trim();
+  admin.config.paused = !!$("#cfgPaused").checked;
+  admin.worker = ($("#cfgWorker").value||DEFAULT_WORKER).trim().replace(/\/+$/,"");
+  admin.bin = ($("#cfgBin").value||DEFAULT_BIN).trim();
+  await pushCloud("تم حفظ ونشر الإعدادات ✅");
+};
+$("#pullBtn").onclick = () => syncCloud(false);
+$("#syncBtn").onclick = () => admin.authed ? syncCloud(false) : $("#pinInput").focus();
+
+$("#savePinBtn").onclick = () => {
+  const cur = ($("#curPin").value||"").trim(), nw = ($("#newPin").value||"").trim(), cf = ($("#confPin").value||"").trim();
+  if(cur !== String(admin.pin || DEFAULT_PIN)) return toast("الرقم الحالي غير صحيح");
+  if(nw.length < 4) return toast("الرقم الجديد 4 أرقام أو أكثر");
+  if(nw !== cf) return toast("الرقمان غير متطابقين");
+  admin.pin = nw; $("#curPin").value = $("#newPin").value = $("#confPin").value = "";
+  saveLocal(); toast("تم تغيير الرقم السري ✅");
+};
+
+function doLogin(){
+  const p = ($("#pinInput").value||"").trim();
+  if(p !== String(admin.pin || DEFAULT_PIN)){ $("#authErr").hidden = false; $("#authErr").textContent = "❌ الرقم السري غير صحيح"; return; }
+  $("#authErr").hidden = true; admin.authed = true; $("#pinInput").value = "";
+  saveLocal(); showApp(); syncCloud(true);
+}
+$("#loginBtn").onclick = doLogin;
+$("#pinInput").addEventListener("keydown", e => { if(e.key === "Enter") doLogin(); });
+$("#logoutBtn").onclick = () => { admin.authed = false; saveLocal(); showApp(); };
+$("#themeBtn").onclick = () => { document.documentElement.dataset.theme = document.documentElement.dataset.theme === "light" ? "dark" : "light"; };
+
+loadLocal();
+showApp();
+setInterval(() => { if(!document.hidden && admin.authed) syncCloud(true); }, 10000);
+</script>
+</body>
+</html>
