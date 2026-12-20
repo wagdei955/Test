@@ -1,4 +1,4 @@
-index-v20-clean.html
+index-v25.html
 100‎%‎
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -83,14 +83,14 @@ img{max-width:100%;display:block}
   box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 0 1px rgba(201,150,63,.28);
 }
 :root[data-theme="light"] .hero-card{background:var(--card);box-shadow:0 12px 30px rgba(43,26,16,.12),0 0 0 1px rgba(138,90,20,.22)}
-.hero-img-wrap{position:relative;width:100%;aspect-ratio:4/3;background:radial-gradient(circle at center,#1d120b 0%,#090503 100%);overflow:hidden}
-.hero-img-wrap img{width:100%;height:100%;object-fit:contain;padding:6px;cursor:pointer;transition:opacity .45s ease,transform .5s ease;color:transparent;font-size:0}
+.hero-img-wrap{position:relative;width:100%;aspect-ratio:4/3;background:radial-gradient(circle at center,#1d120b 0%,#090503 100%);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover;padding:0;cursor:pointer;transition:opacity .35s ease,transform .45s ease;color:transparent;font-size:0;position:relative;z-index:2}
 .hero-img-wrap img.fading{opacity:0.15;transform:scale(0.985)}
 .hero-badge-top{
-  position:absolute;top:12px;inset-inline-start:12px;z-index:2;
-  background:rgba(13,8,6,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  border:1px solid rgba(201,150,63,.45);color:var(--gold3);font-size:11px;font-weight:700;
-  padding:4px 10px;border-radius:20px;letter-spacing:.3px;
+  position:absolute;top:10px;inset-inline-start:10px;z-index:4;
+  background:rgba(13,8,6,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(201,150,63,.55);color:var(--gold3);font-size:11px;font-weight:700;
+  padding:4px 10px;border-radius:20px;letter-spacing:.2px;pointer-events:none;
 }
 .hero-dots{
   position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:3;
@@ -335,6 +335,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 10px;text-align:center;co
 .chat-form input{flex:1;padding:10px 12px;border-radius:30px;font-size:14px}
 .chat-form button{width:auto;min-height:0;padding:0 16px;border-radius:30px;font-size:13px}
 
+
 /* ================= LUXURY UPGRADES (Smoke, Gold Dust, Shimmer, New Sections) ================= */
 .smoke-layer{
   position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;
@@ -449,6 +450,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 10px;text-align:center;co
 .gs-chip.e{background:linear-gradient(145deg,#091c15,#123326);border-color:#59a880;color:#e6f6ee}
 .gs-chip.c{background:linear-gradient(145deg,#fbf6ea,#efe2c6);border-color:#b88b3a;color:#2b1a10}
 
+
 /* ================= CHECKOUT & APPLE PAY STYLES ================= */
 .pay-methods{display:grid;gap:8px;margin-bottom:10px}
 .pay-card{
@@ -471,6 +473,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 10px;text-align:center;co
 .cta.apay{background:#000;color:#fff;border:1px solid #333}
 .cta.apay:hover{background:#1a1a1a}
 
+
 /* ================= INSTANT BANK TRANSFER CARD ================= */
 .bank-box{
   margin:8px 0 12px;padding:12px 13px;border-radius:14px;
@@ -489,6 +492,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 10px;text-align:center;co
 }
 .bank-row button:hover{background:var(--gold);color:var(--bg)}
 .bank-note{font-size:11px;color:var(--mute);line-height:1.5}
+
+
+
 
 /* ================= CROSS-DEVICE ANTI-OVERLAP & STABILITY FIXES ================= */
 html{
@@ -579,6 +585,7 @@ input, select, textarea{
   .sticky-cta .cta{padding:10px 12px;font-size:14px}
 }
 
+
 /* ================= MY VIP CARDS (كروتي) ================= */
 .vip-card-item{
   background:linear-gradient(145deg,#1d120b,#2a190e);
@@ -594,6 +601,7 @@ input, select, textarea{
   font-family:monospace;font-size:14px;font-weight:700;letter-spacing:1px;
   color:var(--gold3);direction:ltr;word-break:break-all;
 }
+
 
 #cancelOrderModal{z-index:80 !important}
 #myCardsModal{z-index:75 !important}
@@ -622,6 +630,13 @@ input, select, textarea{
   .modal-box{max-width:440px;}
   .chat-fab{inset-inline-start:24px;bottom:86px !important;}
 }
+
+
+.trust-strip{overflow:hidden;box-sizing:border-box}
+.trust-strip > div{min-width:0;padding:2px 6px}
+.trust-strip b,.trust-strip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hero-actions{width:100%;flex-direction:column}
+.hero-actions .cta{width:100%;min-height:48px;color:var(--bg) !important;font-weight:700}
 
 </style>
 </head>
@@ -697,6 +712,7 @@ input, select, textarea{
     </div>
   </section>
 
+
   <!-- Trust Strip -->
   <div class="trust-strip" id="trustStrip">
     <div><b id="ts1b">+500</b><span id="ts1s">عميل راضٍ</span></div>
@@ -711,6 +727,7 @@ input, select, textarea{
     <a href="#secReviews" id="navReviews">آراء العملاء</a>
   </nav>
 
+
   <div id="lastOrdSlot"></div>
 
   <!-- Social Proof FIRST (Directly after Product) -->
@@ -720,6 +737,7 @@ input, select, textarea{
     <div class="reviews-box" id="reviewsBox"></div>
     <button class="cta ghost" id="addReviewBtn" style="margin-top:10px">أضف تقييمك</button>
   </section>
+
 
   <!-- Scent Notes Pyramid -->
   <section id="secNotes">
@@ -869,6 +887,7 @@ input, select, textarea{
     <button class="pill" id="ordX" type="button" style="margin-top:8px;width:100%;justify-content:center"></button>
   </div>
 </div>
+
 
 <!-- Floating Live Chat Button with Red Unread Badge -->
 <button class="chat-fab" id="chatFab" type="button" title="الدردشة المباشرة والشكاوى">
@@ -1214,13 +1233,22 @@ function applyPub(d){
   try{ mine = JSON.parse(localStorage.getItem("pf_reviews") || "[]").filter(l => l && l.ts && !cloudRv.some(c => c.ts === l.ts && c.name === l.name)); }catch(e){}
   reviews = mine.concat(cloudRv).sort((a,b) => (b.ts||0)-(a.ts||0));
   renderReviews(); updateRatingChip();
+  if(d.loyalty && typeof d.loyalty === "object") LOYALTY_CLOUD = d.loyalty;
   const remoteStatus = d.status || {};
   getLocalCancelled().forEach(r => {
     remoteStatus[r] = Object.assign({}, remoteStatus[r] || {}, { s: "cancelled" });
   });
   CST = remoteStatus;
   if(typeof renderLoyaltyCard==="function") renderLoyaltyCard();
-  try{ localStorage.setItem("pf_status_cache", JSON.stringify(CST)); }catch(e){}
+  try{
+    const prevCache = JSON.parse(localStorage.getItem("pf_status_cache") || "{}");
+    Object.keys(CST).forEach(k => {
+      if(prevCache[k] && typeof prevCache[k] === "object"){
+        CST[k] = Object.assign({}, prevCache[k], CST[k]);
+      }
+    });
+    localStorage.setItem("pf_status_cache", JSON.stringify(CST));
+  }catch(e){}
   checkNotify();
   if(!$("#ordersModal").hidden) renderOrders();
 }
@@ -1295,7 +1323,7 @@ function checkNotify(){
         toast("🔔 " + o.orderNo + ": " + stCust(s)); playChime();
       }
     });
-    if(changed){ setNotes(notes); localStorage.setItem("pf_last", JSON.stringify(last)); }
+    if(changed){ setNotes(notes); localStorage.setItem("pf_last", JSON.stringify(last)); syncLoyaltyResetOnOwnerConfirm(); }
     paintBadge();
   }catch(e){}
 }
@@ -1403,14 +1431,15 @@ function downloadGiftCardPNG(){
 
 /* Pricing helper */
 function calcOrder(q){
-  const subtotal = PRICE * q;
+  const safeQty = q;
+  const subtotal = PRICE * safeQty;
   const targetCity = isGift ? orderData.giftCity : orderData.city;
   const freeCity = isFreeWilayat(targetCity);
-  const hasFree = q >= FREE_MIN || freeCity;
+  const hasFree = safeQty >= FREE_MIN || freeCity;
   const dlv = hasFree ? 0 : DELIVERY_COST;
   const vipFee = vipCard ? VIP_CARD_FEE : 0;
   const disc = Math.round(subtotal * (freeCity ? 0 : couponPct) / 100 * 1000) / 1000;
-  return {subtotal, qty:q, dlv, vipFee, disc, total: subtotal - disc + dlv + vipFee, hasFree, freeCity};
+  return {subtotal, qty:safeQty, dlv, vipFee, disc, total: subtotal - disc + dlv + vipFee, hasFree, freeCity};
 }
 
 /* Bottom Sheet (2-Step Fast Order) */
@@ -1646,7 +1675,8 @@ async function submitOrderFromSheet(){
     }
   }
   if(vipCard && orderData.pay !== "PREPAID"){ orderData.pay = "PREPAID"; }
-    if(coupon && typeof getMyVipCards === "function"){
+  
+  if(coupon && typeof getMyVipCards === "function"){
     const vips = getMyVipCards();
     const vm = vips.find(c => c.code === coupon && !c.used);
     if(vm){ vm.used = true; vm.usedAt = Date.now(); saveMyVipCards(vips); }
@@ -1655,7 +1685,6 @@ async function submitOrderFromSheet(){
   if(Number(STOCK||0) <= 0 || qty > Number(STOCK||0)){ toast(L2("⛔ المخزون غير كافٍ","⛔ Out of stock")); return; }
 
   const btn = $("#sConfirm"); btn.disabled = true; btn.textContent = L2("جارٍ إرسال الطلب...","Sending...");
-  if(redeemingLoyalty) qty = 1;
   const tNow = calcOrder(qty), orderNo = buildOrderNo(), u = currentUser();
   const msg = [
     L2("طلب جديد","New order"),
@@ -1664,16 +1693,38 @@ async function submitOrderFromSheet(){
     (vipCard ? L2("👑 كرت VIP: نعم (+0.100 ر.ع — يُرسل PDF مع الفاتورة)","👑 VIP Card: Yes (+0.100 OMR PDF)") + "\n" : "") + L2("الإجمالي: ","Total: ") + fmt(tNow.total),
     isGift ? `🎁 طلب هدية\nالمُهدى إليه: ${orderData.giftName}\nهاتفه: +968${orderData.giftPhone}\nولايته: ${orderData.giftCity}\nعنوانه: ${orderData.giftAddr}\nالثيم: ${giftCardThemeName(orderData.giftTheme)}\nالرسالة: ${orderData.giftMsg||"-"}\nإخفاء المرسل: ${orderData.hideSender?"نعم":"لا"}\nالمرسل: ${orderData.name} (+968${orderData.phone})`
            : `${L2("الاسم: ","Name: ")}${orderData.name}\n${L2("الهاتف: ","Phone: ")}+968${orderData.phone}\n${L2("الولاية: ","Wilayat: ")}${orderData.city}\n${L2("العنوان: ","Address: ")}${orderData.addr}`,
-    L2("الدفع: ","Payment: ") + (orderData.pay==="PREPAID"?L2("تحويل بنكي فوري (سأرسل الإيصال)","Instant bank transfer"):T("payCOD")),
+    L2("الدفع: ","Payment: ") + (orderData.pay==="PREPAID"?L2("تحويل بنكي فوري (سأرسل الإيصال)","Instant bank transfer"):T("payCOD"))),
     L2("ملاحظات: ","Notes: ") + (orderData.notes || "-")
   ].join("\n");
 
   const finalCity = isGift ? orderData.giftCity : orderData.city;
   const finalAddr = isGift ? orderData.giftAddr : orderData.addr;
   const fullPhone = "+968" + orderData.phone;
-  const ordRec = {
+  const orderSnapshot = {
     ref: orderNo, orderNo: orderNo, id: orderNo,
-    ts: Date.now(), status: "new", s: "new",
+    ts: Date.now(), status: "new", s: "new", isReward: isRewardOrder,
+    name: orderData.name, customerName: orderData.name,
+    phone: fullPhone, tel: fullPhone, p4: phone.slice(-4),
+    email: u ? u.email : "",
+    city: finalCity, wilayat: finalCity,
+    addr: finalAddr, address: finalAddr,
+    qty: isRewardOrder ? 1 : Number(qty),
+    quantity: isRewardOrder ? 1 : Number(qty),
+    sub: Number(tNow.subtotal), subtotal: Number(tNow.subtotal),
+    dis: Number(tNow.disc), discount: Number(tNow.disc),
+    dlv: Number(tNow.dlv),
+    delivery: Number(tNow.dlv),
+    free: !!tNow.hasFree,
+    vipFee: Number(tNow.vipFee || 0),
+    vipCard: !!vipCard,
+    tot: Number(tNow.total),
+    total: Number(tNow.total),
+    pv: Math.max(0, tNow.subtotal - tNow.disc),
+    pay: orderData.pay, payment: orderData.pay,
+    notes: orderData.notes || "",
+    items: [{ name: T("prodName"), qty: isRewardOrder ? 1 : Number(qty), price: Number(PRICE) }]
+  };
+  const ordRec = Object.assign({}, orderSnapshot, {
     name: orderData.name, customerName: orderData.name,
     phone: fullPhone, tel: fullPhone, p4: phone.slice(-4),
     email: u ? u.email : "",
@@ -1696,11 +1747,12 @@ async function submitOrderFromSheet(){
       wil: orderData.giftCity, addr: orderData.giftAddr,
       msg: orderData.giftMsg || "", theme: giftCardThemeName(orderData.giftTheme),
       hide: !!orderData.hideSender
-    } : null
+    } : null,
+    meta: orderSnapshot
   };
 
   const orders = myOrders();
-  orders.push({orderNo, date:new Date().toISOString(), msg, status:"new", p4:phone.slice(-4), qty, sub:tNow.subtotal, dis:tNow.disc, free:tNow.hasFree, dlv:tNow.dlv, vipFee:tNow.vipFee, vipCard:!!vipCard, total:tNow.total, name:orderData.name, phone:"+968"+orderData.phone, city:ordRec.city, addr:ordRec.addr, pay:orderData.pay, items:[{name:T("prodName"),qty,price:PRICE}]});
+    orders.push({orderNo, date:new Date().toISOString(), msg, status:"new", p4:phone.slice(-4), qty:qty, sub:tNow.subtotal, dis:tNow.disc, free:tNow.hasFree, dlv:tNow.dlv, vipFee:tNow.vipFee, vipCard:!!vipCard, total:tNow.total, name:orderData.name, phone:"+968"+orderData.phone, city:ordRec.city, addr:ordRec.addr, pay:orderData.pay, items:[{name:T("prodName"),qty,price:PRICE}]});
   try{ localStorage.setItem("pf_orders", JSON.stringify(orders)); const l = getLast(); l[orderNo] = "new"; localStorage.setItem("pf_last", JSON.stringify(l)); }catch(e){}
 
   try{
@@ -1755,11 +1807,8 @@ function setGalleryImage(idx, manual = false){
   const main = $("#prodImg");
   if(!main) return;
   currentMainImage = (idx + PRODUCT_IMAGES.length) % PRODUCT_IMAGES.length;
-  main.classList.add("fading");
-  setTimeout(() => {
-    main.src = PRODUCT_IMAGES[currentMainImage];
-    main.classList.remove("fading");
-  }, 180);
+  main.src = PRODUCT_IMAGES[currentMainImage];
+  main.classList.remove("fading");
   $$("#galleryThumbs button").forEach((b, i) => b.classList.toggle("on", i === currentMainImage));
   $$("#galleryDots button").forEach((b, i) => b.classList.toggle("on", i === currentMainImage));
   if(manual) startGalleryAuto();
@@ -1772,6 +1821,20 @@ function startGalleryAuto(){
     }
   }, 5000);
 }
+
+function attachImgFallbacks(){
+  const svgFallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23140c08'/%3E%3Ccircle cx='400' cy='260' r='110' fill='none' stroke='%23c9963f' stroke-width='4'/%3E%3Ctext x='400' y='288' font-family='serif' font-size='72' font-weight='bold' text-anchor='middle' fill='%23e8c07a'%3EPrime%3C/text%3E%3Ctext x='400' y='430' font-family='sans-serif' font-size='30' text-anchor='middle' fill='%23c9963f'%3EOud%20Cambodi%3C/text%3E%3C/svg%3E";
+  const bind = img => {
+    if(!img || img.dataset.fb) return;
+    img.dataset.fb = "1";
+    img.addEventListener("error", () => {
+      if(img.src !== svgFallback) img.src = svgFallback;
+    });
+  };
+  bind($("#prodImg"));
+  $$("#galleryThumbs img").forEach(bind);
+}
+
 function renderGallery(){
   const main = $("#prodImg"), thumbs = $("#galleryThumbs"), dots = $("#galleryDots");
   main.src = PRODUCT_IMAGES[currentMainImage];
@@ -1782,6 +1845,7 @@ function renderGallery(){
     $$("#galleryDots button").forEach(b => b.onclick = () => setGalleryImage(+b.dataset.didx, true));
   }
   $$("#galleryThumbs button").forEach(b => b.onclick = () => setGalleryImage(+b.dataset.idx, true));
+  attachImgFallbacks();
   startGalleryAuto();
 }
 function updateHeroQty(){
@@ -1828,8 +1892,11 @@ function applyLang(){
   $("#mLangTxt").textContent = isAr() ? "English" : "العربية";
   $("#mAccTxt").textContent = currentUser() ? (currentUser().name || currentUser().email) : L2("حسابي (اختياري)","Account (optional)");
   $("#cartTitle").textContent = T("cartTitle");
+  if(!$("#startOrder").textContent.trim()) $("#startOrder").textContent = T("orderNow");
+  if(!$("#scBtn").textContent.trim()) $("#scBtn").textContent = T("orderNow");
   applyBroadcast(DB.broadcast || ""); renderGallery(); renderReviews(); updateRatingChip(); updateHeroQty(); updateStickyBar();
 }
+
 
 function renderLuxurySections(){
   const ar = isAr();
@@ -1916,6 +1983,11 @@ document.addEventListener("click", e => {
   }
 });
 
+
+
+
+
+
 document.addEventListener("click", async (e) => {
   const t = e.target;
   if(t.id === "cancelBackBtn" || (t.closest && t.closest("#cancelBackBtn"))){
@@ -1972,6 +2044,7 @@ document.addEventListener("click", async (e) => {
     toast(L2("تم إلغاء الطلب بنجاح ✅","Order cancelled successfully ✅"));
   }
 });
+
 
 /* ================= VIP CARDS (كروتي) — 16-CHAR ONE-TIME CODES ================= */
 function generateVipCode16(){
@@ -2063,6 +2136,7 @@ document.addEventListener("click", (e) => {
     }
   }
 });
+
 
 document.addEventListener("keydown", (e) => {
   if(e.key === "Escape"){
@@ -2304,4 +2378,4 @@ pollCustomerChat();
 </script>
 </body>
 </html>
-جارٍ عرض index-v20-clean.html.
+جارٍ عرض index-v25.html.
