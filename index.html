@@ -1,4 +1,4 @@
-index-v25.html
+index.html
 100‎%‎
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -1239,7 +1239,6 @@ function applyPub(d){
     remoteStatus[r] = Object.assign({}, remoteStatus[r] || {}, { s: "cancelled" });
   });
   CST = remoteStatus;
-  if(typeof renderLoyaltyCard==="function") renderLoyaltyCard();
   try{
     const prevCache = JSON.parse(localStorage.getItem("pf_status_cache") || "{}");
     Object.keys(CST).forEach(k => {
@@ -1323,7 +1322,7 @@ function checkNotify(){
         toast("🔔 " + o.orderNo + ": " + stCust(s)); playChime();
       }
     });
-    if(changed){ setNotes(notes); localStorage.setItem("pf_last", JSON.stringify(last)); syncLoyaltyResetOnOwnerConfirm(); }
+    if(changed){ setNotes(notes); localStorage.setItem("pf_last", JSON.stringify(last)); }
     paintBadge();
   }catch(e){}
 }
@@ -1489,11 +1488,11 @@ function renderSheet(){
         <div class="fb-track"><div class="fb-fill" style="width:${Math.min(100,qty/FREE_MIN*100)}%"></div></div>
       </div>
 <div class="qty"><span>${T("qty")}</span><button type="button" id="sMinus">−</button><output>${qty}</output><button type="button" id="sPlus">+</button></div>
-      `<div class="coupon-row">
+      <div class="coupon-row">
         <input id="sCoupon" placeholder="${T("couponPh")}" value="${esc(coupon||"")}" dir="ltr" ${t.freeCity?"disabled":""}>
         <button type="button" id="sApplyCoupon" ${t.freeCity?"disabled":""}>${T("apply")}</button>
         ${coupon&&!t.freeCity?`<button type="button" class="rm-coupon" id="sRmCoupon">✕</button>`:""}
-      </div>`}
+      </div>
       ${t.freeCity?`<div class="err-msg">${T("couponBlockedBidbid")}</div>`:""}
       <div class="gift">
         <label class="chk"><input type="checkbox" id="sGiftChk" ${isGift?"checked":""}> ${T("gift")}</label>
@@ -1693,7 +1692,7 @@ async function submitOrderFromSheet(){
     (vipCard ? L2("👑 كرت VIP: نعم (+0.100 ر.ع — يُرسل PDF مع الفاتورة)","👑 VIP Card: Yes (+0.100 OMR PDF)") + "\n" : "") + L2("الإجمالي: ","Total: ") + fmt(tNow.total),
     isGift ? `🎁 طلب هدية\nالمُهدى إليه: ${orderData.giftName}\nهاتفه: +968${orderData.giftPhone}\nولايته: ${orderData.giftCity}\nعنوانه: ${orderData.giftAddr}\nالثيم: ${giftCardThemeName(orderData.giftTheme)}\nالرسالة: ${orderData.giftMsg||"-"}\nإخفاء المرسل: ${orderData.hideSender?"نعم":"لا"}\nالمرسل: ${orderData.name} (+968${orderData.phone})`
            : `${L2("الاسم: ","Name: ")}${orderData.name}\n${L2("الهاتف: ","Phone: ")}+968${orderData.phone}\n${L2("الولاية: ","Wilayat: ")}${orderData.city}\n${L2("العنوان: ","Address: ")}${orderData.addr}`,
-    L2("الدفع: ","Payment: ") + (orderData.pay==="PREPAID"?L2("تحويل بنكي فوري (سأرسل الإيصال)","Instant bank transfer"):T("payCOD"))),
+    L2("الدفع: ","Payment: ") + (orderData.pay==="PREPAID"?L2("تحويل بنكي فوري (سأرسل الإيصال)","Instant bank transfer"):T("payCOD")),
     L2("ملاحظات: ","Notes: ") + (orderData.notes || "-")
   ].join("\n");
 
@@ -1702,14 +1701,14 @@ async function submitOrderFromSheet(){
   const fullPhone = "+968" + orderData.phone;
   const orderSnapshot = {
     ref: orderNo, orderNo: orderNo, id: orderNo,
-    ts: Date.now(), status: "new", s: "new", isReward: isRewardOrder,
+    ts: Date.now(), status: "new", s: "new", 
     name: orderData.name, customerName: orderData.name,
     phone: fullPhone, tel: fullPhone, p4: phone.slice(-4),
     email: u ? u.email : "",
     city: finalCity, wilayat: finalCity,
     addr: finalAddr, address: finalAddr,
-    qty: isRewardOrder ? 1 : Number(qty),
-    quantity: isRewardOrder ? 1 : Number(qty),
+    qty: Number(qty),
+    quantity: Number(qty),
     sub: Number(tNow.subtotal), subtotal: Number(tNow.subtotal),
     dis: Number(tNow.disc), discount: Number(tNow.disc),
     dlv: Number(tNow.dlv),
@@ -1767,7 +1766,7 @@ async function submitOrderFromSheet(){
   }
   const wasPrepaid = (orderData.pay === "PREPAID");
   const hadVip = !!issuedVip;
-  qty = 1; coupon = null; couponPct = 0; isGift = false; showGiftCard = false; vipCard = false; redeemingLoyalty = false;
+  qty = 1; coupon = null; couponPct = 0; isGift = false; showGiftCard = false; vipCard = false;
   orderData = { name:"", phone:"", city:"", addr:"", giftName:"", giftPhone:"", giftCity:"", giftAddr:"", giftMsg:"", giftTheme:"royal", hideSender:false, pay:"COD", notes:"" };
   try{ localStorage.removeItem("pf_customer"); }catch(e){}
   updateHeroQty(); updateStickyBar();
@@ -2378,4 +2377,4 @@ pollCustomerChat();
 </script>
 </body>
 </html>
-جارٍ عرض index-v25.html.
+جارٍ عرض index.html.
