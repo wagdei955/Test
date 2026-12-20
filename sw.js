@@ -1,4 +1,4 @@
-const CACHE = "prime-fragrances-v12";
+const CACHE = "prime-fragrances-v9";
 const ASSETS = ["./manifest.json"];
 
 self.addEventListener("install", e => {
@@ -20,10 +20,8 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  // Always bypass cache for cloud API calls
   if (url.hostname.includes("jsonbin.io")) return;
 
-  // Network-First for HTML/navigation and same-origin files so updates appear immediately
   const isNav = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === "/";
   if (isNav || url.origin === self.location.origin) {
     e.respondWith(
@@ -37,6 +35,5 @@ self.addEventListener("fetch", e => {
         })
         .catch(() => caches.match(req))
     );
-    return;
   }
 });
