@@ -81,14 +81,14 @@ img{max-width:100%;display:block}
   box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 0 1px rgba(201,150,63,.28);
 }
 :root[data-theme="light"] .hero-card{background:var(--card);box-shadow:0 12px 30px rgba(43,26,16,.12),0 0 0 1px rgba(138,90,20,.22)}
-.hero-img-wrap{position:relative;width:100%;aspect-ratio:4/3;background:radial-gradient(circle at center,#1d120b 0%,#090503 100%);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.hero-img-wrap img{width:100%;height:100%;object-fit:cover;padding:0;cursor:pointer;transition:opacity .35s ease,transform .45s ease;color:transparent;font-size:0;position:relative;z-index:2}
+.hero-img-wrap{position:relative;width:100%;aspect-ratio:4/3;background:radial-gradient(circle at center,#1d120b 0%,#090503 100%);overflow:hidden}
+.hero-img-wrap img{width:100%;height:100%;object-fit:contain;padding:6px;cursor:pointer;transition:opacity .45s ease,transform .5s ease}
 .hero-img-wrap img.fading{opacity:0.15;transform:scale(0.985)}
 .hero-badge-top{
-  position:absolute;top:10px;inset-inline-start:10px;z-index:4;
-  background:rgba(13,8,6,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  border:1px solid rgba(201,150,63,.55);color:var(--gold3);font-size:11px;font-weight:700;
-  padding:4px 10px;border-radius:20px;letter-spacing:.2px;pointer-events:none;
+  position:absolute;top:12px;inset-inline-start:12px;z-index:2;
+  background:rgba(13,8,6,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(201,150,63,.45);color:var(--gold3);font-size:11px;font-weight:700;
+  padding:4px 10px;border-radius:20px;letter-spacing:.3px;
 }
 .hero-dots{
   position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:3;
@@ -492,6 +492,34 @@ footer{border-top:1px solid var(--line);padding:20px 0 10px;text-align:center;co
 .bank-note{font-size:11px;color:var(--mute);line-height:1.5}
 
 
+/* ================= LOYALTY CARD (10 STAMPS) & 💔 CANCEL REACTION ================= */
+.loyalty-card{
+  margin-top:12px;width:100%;max-width:100%;overflow:hidden;box-sizing:border-box;
+  background:linear-gradient(145deg,#1d120b,#120a06);
+  border:1.5px solid rgba(201,150,63,.45);border-radius:18px;padding:14px;
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+}
+:root[data-theme="light"] .loyalty-card{background:var(--card)}
+.lc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.lc-head b{color:var(--gold3);font-family:Amiri,serif;font-size:18px}
+.lc-head span{font-size:12px;color:var(--gold2);font-weight:700;direction:ltr}
+.stamps-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0;width:100%;box-sizing:border-box}
+.stamp{
+  height:60px;min-width:0;width:100%;box-sizing:border-box;border-radius:12px;border:1.5px dashed var(--line2);
+  background:rgba(255,255,255,.02);display:flex;align-items:center;justify-content:center;
+  font-size:20px;line-height:1;padding:4px;overflow:visible;color:var(--mute);
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Tajawal,sans-serif;
+  transition:.25s;
+}
+.stamp.on{
+  border-style:solid;border-color:var(--gold);
+  background:radial-gradient(circle,rgba(201,150,63,.28),rgba(201,150,63,.08));
+  color:var(--gold3);box-shadow:0 0 12px rgba(201,150,63,.28);
+}
+.stamp.gift{border-color:rgba(143,174,106,.65);color:var(--ok)}
+.lc-foot{font-size:12px;color:var(--mute);text-align:center;line-height:1.6;margin-top:10px;position:relative;z-index:2;word-wrap:break-word}
+.lc-redeem{margin-top:8px;background:linear-gradient(90deg,#6e9146,#8fae6a);color:#0d0806}
+
 
 
 /* ================= CROSS-DEVICE ANTI-OVERLAP & STABILITY FIXES ================= */
@@ -629,13 +657,6 @@ input, select, textarea{
   .chat-fab{inset-inline-start:24px;bottom:86px !important;}
 }
 
-
-.trust-strip{overflow:hidden;box-sizing:border-box}
-.trust-strip > div{min-width:0;padding:2px 6px}
-.trust-strip b,.trust-strip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.hero-actions{width:100%;flex-direction:column}
-.hero-actions .cta{width:100%;min-height:48px;color:var(--bg) !important;font-weight:700}
-
 </style>
 </head>
 <body>
@@ -725,6 +746,17 @@ input, select, textarea{
     <a href="#secReviews" id="navReviews">آراء العملاء</a>
   </nav>
 
+
+  <!-- Loyalty Stamps Card (7 Stamps + 8th Free Pack + Free Delivery) -->
+  <section class="loyalty-card" id="loyaltySection">
+    <div class="lc-head">
+      <b>👑 <span id="lcTitle">بطاقة الولاء</span></b>
+      <span id="lcCount">0 / 7</span>
+    </div>
+    <div class="stamps-grid" id="stampsGrid"></div>
+    <div class="lc-foot" id="lcFoot">كل شراء مؤكد يضيف لك ختماً واحداً. اجمع 7 أختام والعلبة الثامنة مجاناً + توصيل مجاني 🎁</div>
+    <button type="button" class="cta lc-redeem" id="redeemLoyaltyBtn" hidden>🎁 استبدل 7 أختام: العلبة الثامنة مجاناً + توصيل مجاني</button>
+  </section>
 
   <div id="lastOrdSlot"></div>
 
@@ -1237,15 +1269,8 @@ function applyPub(d){
     remoteStatus[r] = Object.assign({}, remoteStatus[r] || {}, { s: "cancelled" });
   });
   CST = remoteStatus;
-  try{
-    const prevCache = JSON.parse(localStorage.getItem("pf_status_cache") || "{}");
-    Object.keys(CST).forEach(k => {
-      if(prevCache[k] && typeof prevCache[k] === "object"){
-        CST[k] = Object.assign({}, prevCache[k], CST[k]);
-      }
-    });
-    localStorage.setItem("pf_status_cache", JSON.stringify(CST));
-  }catch(e){}
+  if(typeof renderLoyaltyCard==="function") renderLoyaltyCard();
+  try{ localStorage.setItem("pf_status_cache", JSON.stringify(CST)); }catch(e){}
   checkNotify();
   if(!$("#ordersModal").hidden) renderOrders();
 }
@@ -1428,8 +1453,11 @@ function downloadGiftCardPNG(){
 
 /* Pricing helper */
 function calcOrder(q){
-  const safeQty = q;
+  const safeQty = redeemingLoyalty ? 1 : q;
   const subtotal = PRICE * safeQty;
+  if(redeemingLoyalty){
+    return {subtotal, qty:1, dlv:0, vipFee:0, disc:subtotal, total:0, hasFree:true, freeCity:false};
+  }
   const targetCity = isGift ? orderData.giftCity : orderData.city;
   const freeCity = isFreeWilayat(targetCity);
   const hasFree = safeQty >= FREE_MIN || freeCity;
@@ -1450,6 +1478,12 @@ function openOrderSheet(startStep = 1){
   renderSheet();
 }
 function closeOrderSheet(){
+  if(redeemingLoyalty){
+    redeemingLoyalty = false;
+    qty = 1;
+    updateHeroQty();
+    toast(L2("تم إلغاء المكافأة — تبقى محفوظة لك حتى تطالب بها مجدداً","Reward cancelled — kept for your next claim"));
+  }
   $("#orderSheet").classList.remove("open");
   if(!$("#drawer").classList.contains("open")) $("#overlay").classList.remove("open");
   updateStickyBar();
@@ -1485,12 +1519,14 @@ function renderSheet(){
         <div class="fb-text"><span>${t.hasFree?(t.freeCity?T("freeBidbid"):T("freeShipDone")):T("freeShipNeed").replace("{n}",Math.max(0,FREE_MIN-qty))}</span><span>${qty}/${FREE_MIN}</span></div>
         <div class="fb-track"><div class="fb-fill" style="width:${Math.min(100,qty/FREE_MIN*100)}%"></div></div>
       </div>
-<div class="qty"><span>${T("qty")}</span><button type="button" id="sMinus">−</button><output>${qty}</output><button type="button" id="sPlus">+</button></div>
-      <div class="coupon-row">
+      ${redeemingLoyalty
+  ? `<div class="ok-msg" style="margin-bottom:10px">🎁 <b>${L2("مكافأة الولاء مفعّلة: عبوة واحدة مجانية + توصيل مجاني (ثابتة ولا تقبل الزيادة)","Loyalty reward locked: 1 free pack + free delivery")}</b></div>`
+  : `<div class="qty"><span>${T("qty")}</span><button type="button" id="sMinus">−</button><output>${qty}</output><button type="button" id="sPlus">+</button></div>`}
+      ${redeemingLoyalty ? "" : `<div class="coupon-row">
         <input id="sCoupon" placeholder="${T("couponPh")}" value="${esc(coupon||"")}" dir="ltr" ${t.freeCity?"disabled":""}>
         <button type="button" id="sApplyCoupon" ${t.freeCity?"disabled":""}>${T("apply")}</button>
         ${coupon&&!t.freeCity?`<button type="button" class="rm-coupon" id="sRmCoupon">✕</button>`:""}
-      </div>
+      </div>`}
       ${t.freeCity?`<div class="err-msg">${T("couponBlockedBidbid")}</div>`:""}
       <div class="gift">
         <label class="chk"><input type="checkbox" id="sGiftChk" ${isGift?"checked":""}> ${T("gift")}</label>
@@ -1524,8 +1560,8 @@ function renderSheet(){
     </div>`;
     foot.innerHTML = `<button type="button" class="cta" id="sTo2">${T("next")} ← ${L2("بيانات التوصيل","Delivery")}</button>`;
 
-    if($("#sMinus")) $("#sMinus").onclick = () => { if(qty>1){ qty--; renderSheet(); updateHeroQty(); updateStickyBar(); } };
-    if($("#sPlus")) $("#sPlus").onclick = () => { if(qty<STOCK){ qty++; renderSheet(); updateHeroQty(); updateStickyBar(); } };
+    if($("#sMinus")) $("#sMinus").onclick = () => { if(!redeemingLoyalty && qty>1){ qty--; renderSheet(); updateHeroQty(); updateStickyBar(); } };
+    if($("#sPlus")) $("#sPlus").onclick = () => { if(!redeemingLoyalty && qty<STOCK){ qty++; renderSheet(); updateHeroQty(); updateStickyBar(); } };
     if($("#sApplyCoupon")) $("#sApplyCoupon").onclick = () => {
       const raw = ($("#sCoupon").value||"").trim();
       const up = raw.toUpperCase();
@@ -1672,7 +1708,7 @@ async function submitOrderFromSheet(){
     }
   }
   if(vipCard && orderData.pay !== "PREPAID"){ orderData.pay = "PREPAID"; }
-  
+  if(typeof redeemingLoyalty !== "undefined" && redeemingLoyalty){ try{ localStorage.setItem("pf_loyalty_used", String(Number(localStorage.getItem("pf_loyalty_used")||0)+7)); }catch(e){} }
   if(coupon && typeof getMyVipCards === "function"){
     const vips = getMyVipCards();
     const vm = vips.find(c => c.code === coupon && !c.used);
@@ -1682,46 +1718,26 @@ async function submitOrderFromSheet(){
   if(Number(STOCK||0) <= 0 || qty > Number(STOCK||0)){ toast(L2("⛔ المخزون غير كافٍ","⛔ Out of stock")); return; }
 
   const btn = $("#sConfirm"); btn.disabled = true; btn.textContent = L2("جارٍ إرسال الطلب...","Sending...");
+  if(redeemingLoyalty) qty = 1;
+  const isRewardOrder = !!redeemingLoyalty;
   const tNow = calcOrder(qty), orderNo = buildOrderNo(), u = currentUser();
   const msg = [
     L2("طلب جديد","New order"),
     L2("رقم الطلب: ","Order No: ") + orderNo,
-    L2("الكمية: ","Quantity: ") + qty,
+    L2("الكمية: ","Quantity: ") + qty + (redeemingLoyalty ? L2(" (🎁 مكافأة ولاء - عبوة وتوصيل مجاني)"," (🎁 Loyalty Reward)") : ""),
     (vipCard ? L2("👑 كرت VIP: نعم (+0.100 ر.ع — يُرسل PDF مع الفاتورة)","👑 VIP Card: Yes (+0.100 OMR PDF)") + "\n" : "") + L2("الإجمالي: ","Total: ") + fmt(tNow.total),
     isGift ? `🎁 طلب هدية\nالمُهدى إليه: ${orderData.giftName}\nهاتفه: +968${orderData.giftPhone}\nولايته: ${orderData.giftCity}\nعنوانه: ${orderData.giftAddr}\nالثيم: ${giftCardThemeName(orderData.giftTheme)}\nالرسالة: ${orderData.giftMsg||"-"}\nإخفاء المرسل: ${orderData.hideSender?"نعم":"لا"}\nالمرسل: ${orderData.name} (+968${orderData.phone})`
            : `${L2("الاسم: ","Name: ")}${orderData.name}\n${L2("الهاتف: ","Phone: ")}+968${orderData.phone}\n${L2("الولاية: ","Wilayat: ")}${orderData.city}\n${L2("العنوان: ","Address: ")}${orderData.addr}`,
-    L2("الدفع: ","Payment: ") + (orderData.pay==="PREPAID"?L2("تحويل بنكي فوري (سأرسل الإيصال)","Instant bank transfer"):T("payCOD")),
+    L2("الدفع: ","Payment: ") + (isRewardOrder ? L2("مجاني بالكامل (0.000 ر.ع — مكافأة ولاء)","Free reward (0.000 OMR)") : (orderData.pay==="PREPAID"?L2("تحويل بنكي فوري (سأرسل الإيصال)","Instant bank transfer"):T("payCOD"))),
     L2("ملاحظات: ","Notes: ") + (orderData.notes || "-")
   ].join("\n");
 
   const finalCity = isGift ? orderData.giftCity : orderData.city;
   const finalAddr = isGift ? orderData.giftAddr : orderData.addr;
   const fullPhone = "+968" + orderData.phone;
-  const orderSnapshot = {
+  const ordRec = {
     ref: orderNo, orderNo: orderNo, id: orderNo,
-    ts: Date.now(), status: "new", s: "new", 
-    name: orderData.name, customerName: orderData.name,
-    phone: fullPhone, tel: fullPhone, p4: phone.slice(-4),
-    email: u ? u.email : "",
-    city: finalCity, wilayat: finalCity,
-    addr: finalAddr, address: finalAddr,
-    qty: Number(qty),
-    quantity: Number(qty),
-    sub: Number(tNow.subtotal), subtotal: Number(tNow.subtotal),
-    dis: Number(tNow.disc), discount: Number(tNow.disc),
-    dlv: Number(tNow.dlv),
-    delivery: Number(tNow.dlv),
-    free: !!tNow.hasFree,
-    vipFee: Number(tNow.vipFee || 0),
-    vipCard: !!vipCard,
-    tot: Number(tNow.total),
-    total: Number(tNow.total),
-    pv: Math.max(0, tNow.subtotal - tNow.disc),
-    pay: orderData.pay, payment: orderData.pay,
-    notes: orderData.notes || "",
-    items: [{ name: T("prodName"), qty: isRewardOrder ? 1 : Number(qty), price: Number(PRICE) }]
-  };
-  const ordRec = Object.assign({}, orderSnapshot, {
+    ts: Date.now(), status: "new", s: "new",
     name: orderData.name, customerName: orderData.name,
     phone: fullPhone, tel: fullPhone, p4: phone.slice(-4),
     email: u ? u.email : "",
@@ -1730,10 +1746,10 @@ async function submitOrderFromSheet(){
     qty: Number(qty), quantity: Number(qty),
     sub: Number(tNow.subtotal), subtotal: Number(tNow.subtotal),
     dis: Number(tNow.disc), discount: Number(tNow.disc),
-    dlv: Number(tNow.dlv), delivery: Number(tNow.dlv),
-    free: !!tNow.hasFree,
-    vipFee: Number(tNow.vipFee || 0), vipCard: !!vipCard,
-    tot: Number(tNow.total), total: Number(tNow.total),
+    dlv: isRewardOrder ? 0 : Number(tNow.dlv), delivery: isRewardOrder ? 0 : Number(tNow.dlv),
+    free: isRewardOrder ? true : !!tNow.hasFree,
+    vipFee: isRewardOrder ? 0 : Number(tNow.vipFee || 0), vipCard: isRewardOrder ? false : !!vipCard,
+    tot: isRewardOrder ? 0 : Number(tNow.total), total: isRewardOrder ? 0 : Number(tNow.total),
     pv: Math.max(0, tNow.subtotal - tNow.disc),
     pay: orderData.pay, payment: orderData.pay,
     notes: orderData.notes || "",
@@ -1744,12 +1760,11 @@ async function submitOrderFromSheet(){
       wil: orderData.giftCity, addr: orderData.giftAddr,
       msg: orderData.giftMsg || "", theme: giftCardThemeName(orderData.giftTheme),
       hide: !!orderData.hideSender
-    } : null,
-    meta: orderSnapshot
+    } : null
   };
 
   const orders = myOrders();
-    orders.push({orderNo, date:new Date().toISOString(), msg, status:"new", p4:phone.slice(-4), qty:qty, sub:tNow.subtotal, dis:tNow.disc, free:tNow.hasFree, dlv:tNow.dlv, vipFee:tNow.vipFee, vipCard:!!vipCard, total:tNow.total, name:orderData.name, phone:"+968"+orderData.phone, city:ordRec.city, addr:ordRec.addr, pay:orderData.pay, items:[{name:T("prodName"),qty,price:PRICE}]});
+  orders.push({orderNo, date:new Date().toISOString(), msg, status:"new", p4:phone.slice(-4), qty:isRewardOrder?1:qty, sub:tNow.subtotal, dis:tNow.disc, free:isRewardOrder?true:tNow.hasFree, dlv:isRewardOrder?0:tNow.dlv, vipFee:isRewardOrder?0:tNow.vipFee, vipCard:isRewardOrder?false:!!vipCard, total:isRewardOrder?0:tNow.total, name:orderData.name, phone:"+968"+orderData.phone, city:ordRec.city, addr:ordRec.addr, pay:orderData.pay, items:[{name:T("prodName"),qty,price:PRICE}]});
   try{ localStorage.setItem("pf_orders", JSON.stringify(orders)); const l = getLast(); l[orderNo] = "new"; localStorage.setItem("pf_last", JSON.stringify(l)); }catch(e){}
 
   try{
@@ -1757,6 +1772,7 @@ async function submitOrderFromSheet(){
   }catch(e){}
 
   playChime(); closeOrderSheet(); renderLastOrderCard();
+if(typeof renderLoyaltyCard==='function') renderLoyaltyCard();
   toast(`${T("prepared")} ${orderNo} ✅`);
   let issuedVip = null;
   if(vipCard && typeof issueVipCardForOrder === "function"){
@@ -1764,7 +1780,7 @@ async function submitOrderFromSheet(){
   }
   const wasPrepaid = (orderData.pay === "PREPAID");
   const hadVip = !!issuedVip;
-  qty = 1; coupon = null; couponPct = 0; isGift = false; showGiftCard = false; vipCard = false;
+  qty = 1; coupon = null; couponPct = 0; isGift = false; showGiftCard = false; vipCard = false; redeemingLoyalty = false;
   orderData = { name:"", phone:"", city:"", addr:"", giftName:"", giftPhone:"", giftCity:"", giftAddr:"", giftMsg:"", giftTheme:"royal", hideSender:false, pay:"COD", notes:"" };
   try{ localStorage.removeItem("pf_customer"); }catch(e){}
   updateHeroQty(); updateStickyBar();
@@ -1804,8 +1820,11 @@ function setGalleryImage(idx, manual = false){
   const main = $("#prodImg");
   if(!main) return;
   currentMainImage = (idx + PRODUCT_IMAGES.length) % PRODUCT_IMAGES.length;
-  main.src = PRODUCT_IMAGES[currentMainImage];
-  main.classList.remove("fading");
+  main.classList.add("fading");
+  setTimeout(() => {
+    main.src = PRODUCT_IMAGES[currentMainImage];
+    main.classList.remove("fading");
+  }, 180);
   $$("#galleryThumbs button").forEach((b, i) => b.classList.toggle("on", i === currentMainImage));
   $$("#galleryDots button").forEach((b, i) => b.classList.toggle("on", i === currentMainImage));
   if(manual) startGalleryAuto();
@@ -1818,20 +1837,6 @@ function startGalleryAuto(){
     }
   }, 5000);
 }
-
-function attachImgFallbacks(){
-  const svgFallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23140c08'/%3E%3Ccircle cx='400' cy='260' r='110' fill='none' stroke='%23c9963f' stroke-width='4'/%3E%3Ctext x='400' y='288' font-family='serif' font-size='72' font-weight='bold' text-anchor='middle' fill='%23e8c07a'%3EPrime%3C/text%3E%3Ctext x='400' y='430' font-family='sans-serif' font-size='30' text-anchor='middle' fill='%23c9963f'%3EOud%20Cambodi%3C/text%3E%3C/svg%3E";
-  const bind = img => {
-    if(!img || img.dataset.fb) return;
-    img.dataset.fb = "1";
-    img.addEventListener("error", () => {
-      if(img.src !== svgFallback) img.src = svgFallback;
-    });
-  };
-  bind($("#prodImg"));
-  $$("#galleryThumbs img").forEach(bind);
-}
-
 function renderGallery(){
   const main = $("#prodImg"), thumbs = $("#galleryThumbs"), dots = $("#galleryDots");
   main.src = PRODUCT_IMAGES[currentMainImage];
@@ -1842,7 +1847,6 @@ function renderGallery(){
     $$("#galleryDots button").forEach(b => b.onclick = () => setGalleryImage(+b.dataset.didx, true));
   }
   $$("#galleryThumbs button").forEach(b => b.onclick = () => setGalleryImage(+b.dataset.idx, true));
-  attachImgFallbacks();
   startGalleryAuto();
 }
 function updateHeroQty(){
@@ -1889,8 +1893,6 @@ function applyLang(){
   $("#mLangTxt").textContent = isAr() ? "English" : "العربية";
   $("#mAccTxt").textContent = currentUser() ? (currentUser().name || currentUser().email) : L2("حسابي (اختياري)","Account (optional)");
   $("#cartTitle").textContent = T("cartTitle");
-  if(!$("#startOrder").textContent.trim()) $("#startOrder").textContent = T("orderNow");
-  if(!$("#scBtn").textContent.trim()) $("#scBtn").textContent = T("orderNow");
   applyBroadcast(DB.broadcast || ""); renderGallery(); renderReviews(); updateRatingChip(); updateHeroQty(); updateStickyBar();
 }
 
@@ -1981,7 +1983,70 @@ document.addEventListener("click", e => {
 });
 
 
+/* ================= LOYALTY STAMPS SYSTEM (7 STAMPS + 8TH FREE PACK + FREE DELIVERY) ================= */
+let LOYALTY_CLOUD = {}; // { "96895573743": 4, ... } editable by owner via cloud JSONBin / worker
+let redeemingLoyalty = false;
 
+function getLoyaltyKey(){
+  const u = currentUser();
+  if(u && u.phone) return digits(u.phone).slice(-8);
+  const os = myOrders();
+  if(os.length && os[os.length-1].phone) return digits(os[os.length-1].phone).slice(-8);
+  if(orderData.phone) return digits(orderData.phone).slice(-8);
+  return "";
+}
+function getLoyaltyStamps(){
+  const key = getLoyaltyKey();
+  // Owner override from cloud always wins if present
+  if(key && LOYALTY_CLOUD && typeof LOYALTY_CLOUD[key] === "number") return Math.max(0, Math.floor(LOYALTY_CLOUD[key]));
+  if(key && LOYALTY_CLOUD && typeof LOYALTY_CLOUD["968"+key] === "number") return Math.max(0, Math.floor(LOYALTY_CLOUD["968"+key]));
+  // Otherwise count confirmed/processing/shipped/delivered local orders
+  const confirmed = myOrders().filter(o => {
+    const s = ordStatus(o);
+    return ["confirmed","processing","shipped","delivered"].includes(s);
+  }).length;
+  const localUsed = Number(localStorage.getItem("pf_loyalty_used") || 0);
+  const localAdj = Number(localStorage.getItem("pf_loyalty_adj") || 0);
+  return Math.max(0, confirmed + localAdj - localUsed);
+}
+function renderLoyaltyCard(){
+  const grid = $("#stampsGrid"), cnt = $("#lcCount"), foot = $("#lcFoot"), btn = $("#redeemLoyaltyBtn");
+  if(!grid) return;
+  const stamps = getLoyaltyStamps();
+  const display = Math.min(8, stamps);
+  const ar = isAr();
+  $("#lcTitle").textContent = ar ? "بطاقة الولاء" : "Loyalty Card";
+  cnt.textContent = `${stamps} / 7`;
+  let html = "";
+  for(let i = 1; i <= 8; i++){
+    const isLast = i === 8;
+    const on = i <= display;
+    html += `<div class="stamp ${on?"on":""} ${isLast?"gift":""}">${on ? (isLast?"🎁":"✦") : (isLast?"🎁":i)}</div>`;
+  }
+  grid.innerHTML = html;
+  if(stamps >= 7){
+    foot.textContent = ar ? "🎉 مبروك! جمعت 7 أختام — العلبة الثامنة مجاناً + توصيل مجاني!" : "🎉 Congrats! 7 stamps collected — 8th pack free + free delivery!";
+    btn.hidden = false;
+  } else {
+    const rem = 7 - stamps;
+    foot.textContent = ar ? `كل شراء مؤكد يضيف ختماً واحداً. متبقي لك ${rem} أختام وتكون العلبة الثامنة مجاناً + توصيل مجاني 🎁` : `${rem} more confirmed orders for the 8th pack free + free delivery 🎁`;
+    btn.hidden = true;
+  }
+}
+if($("#redeemLoyaltyBtn")){
+  $("#redeemLoyaltyBtn").onclick = () => {
+    if(getLoyaltyStamps() < 7) return;
+    redeemingLoyalty = true;
+    qty = 1;
+    coupon = null;
+    couponPct = 0;
+    vipCard = false;
+    updateHeroQty();
+    updateStickyBar();
+    openOrderSheet(2);
+    toast(isAr() ? "🎁 مكافأة الولاء جاهزة: عبوة واحدة مجانية + توصيل مجاني (أدخل بيانات التوصيل فقط)" : "🎁 Loyalty reward ready: 1 free pack + free delivery");
+  };
+}
 
 
 
@@ -2037,7 +2102,8 @@ document.addEventListener("click", async (e) => {
 
     // 5) Show 💔 reaction & refresh UI
     renderOrders();
-        paintBadge();
+    if(typeof renderLoyaltyCard === "function") renderLoyaltyCard();
+    paintBadge();
     toast(L2("تم إلغاء الطلب بنجاح ✅","Order cancelled successfully ✅"));
   }
 });
