@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Prime Oud — لوحة الإدارة (PWA)</title>
+<meta name="description" content="لوحة تحكم متجر Prime Oud — إدارة الطلبات، المنتجات، التقييمات، الولاء، الكوبونات، والمزامنة السحابية.">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#c9963f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prime Admin">
+<link rel="apple-touch-icon" href="./oud2.JPEG">
+<link rel="icon" type="image/jpeg" href="./oud2.JPEG">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#0d0806;--card:#1a110b;--card2:#24160e;--line:#332216;--line2:#4e3623;
+  --ink:#f2e8d5;--mute:#a89478;--gold:#c9963f;--gold2:#e8c07a;--gold3:#f5d9a0;
+  --ok:#8fae6a;--bad:#d9806a;--red:#e5484d;--r:18px;--maxw:420px;
+  --shadow:0 12px 32px rgba(0,0,0,.42);
+}
+:root[data-theme="light"]{
+  --bg:#f6eedd;--card:#fbf6ea;--card2:#efe3cb;--line:#dfd0b4;--line2:#c2aa80;
+  --ink:#2b1a10;--mute:#6d5a45;--gold:#8a5a14;--gold2:#6e450c;--gold3:#5a3708;
+  --ok:#4f6a2b;--bad:#a8432c;
+  --shadow:0 10px 28px rgba(43,26,16,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;scroll-behavior:smooth;overflow-x:hidden;width:100%}
+body{
+  background:var(--bg);color:var(--ink);font:15px/1.65 Tajawal,Tahoma,sans-serif;
+  padding:env(safe-area-inset-top,0px) 0 calc(92px + env(safe-area-inset-bottom,0px));
+  min-height:100vh;transition:background .3s,color .3s;
+}
+h1,h2,h3,h4{font-family:Amiri,serif;color:var(--gold3);line-height:1.3}
+button,input,select,textarea{font:inherit;color:inherit;font-size:16px}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 14px}
+
+/* Sticky Header (matches index.html) */
+.top{position:sticky;top:0;z-index:30;background:rgba(13,8,6,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+:root[data-theme="light"] .top{background:rgba(246,238,221,.94)}
+.top .wrap{display:flex;align-items:center;gap:8px;height:56px}
+.logo{font-family:Amiri,serif;font-size:19px;font-weight:700;color:var(--gold2);flex:1;display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gold2);display:grid;place-items:center;cursor:pointer;font-size:15px;flex:none}
+.badge{position:absolute;top:-4px;inset-inline-start:-4px;background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.pill{background:var(--card2);border:1px solid var(--line2);color:var(--gold2);border-radius:30px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+
+/* Auth Gate */
+.auth-card{margin-top:24px;background:linear-gradient(180deg,var(--card),#140c08);border:1px solid rgba(201,150,63,.35);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.err-box{background:rgba(217,128,106,.14);border:1px solid var(--bad);color:var(--bad);border-radius:12px;padding:9px 12px;font-size:13px;text-align:center;margin-bottom:10px}
+
+/* KPI Strip */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 8px;text-align:center}
+.kpi b{display:block;font-family:Amiri,serif;font-size:21px;color:var(--gold3);line-height:1.15}
+.kpi span{font-size:11px;color:var(--mute)}
+
+/* Horizontal Tabs */
+.nav-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.ntab{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--mute);border-radius:30px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ntab.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+
+/* Cards & Inputs */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:10px;box-shadow:var(--shadow)}
+.card h3{font-size:19px;margin-bottom:8px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute);margin-bottom:10px}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.cta{background:var(--gold);color:var(--bg);border:0;border-radius:40px;padding:12px 16px;font-weight:700;cursor:pointer;font-size:14px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.cta:hover{background:var(--gold2)}
+.cta.ghost{background:none;border:1px solid var(--line2);color:var(--gold2)}
+.cta.ok{background:rgba(143,174,106,.18);border:1px solid var(--ok);color:var(--ok)}
+.cta.bad{background:rgba(217,128,106,.16);border:1px solid var(--bad);color:var(--bad)}
+.cta.sm{width:auto;min-height:36px;padding:6px 12px;font-size:12px}
+
+/* Image Upload */
+.up-box{border:1.5px dashed rgba(201,150,63,.55);background:rgba(201,150,63,.05);border-radius:14px;padding:12px;text-align:center;margin-bottom:10px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.thumb{position:relative;width:74px;height:74px;border-radius:10px;overflow:hidden;border:1px solid var(--line2);background:#090503}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.8);color:#fff;font-size:11px;cursor:pointer}
+
+/* Lists */
+.stack{display:grid;gap:10px;margin-top:8px}
+.item{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.prod-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center}
+.prod-row img{width:72px;height:72px;object-fit:cover;border-radius:10px;background:#090503}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--card);border:1px solid var(--line2);color:var(--gold2);font-weight:700}
+.tag.ok{color:var(--ok);border-color:rgba(143,174,106,.45)}
+.tag.bad{color:var(--bad);border-color:rgba(217,128,106,.45)}
+.st-sel{width:auto;padding:6px 10px;font-size:12px;border-radius:20px}
+
+/* Sticky Bottom Dock (matches index.html) */
+.dock{position:fixed;bottom:0;left:0;right:0;z-index:28;background:rgba(13,8,6,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+:root[data-theme="light"] .dock{background:rgba(246,238,221,.96)}
+.dock .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0}
+.dock button{background:var(--card);border:1px solid var(--line);color:var(--gold2);border-radius:12px;padding:7px 4px;font-size:11px;font-weight:700;cursor:pointer}
+.dock button.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--bg);padding:10px 18px;border-radius:30px;font-weight:700;z-index:90;font-size:13px;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+
+@media (min-width:768px){
+  :root{--maxw:760px}
+  .dock{display:none}
+  body{padding-bottom:32px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C7 2 3 6 3 11c0 5 4 9 9 11 5-2 9-6 9-11 0-5-4-9-9-9z"/><path d="M12 7v10M8 10l4 3 4-3"/></svg>
+      Prime Admin
+    </div>
+    <a class="pill" href="./index.html">🛍️ المتجر</a>
+    <button class="icon-btn" id="themeBtn" type="button" title="المظهر">🌙</button>
+    <button class="icon-btn" id="syncTopBtn" type="button" title="مزامنة">🔄<span class="badge" id="newOrdBadge" hidden>0</span></button>
+    <button class="pill" id="logoutBtn" type="button" hidden>خروج</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- PIN Login -->
+  <section class="auth-card" id="authCard">
+    <h2 style="text-align:center;margin-bottom:4px">🔐 دخول لوحة الإدارة</h2>
+    <p style="text-align:center;color:var(--mute);font-size:13px;margin-bottom:14px">إدارة كاملة للطلبات، المنتجات، التقييمات، الولاء، والكوبونات</p>
+    <div class="err-box" id="authErr" hidden></div>
+    <label>الرقم السري
+      <input id="pinInput" type="password" inputmode="numeric" dir="ltr" placeholder="••••" autocomplete="current-password">
+    </label>
+    <button class="cta" id="loginBtn" type="button">دخول</button>
+    <div style="text-align:center;color:var(--mute);font-size:12px;margin-top:8px">الرقم السري الافتراضي: 2041</div>
+  </section>
+
+  <!-- Admin App -->
+  <section id="adminApp" hidden>
+    <div class="kpi-grid">
+      <div class="kpi"><b id="kOrders">0</b><span>الطلبات</span></div>
+      <div class="kpi"><b id="kProducts">0</b><span>المنتجات</span></div>
+      <div class="kpi"><b id="kReviews">0</b><span>التقييمات</span></div>
+    </div>
+
+    <nav class="nav-tabs" id="tabsBar">
+      <button class="ntab on" type="button" data-sec="orders">📦 الطلبات</button>
+      <button class="ntab" type="button" data-sec="products">🛍️ المنتجات</button>
+      <button class="ntab" type="button" data-sec="reviews">⭐ التقييمات</button>
+      <button class="ntab" type="button" data-sec="loyalty">👑 الولاء وVIP</button>
+      <button class="ntab" type="button" data-sec="coupons">🎟️ الكوبونات</button>
+      <button class="ntab" type="button" data-sec="settings">⚙️ الإعدادات</button>
+      <button class="ntab" type="button" data-sec="security">🔑 الرقم السري</button>
+    </nav>
+
+    <!-- 1. Orders -->
+    <div class="sec-panel" id="sec-orders">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <h3>📦 إدارة الطلبات وتأكيدها</h3>
+          <select id="ordFilter" class="st-sel">
+            <option value="all">الكل</option>
+            <option value="new">جديد</option>
+            <option value="confirmed">مؤكد</option>
+            <option value="processing">قيد التجهيز</option>
+            <option value="shipped">خرج للتوصيل</option>
+            <option value="delivered">تم التسليم</option>
+            <option value="cancelled">ملغي</option>
+          </select>
+        </div>
+        <div class="stack" id="ordersList"></div>
+      </div>
+    </div>
+
+    <!-- 2. Products -->
+    <div class="sec-panel" id="sec-products" hidden>
+      <div class="card">
+        <h3 id="prodTitle">➕ إضافة منتج جديد</h3>
+        <input type="hidden" id="editProdId">
+        <div class="grid2">
+          <label>الاسم (عربي) *<input id="pNameAr" placeholder="أعواد عود كمبودي"></label>
+          <label>الاسم (إنجليزي)<input id="pNameEn" dir="ltr" placeholder="Cambodian Oud"></label>
+        </div>
+        <div class="grid2">
+          <label>السعر (ر.ع) *<input id="pPrice" type="number" step="0.050" min="0" value="1.500"></label>
+          <label>المخزون *<input id="pStock" type="number" min="0" value="50"></label>
+        </div>
+        <label>الوسم<input id="pTag" value="أصلي 100% · عود كمبودي"></label>
+        <label>الوصف<textarea id="pDesc" rows="2" placeholder="وصف المنتج..."></textarea></label>
+        <div class="up-box">
+          <b style="color:var(--gold3);display:block;margin-bottom:4px">🖼️ إرفاق صور المنتج</b>
+          <div class="row" style="justify-content:center">
+            <label class="pill" style="margin:0;cursor:pointer">📁 من الجهاز<input id="pFiles" type="file" accept="image/*" multiple hidden></label>
+            <input id="pUrl" dir="ltr" placeholder="./oud2.JPEG" style="max-width:200px;padding:6px 10px;font-size:14px">
+            <button class="pill" id="pAddUrl" type="button">+ رابط</button>
+          </div>
+          <div class="thumbs" id="pThumbs"></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink)">
+          <input id="pActive" type="checkbox" checked style="width:18px;height:18px;accent-color:var(--gold)"> تفعيل المنتج في المتجر
+        </label>
+        <div class="row">
+          <button class="cta" id="saveProdBtn" type="button">💾 حفظ المنتج</button>
+          <button class="cta ghost" id="cancelEditBtn" type="button" hidden>إلغاء التعديل</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <h3>📋 المنتجات</h3>
+          <button class="cta ok sm" id="publishCatalogBtn" type="button">🚀 نشر للسحابة</button>
+        </div>
+        <div class="stack" id="productsList"></div>
+      </div>
+    </div>
+
+    <!-- 3. Reviews -->
+    <div class="sec-panel" id="sec-reviews" hidden>
+      <div class="card">
+        <h3>⭐ إدارة التقييمات والآراء</h3>
+        <div class="row" style="margin-bottom:8px">
+          <input id="rvAddName" placeholder="اسم العميل" style="flex:1">
+          <select id="rvAddStars" class="st-sel"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option></select>
+        </div>
+        <input id="rvAddText" placeholder="إضافة تقييم يدوي..." style="margin-bottom:8px">
+        <button class="cta sm" id="addReviewBtn" type="button">+ إضافة تقييم</button>
+        <div class="stack" id="reviewsList"></div>
+      </div>
+    </div>
+
+    <!-- 4. Loyalty -->
+    <div class="sec-panel" id="sec-loyalty" hidden>
+      <div class="card">
+        <h3>👑 إدارة نقاط الولاء (7 أختام = الثامنة مجاناً)</h3>
+        <div class="grid2">
+          <label>رقم الهاتف (8 أرقام)<input id="lyPhone" dir="ltr" placeholder="95573743"></label>
+          <label>عدد الأختام (0-8)<input id="lyStamps" type="number" min="0" max="8" value="0"></label>
+        </div>
+        <button class="cta" id="saveLoyaltyBtn" type="button">💾 حفظ الأختام</button>
+        <div class="stack" id="loyaltyList"></div>
+      </div>
+    </div>
+
+    <!-- 5. Coupons -->
+    <div class="sec-panel" id="sec-coupons" hidden>
+      <div class="card">
+        <h3>🎟️ إدارة الكوبونات</h3>
+        <div class="grid2">
+          <label>الرمز<input id="cpCode" dir="ltr" placeholder="OUD20"></label>
+          <label>الخصم (%)<input id="cpPct" type="number" min="1" max="90" value="10"></label>
+        </div>
+        <button class="cta" id="addCouponBtn" type="button">+ حفظ الكوبون</button>
+        <div class="stack" id="couponsList"></div>
+      </div>
+    </div>
+
+    <!-- 6. Settings -->
+    <div class="sec-panel" id="sec-settings" hidden>
+      <div class="card">
+        <h3>⚙️ إعدادات المتجر والمزامنة</h3>
+        <div class="grid2">
+          <label>رقم واتساب<input id="cfgPhone" dir="ltr" value="96895573743"></label>
+          <label>ولاية التوصيل المجاني<input id="cfgFreeWil" value="بدبد"></label>
+          <label>حد الشحن المجاني<input id="cfgFreeMin" type="number" min="1" value="10"></label>
+          <label>رسوم التوصيل (ر.ع)<input id="cfgDlv" type="number" step="0.050" min="0" value="2"></label>
+        </div>
+        <label>شريط الإعلانات<input id="cfgBroadcast" placeholder="إعلان المتجر..."></label>
+        <label>رابط Worker<input id="cfgWorker" dir="ltr"></label>
+        <label>معرّف JSONBin<input id="cfgBin" dir="ltr"></label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink)">
+          <input id="cfgPaused" type="checkbox" style="width:18px;height:18px;accent-color:var(--gold)"> إيقاف استقبال الطلبات مؤقتاً
+        </label>
+        <div class="row">
+          <button class="cta" id="saveSettingsBtn" type="button">💾 حفظ ونشر للسحابة</button>
+          <button class="cta ghost" id="pullCloudBtn" type="button">⬇️ سحب من السحابة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Security -->
+    <div class="sec-panel" id="sec-security" hidden>
+      <div class="card">
+        <h3>🔑 تغيير الرقم السري</h3>
+        <label>الرقم الحالي<input id="curPin" type="password" inputmode="numeric" dir="ltr"></label>
+        <label>الرقم الجديد (4+ أرقام)<input id="newPin" type="password" inputmode="numeric" dir="ltr"></label>
+        <label>تأكيد الرقم الجديد<input id="confPin" type="password" inputmode="numeric" dir="ltr"></label>
+        <button class="cta" id="savePinBtn" type="button">✅ حفظ الرقم السري</button>
+        <button class="cta ghost" id="resetPinBtn" type="button" style="margin-top:8px">↺ استعادة 2041</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Dock -->
+<div class="dock" id="dockBar" hidden>
+  <div class="wrap">
+    <button type="button" class="on" data-sec="orders">📦 الطلبات</button>
+    <button type="button" data-sec="products">🛍️ المنتجات</button>
+    <button type="button" data-sec="reviews">⭐ التقييمات</button>
+    <button type="button" data-sec="settings">⚙️ الإعدادات</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+if("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("load", () => { if(!location.hash) window.scrollTo(0,0); });
+
+if("serviceWorker" in navigator){
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if(refreshing) return; refreshing = true; location.reload();
+  });
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"}).then(reg => {
+      reg.update().catch(()=>{});
+      setInterval(() => reg.update().catch(()=>{}), 60000);
+      if(reg.waiting) reg.waiting.postMessage({type:"SKIP_WAITING"});
+    }).catch(()=>{});
+  });
+}
+
+const DEFAULT_WORKER = "https://snowy-shadow-1a0f.3zzeezb.workers.dev";
+const DEFAULT_BIN = "6b238c7c26847e55ce5f7c81";
+const DEFAULT_PIN = "2041";
+const STATUS_AR = { new:"جديد", confirmed:"مؤكد", processing:"قيد التجهيز", shipped:"خرج للتوصيل", delivered:"تم التسليم", cancelled:"ملغي" };
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digits = v => String(v || "").replace(/\D/g, "");
+
+function toast(m){
+  const d = document.createElement("div"); d.className = "toast"; d.textContent = m;
+  document.body.appendChild(d);
+  setTimeout(() => { d.style.opacity = "0"; setTimeout(() => d.remove(), 260); }, 2300);
+}
+
+let state = {
+  worker: DEFAULT_WORKER,
+  bin: DEFAULT_BIN,
+  pin: DEFAULT_PIN,
+  authed: false,
+  config: { phone:"96895573743", price:1.5, freeMin:10, dlv:2, stock:50, freeWil:"بدبد", paused:false, broadcast:"" },
+  products: [{ id:"prod-oud-cambodi", nameAr:"أعواد العود الكمبودي الهندي", nameEn:"Cambodian-Indian Oud Sticks", price:1.5, stock:50, tag:"أصلي 100% · عود كمبودي", desc:"أعواد بخور طويلة فاخرة بدون فحم.", images:["./oud2.JPEG","./oud3.JPEG","./oud1.JPEG"], active:true }],
+  orders: [],
+  deletedOrders: [],
+  deletedReviews: [],
+  reviews: [],
+  coupons: { "CR7":{ pct:10, labelAr:"خصم خاص", labelEn:"Special discount" } },
+  loyalty: {}
+};
+let draftImages = [];
+
+function mergeOrders(cloudOrders, localOrders){
+  const delSet = new Set(state.deletedOrders || []);
+  const map = new Map();
+  (Array.isArray(cloudOrders) ? cloudOrders : []).forEach(o => {
+    const ref = o && (o.orderNo || o.ref);
+    if(ref && !delSet.has(ref)) map.set(ref, Object.assign({}, o, { orderNo: ref }));
+  });
+  (Array.isArray(localOrders) ? localOrders : []).forEach(o => {
+    const ref = o && (o.orderNo || o.ref);
+    if(ref && !delSet.has(ref)) map.set(ref, Object.assign({}, map.get(ref), o, { orderNo: ref }));
+  });
+  return Array.from(map.values());
+}
+
+function loadLocal(){
+  try{
+    const s = JSON.parse(localStorage.getItem("pf_admin_state") || "null");
+    if(s && typeof s === "object"){
+      state.worker = s.worker || DEFAULT_WORKER;
+      state.bin = s.bin || DEFAULT_BIN;
+      state.pin = String(s.pin || DEFAULT_PIN);
+      state.authed = !!s.authed;
+      if(s.config) state.config = Object.assign({}, state.config, s.config);
+      if(Array.isArray(s.products) && s.products.length) state.products = s.products;
+      if(Array.isArray(s.orders)) state.orders = s.orders;
+      if(Array.isArray(s.deletedOrders)) state.deletedOrders = s.deletedOrders;
+      if(Array.isArray(s.deletedReviews)) state.deletedReviews = s.deletedReviews;
+      if(Array.isArray(s.reviews)) state.reviews = s.reviews;
+      if(s.coupons) state.coupons = s.coupons;
+      if(s.loyalty) state.loyalty = s.loyalty;
+    }
+    const localOrders = JSON.parse(localStorage.getItem("pf_orders") || "[]");
+    state.orders = mergeOrders(state.orders, localOrders);
+  }catch(e){}
+}
+
+function saveLocal(){
+  try{
+    localStorage.setItem("pf_admin_state", JSON.stringify(state));
+    // Keep pf_orders in sync with deletedOrders & status updates
+    const delSet = new Set(state.deletedOrders || []);
+    const syncedOrders = (state.orders || []).filter(o => !delSet.has(o.orderNo || o.ref));
+    localStorage.setItem("pf_orders", JSON.stringify(syncedOrders));
+  }catch(e){}
+}
+
+function showApp(){
+  $("#authCard").hidden = !!state.authed;
+  $("#adminApp").hidden = !state.authed;
+  $("#dockBar").hidden = !state.authed;
+  $("#logoutBtn").hidden = !state.authed;
+  if(state.authed){
+    fillSettings();
+    renderOrders();
+    renderDraftThumbs();
+    renderProducts();
+    renderReviews();
+    renderLoyalty();
+    renderCoupons();
+    updateKPIs();
+  }
+}
+
+function updateKPIs(){
+  const newCount = state.orders.filter(o => (o.status || "new") === "new").length;
+  $("#kOrders").textContent = String(state.orders.length);
+  $("#kProducts").textContent = String(state.products.length);
+  $("#kReviews").textContent = String(state.reviews.length);
+  const nb = $("#newOrdBadge");
+  if(nb){ nb.hidden = newCount === 0; nb.textContent = newCount > 9 ? "9+" : String(newCount); }
+}
+
+function switchSec(sec){
+  $$("#tabsBar .ntab").forEach(b => b.classList.toggle("on", b.dataset.sec === sec));
+  $$("#dockBar button").forEach(b => b.classList.toggle("on", b.dataset.sec === sec));
+  $$(".sec-panel").forEach(p => p.hidden = true);
+  const el = $("#sec-" + sec);
+  if(el) el.hidden = false;
+}
+$("#tabsBar").addEventListener("click", e => { const b = e.target.closest("[data-sec]"); if(b) switchSec(b.dataset.sec); });
+$("#dockBar").addEventListener("click", e => { const b = e.target.closest("[data-sec]"); if(b) switchSec(b.dataset.sec); });
+
+/* Orders */
+function renderOrders(){
+  const fl = $("#ordFilter").value || "all";
+  const delSet = new Set(state.deletedOrders || []);
+  const list = state.orders.filter(o => {
+    const ref = o.orderNo || o.ref || "";
+    if(delSet.has(ref)) return false;
+    return fl === "all" || (o.status || "new") === fl;
+  }).slice().reverse();
+  const box = $("#ordersList");
+  if(!list.length){ box.innerHTML = `<p style="color:var(--mute);text-align:center">لا توجد طلبات مطابقة.</p>`; return; }
+  box.innerHTML = list.map(o => {
+    const ref = o.orderNo || o.ref || "";
+    const st = o.status || "new";
+    return `<div class="item">
+      <div class="row" style="justify-content:space-between">
+        <b>${esc(ref)}</b>
+        <span class="tag ${st==="cancelled"?"bad":"ok"}">${STATUS_AR[st] || st}</span>
+      </div>
+      <div style="font-size:13px;margin-top:4px">${esc(o.name || "-")} · ${esc(o.phone || "-")} · ${esc(o.city || "-")}</div>
+      <div style="font-size:12px;color:var(--mute)">الكمية: ${Number(o.qty||1)} · الإجمالي: ${Number(o.total||0).toFixed(3)} ر.ع</div>
+      <div class="row" style="margin-top:8px">
+        ${st==="new" ? `<button class="cta ok sm" type="button" data-conf="${esc(ref)}">✅ قبول وتأكيد</button>` : ""}
+        <select class="st-sel" data-stref="${esc(ref)}">
+          ${Object.entries(STATUS_AR).map(([k,v]) => `<option value="${k}" ${st===k?"selected":""}>${v}</option>`).join("")}
+        </select>
+        <button class="cta bad sm" type="button" data-delord="${esc(ref)}">🗑️ حذف</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+$("#ordFilter").onchange = renderOrders;
+
+$("#ordersList").addEventListener("change", async e => {
+  const sel = e.target.closest("[data-stref]"); if(!sel) return;
+  const ref = sel.dataset.stref;
+  const o = state.orders.find(x => (x.orderNo || x.ref) === ref);
+  if(o){
+    o.status = sel.value;
+    saveLocal(); renderOrders(); updateKPIs();
+    fetch(`${state.worker}/update-status`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ ref, status: sel.value }) }).catch(()=>{});
+    toast("تم تحديث حالة الطلب ✅");
+  }
+});
+
+$("#ordersList").addEventListener("click", async e => {
+  const cf = e.target.closest("[data-conf]");
+  if(cf){
+    const ref = cf.dataset.conf;
+    const o = state.orders.find(x => (x.orderNo || x.ref) === ref);
+    if(o){
+      o.status = "confirmed";
+      const ph = digits(o.phone || "").slice(-8);
+      if(ph.length === 8) state.loyalty[ph] = Math.min(8, Number(state.loyalty[ph] || 0) + 1);
+      saveLocal(); renderOrders(); renderLoyalty(); updateKPIs();
+      fetch(`${state.worker}/update-status`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ ref, status:"confirmed" }) }).catch(()=>{});
+      toast("✅ تم تأكيد الطلب وإضافة ختم ولاء");
+    }
+    return;
+  }
+  const dl = e.target.closest("[data-delord]");
+  if(dl){
+    const ref = dl.dataset.delord;
+    if(!state.deletedOrders.includes(ref)) state.deletedOrders.push(ref);
+    state.orders = state.orders.filter(x => (x.orderNo || x.ref) !== ref);
+    saveLocal(); renderOrders(); updateKPIs();
+    fetch(`${state.worker}/delete-order`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ ref }) }).catch(()=>{});
+    toast("تم حذف الطلب نهائياً ✅");
+  }
+});
+
+/* Products & Images */
+function compressImage(file, maxW = 900, q = 0.72){
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const sc = Math.min(1, maxW / img.width);
+        const c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.width * sc));
+        c.height = Math.max(1, Math.round(img.height * sc));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL("image/jpeg", q));
+      };
+      img.onerror = rej; img.src = ev.target.result;
+    };
+    r.onerror = rej; r.readAsDataURL(file);
+  });
+}
+function renderDraftThumbs(){
+  const box = $("#pThumbs");
+  box.innerHTML = draftImages.length ? draftImages.map((src,i) => `<div class="thumb"><img src="${esc(src)}" alt=""><button type="button" data-rm="${i}">✕</button></div>`).join("") : `<small style="color:var(--mute)">لا توجد صور مرفقة</small>`;
+}
+$("#pFiles").onchange = async e => {
+  for(const f of Array.from(e.target.files || [])){
+    try{ draftImages.push(await compressImage(f)); }catch(err){ toast("تعذّر قراءة الصورة"); }
+  }
+  e.target.value = ""; renderDraftThumbs();
+};
+$("#pAddUrl").onclick = () => {
+  const u = ($("#pUrl").value || "").trim();
+  if(!u) return toast("أدخل رابط الصورة");
+  draftImages.push(u); $("#pUrl").value = ""; renderDraftThumbs();
+};
+$("#pThumbs").addEventListener("click", e => {
+  const b = e.target.closest("[data-rm]"); if(!b) return;
+  draftImages.splice(+b.dataset.rm, 1); renderDraftThumbs();
+});
+function resetProdForm(){
+  $("#editProdId").value = ""; $("#prodTitle").textContent = "➕ إضافة منتج جديد";
+  $("#pNameAr").value = ""; $("#pNameEn").value = ""; $("#pPrice").value = "1.500"; $("#pStock").value = "50";
+  $("#pTag").value = "أصلي 100% · عود كمبودي"; $("#pDesc").value = ""; $("#pActive").checked = true;
+  draftImages = []; $("#cancelEditBtn").hidden = true; renderDraftThumbs();
+}
+$("#saveProdBtn").onclick = () => {
+  const nameAr = ($("#pNameAr").value || "").trim();
+  if(!nameAr) return toast("أدخل اسم المنتج");
+  const id = $("#editProdId").value || ("prod-" + Date.now());
+  const prod = {
+    id, nameAr, nameEn: ($("#pNameEn").value || nameAr).trim(),
+    price: Number($("#pPrice").value || 0), stock: Math.max(0, parseInt($("#pStock").value || "0", 10)),
+    tag: ($("#pTag").value || "").trim(), desc: ($("#pDesc").value || "").trim(),
+    images: draftImages.length ? draftImages.slice() : ["./oud2.JPEG"], active: $("#pActive").checked
+  };
+  const i = state.products.findIndex(x => x.id === id);
+  if(i >= 0) state.products[i] = prod; else state.products.unshift(prod);
+  const first = state.products.find(x => x.active) || prod;
+  state.config.price = Number(first.price || state.config.price);
+  state.config.stock = Number(first.stock || state.config.stock);
+  saveLocal(); resetProdForm(); renderProducts(); updateKPIs(); toast("تم حفظ المنتج ✅");
+};
+$("#cancelEditBtn").onclick = resetProdForm;
+function renderProducts(){
+  const box = $("#productsList");
+  box.innerHTML = state.products.length ? state.products.map(p => `<div class="item prod-row">
+    <img src="${esc((p.images && p.images[0]) || "./oud2.JPEG")}" alt="">
+    <div>
+      <b>${esc(p.nameAr)}</b>
+      <div class="tags">
+        <span class="tag">${Number(p.price).toFixed(3)} ر.ع</span>
+        <span class="tag">المخزون: ${Number(p.stock||0)}</span>
+        <span class="tag ${p.active?"ok":"bad"}">${p.active?"نشط":"متوقف"}</span>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="pill" type="button" data-editp="${esc(p.id)}">✏️ تعديل</button>
+        <button class="pill" type="button" data-delp="${esc(p.id)}" style="border-color:var(--bad);color:var(--bad)">🗑️ حذف</button>
+      </div>
+    </div>
+  </div>`).join("") : `<p style="color:var(--mute);text-align:center">لا توجد منتجات.</p>`;
+}
+$("#productsList").addEventListener("click", e => {
+  const ed = e.target.closest("[data-editp]");
+  if(ed){
+    const p = state.products.find(x => x.id === ed.dataset.editp); if(!p) return;
+    $("#editProdId").value = p.id; $("#prodTitle").textContent = "✏️ تعديل: " + p.nameAr;
+    $("#pNameAr").value = p.nameAr; $("#pNameEn").value = p.nameEn || ""; $("#pPrice").value = p.price; $("#pStock").value = p.stock;
+    $("#pTag").value = p.tag || ""; $("#pDesc").value = p.desc || ""; $("#pActive").checked = !!p.active;
+    draftImages = (p.images || []).slice(); $("#cancelEditBtn").hidden = false; renderDraftThumbs();
+    window.scrollTo({top:0,behavior:"smooth"}); return;
+  }
+  const dl = e.target.closest("[data-delp]");
+  if(dl){ state.products = state.products.filter(x => x.id !== dl.dataset.delp); saveLocal(); renderProducts(); updateKPIs(); toast("تم حذف المنتج ✅"); }
+});
+
+/* Reviews */
+$("#addReviewBtn").onclick = () => {
+  const name = ($("#rvAddName").value || "").trim(), text = ($("#rvAddText").value || "").trim();
+  if(!name || !text) return toast("أدخل الاسم والتقييم");
+  state.reviews.unshift({ name, stars: Number($("#rvAddStars").value || 5), text, buyer: true, ts: Date.now() });
+  $("#rvAddName").value = ""; $("#rvAddText").value = "";
+  saveLocal(); renderReviews(); updateKPIs(); toast("تمت إضافة التقييم ✅");
+};
+function renderReviews(){
+  const box = $("#reviewsList");
+  const delRv = new Set(state.deletedReviews || []);
+  const vis = state.reviews.filter(r => !delRv.has(String(r.ts || "") + "|" + String(r.name || "")));
+  box.innerHTML = vis.length ? vis.map((r,i) => `<div class="item">
+    <div class="row" style="justify-content:space-between"><b>${esc(r.name)} ${r.buyer?"🎖️":""}</b><span class="tag">${"★".repeat(r.stars||5)}</span></div>
+    <p style="font-size:13px;color:var(--mute);margin-top:4px">${esc(r.text)}</p>
+    <div class="row" style="margin-top:8px">
+      <button class="pill" type="button" data-togglev="${i}">${r.buyer?"إزالة شارة مشتري":"شارة مشتري"}</button>
+      <button class="pill" type="button" data-delrv="${esc(String(r.ts||"")+"|"+String(r.name||""))}" style="border-color:var(--bad);color:var(--bad)">حذف</button>
+    </div>
+  </div>`).join("") : `<p style="color:var(--mute);text-align:center">لا توجد تقييمات.</p>`;
+}
+$("#reviewsList").addEventListener("click", e => {
+  const tv = e.target.closest("[data-togglev]");
+  if(tv){ const r = state.reviews[+tv.dataset.togglev]; if(r){ r.buyer = !r.buyer; saveLocal(); renderReviews(); } return; }
+  const dl = e.target.closest("[data-delrv]");
+  if(dl){
+    const key = dl.dataset.delrv;
+    if(!state.deletedReviews.includes(key)) state.deletedReviews.push(key);
+    state.reviews = state.reviews.filter(r => (String(r.ts||"")+"|"+String(r.name||"")) !== key);
+    saveLocal(); renderReviews(); updateKPIs();
+    fetch(`${state.worker}/delete-review`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ key }) }).catch(()=>{});
+    toast("تم حذف التقييم نهائياً ✅");
+  }
+});
+
+/* Loyalty */
+$("#saveLoyaltyBtn").onclick = () => {
+  const ph = digits($("#lyPhone").value).slice(-8);
+  const st = Math.min(8, Math.max(0, parseInt($("#lyStamps").value || "0", 10)));
+  if(ph.length < 8) return toast("أدخل رقم هاتف من 8 أرقام");
+  state.loyalty[ph] = st; $("#lyPhone").value = "";
+  saveLocal(); renderLoyalty(); toast("تم حفظ الأختام ✅");
+};
+function renderLoyalty(){
+  const entries = Object.entries(state.loyalty || {});
+  $("#loyaltyList").innerHTML = entries.length ? entries.map(([ph,st]) => `<div class="item row" style="justify-content:space-between">
+    <b>${esc(ph)} · ${Number(st)} / 7</b>
+    <button class="pill" type="button" data-dely="${esc(ph)}" style="border-color:var(--bad);color:var(--bad)">حذف</button>
+  </div>`).join("") : `<p style="color:var(--mute);text-align:center">لا توجد أختام مسجلة.</p>`;
+}
+$("#loyaltyList").addEventListener("click", e => {
+  const b = e.target.closest("[data-dely]"); if(!b) return;
+  delete state.loyalty[b.dataset.dely]; saveLocal(); renderLoyalty();
+});
+
+/* Coupons */
+$("#addCouponBtn").onclick = () => {
+  const code = ($("#cpCode").value || "").trim().toUpperCase();
+  const pct = Math.min(90, Math.max(1, Number($("#cpPct").value || 10)));
+  if(!code) return toast("أدخل رمز الكوبون");
+  state.coupons[code] = { pct, labelAr:"خصم خاص", labelEn:"Special discount" };
+  $("#cpCode").value = ""; saveLocal(); renderCoupons(); toast("تم حفظ الكوبون ✅");
+};
+function renderCoupons(){
+  const entries = Object.entries(state.coupons || {});
+  $("#couponsList").innerHTML = entries.length ? entries.map(([code,info]) => `<div class="item row" style="justify-content:space-between">
+    <b>${esc(code)} · خصم ${esc(info.pct)}%</b>
+    <button class="pill" type="button" data-delcp="${esc(code)}" style="border-color:var(--bad);color:var(--bad)">حذف</button>
+  </div>`).join("") : `<p style="color:var(--mute);text-align:center">لا توجد كوبونات.</p>`;
+}
+$("#couponsList").addEventListener("click", e => {
+  const b = e.target.closest("[data-delcp]"); if(!b) return;
+  delete state.coupons[b.dataset.delcp]; saveLocal(); renderCoupons();
+});
+
+/* Settings & Cloud Sync (Orders + Reviews + Products + Coupons + Loyalty) */
+function fillSettings(){
+  $("#cfgPhone").value = state.config.phone || "96895573743";
+  $("#cfgFreeWil").value = state.config.freeWil || "بدبد";
+  $("#cfgFreeMin").value = state.config.freeMin ?? 10;
+  $("#cfgDlv").value = state.config.dlv ?? 2;
+  $("#cfgBroadcast").value = state.config.broadcast || "";
+  $("#cfgWorker").value = state.worker || DEFAULT_WORKER;
+  $("#cfgBin").value = state.bin || DEFAULT_BIN;
+  $("#cfgPaused").checked = !!state.config.paused;
+}
+
+async function pullCloud(silent = false){
+  let pulled = false;
+  // 1) Try Worker /orders endpoint first so incoming orders always reach admin
+  try{
+    const wr = await fetch(`${state.worker}/orders`, { cache:"no-store" });
+    if(wr.ok){
+      const wj = await wr.json();
+      const wOrders = Array.isArray(wj) ? wj : (Array.isArray(wj.orders) ? wj.orders : []);
+      if(wOrders.length){
+        state.orders = mergeOrders(wOrders, state.orders);
+        pulled = true;
+      }
+    }
+  }catch(e){}
+
+  // 2) Pull public JSONBin snapshot
+  try{
+    const r = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(state.bin)}/latest`, {cache:"no-store"});
+    if(r.ok){
+      const j = await r.json(); const rec = (j && j.record) ? j.record : j;
+      if(rec.config) state.config = Object.assign({}, state.config, rec.config);
+      if(Array.isArray(rec.products) && rec.products.length) state.products = rec.products;
+      if(Array.isArray(rec.orders) && rec.orders.length) state.orders = mergeOrders(rec.orders, state.orders);
+      if(Array.isArray(rec.reviews) && rec.reviews.length){
+        const delRv = new Set(state.deletedReviews || []);
+        state.reviews = rec.reviews.filter(rv => !delRv.has(String(rv.ts||"")+"|"+String(rv.name||"")));
+      }
+      if(rec.coupons) state.coupons = rec.coupons;
+      if(rec.loyalty) state.loyalty = rec.loyalty;
+      pulled = true;
+    }
+  }catch(e){}
+
+  saveLocal();
+  if(state.authed) showApp();
+  if(!silent) toast(pulled ? "تمت المزامنة ✅" : "تعذّر السحب من السحابة");
+}
+
+async function pushCloud(){
+  state.config.phone = digits($("#cfgPhone").value) || "96895573743";
+  state.config.freeWil = ($("#cfgFreeWil").value || "بدبد").trim();
+  state.config.freeMin = Math.max(1, parseInt($("#cfgFreeMin").value || "10", 10));
+  state.config.dlv = Math.max(0, Number($("#cfgDlv").value || 0));
+  state.config.broadcast = ($("#cfgBroadcast").value || "").trim();
+  state.config.paused = !!$("#cfgPaused").checked;
+  state.worker = ($("#cfgWorker").value || DEFAULT_WORKER).trim().replace(/\/+$/, "");
+  state.bin = ($("#cfgBin").value || DEFAULT_BIN).trim();
+  saveLocal();
+  try{
+    const r = await fetch(`${state.worker}/admin-sync`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        config:Object.assign({}, state.config, {couponsJ:JSON.stringify(state.coupons||{})}),
+        products:state.products, orders:state.orders, deletedOrders:state.deletedOrders,
+        coupons:state.coupons, loyalty:state.loyalty, reviews:state.reviews
+      })
+    });
+    if(r.ok){ toast("تم النشر للسحابة ✅"); return; }
+  }catch(e){}
+  try{ localStorage.setItem("pf_cfg_cache", JSON.stringify(Object.assign({}, state.config, {coupons:state.coupons}))); }catch(e){}
+  toast("تم الحفظ محلياً ✅");
+}
+
+$("#saveSettingsBtn").onclick = pushCloud;
+$("#publishCatalogBtn").onclick = pushCloud;
+$("#pullCloudBtn").onclick = () => pullCloud(false);
+$("#syncTopBtn").onclick = () => state.authed ? pullCloud(false) : $("#pinInput").focus();
+
+/* PIN Management */
+$("#savePinBtn").onclick = () => {
+  const cur = ($("#curPin").value || "").trim(), nw = ($("#newPin").value || "").trim(), cf = ($("#confPin").value || "").trim();
+  if(cur !== String(state.pin || DEFAULT_PIN)) return toast("الرقم الحالي غير صحيح");
+  if(nw.length < 4) return toast("الرقم الجديد 4 أرقام أو أكثر");
+  if(nw !== cf) return toast("الرقمان غير متطابقين");
+  state.pin = nw; $("#curPin").value = $("#newPin").value = $("#confPin").value = "";
+  saveLocal(); toast("تم تغيير الرقم السري ✅");
+};
+$("#resetPinBtn").onclick = () => { state.pin = DEFAULT_PIN; saveLocal(); toast("تمت استعادة 2041 ✅"); };
+
+/* Auth & Theme */
+function login(){
+  const p = ($("#pinInput").value || "").trim();
+  if(p !== String(state.pin || DEFAULT_PIN)){ $("#authErr").hidden = false; $("#authErr").textContent = "❌ الرقم السري غير صحيح"; return; }
+  $("#authErr").hidden = true; state.authed = true; $("#pinInput").value = "";
+  saveLocal(); showApp(); pullCloud(true);
+}
+$("#loginBtn").onclick = login;
+$("#pinInput").addEventListener("keydown", e => { if(e.key === "Enter") login(); });
+$("#logoutBtn").onclick = () => { state.authed = false; saveLocal(); showApp(); };
+$("#themeBtn").onclick = () => {
+  const cur = document.documentElement.dataset.theme;
+  document.documentElement.dataset.theme = cur === "light" ? "dark" : "light";
+};
+
+loadLocal();
+showApp();
+setInterval(() => { if(!document.hidden && state.authed) pullCloud(true); }, 12000);
+</script>
+</body>
+</html>
