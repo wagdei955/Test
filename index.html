@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prime Oud — عود ومنتجات إلكترونية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#0d0806;--card:#1a110b;--card2:#24160e;--line:#332216;--line2:#4e3623;
+  --ink:#f2e8d5;--mute:#a89478;--gold:#c9963f;--gold2:#e8c07a;--gold3:#f5d9a0;
+  --ok:#8fae6a;--bad:#d9806a;--r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Tajawal,Tahoma,sans-serif;min-height:100vh;padding-bottom:60px}
+h1,h2,h3{font-family:Amiri,serif}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:960px;margin:0 auto;padding:14px}
+
+/* الشريط العلوي مع زر الثلاث شرطات (☰) */
+.header{position:sticky;top:0;z-index:30;background:rgba(13,8,6,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 14px}
+.header .inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.menu-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--gold2);font-size:20px;cursor:pointer;display:grid;place-items:center;flex:none}
+.brand{font-family:Amiri,serif;font-size:22px;color:var(--gold2);font-weight:700;display:flex;align-items:center;gap:6px}
+.theme-dot{width:38px;height:38px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--gold2);font-size:17px;cursor:pointer;display:grid;place-items:center}
+
+/* القائمة الجانبية (Slide-out Drawer) */
+.drawer-back{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.62);backdrop-filter:blur(3px)}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(300px,84vw);background:var(--card);border-left:1px solid var(--line2);padding:18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:-12px 0 36px rgba(0,0,0,.55)}
+.drawer h2{color:var(--gold3);font-size:22px;margin-bottom:4px}
+.cat-link{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;text-align:right;transition:.2s}
+.cat-link:hover,.cat-link.active{border-color:var(--gold);background:rgba(201,150,63,.16);color:var(--gold3)}
+.cat-link small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.drawer-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+
+/* شريط القسم الحالي */
+.cat-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 14px;flex-wrap:wrap}
+.cat-bar h1{font-size:26px;color:var(--gold3)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{padding:6px 14px;border-radius:20px;border:1px solid var(--line2);background:var(--card2);color:var(--mute);font-size:13px;font-weight:700;cursor:pointer}
+.pill.active{background:var(--gold);color:#0d0806;border-color:var(--gold)}
+
+/* شبكة المنتجات */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{border-color:var(--line2)}
+.card-img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#090503;display:block}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700;width:fit-content}
+.badge.oud{background:rgba(201,150,63,.16);color:var(--gold2)}
+.badge.digi{background:rgba(143,174,106,.18);color:var(--ok)}
+.card-title{font-family:Amiri,serif;font-size:20px;color:var(--gold3)}
+.card-desc{font-size:13px;color:var(--mute);flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+.price{font-size:18px;font-weight:700;color:var(--gold2)}
+.btn{background:var(--gold);color:#0d0806;border:0;border-radius:30px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:14px}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:none;border:1px solid var(--line2);color:var(--gold2)}
+
+/* نافذة الطلب */
+.modal-back{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:14px}
+.modal{background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:18px;max-width:440px;width:100%;max-height:92vh;overflow:auto}
+.modal h2{color:var(--gold3);font-size:22px;margin-bottom:10px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute);margin-bottom:10px}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;color:var(--ink)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0d0806;padding:9px 18px;border-radius:30px;font-weight:700;z-index:95;font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="inner">
+    <button type="button" class="menu-btn" id="openMenu" aria-label="الأقسام">☰</button>
+    <div class="brand">👑 Prime Oud</div>
+    <button type="button" class="theme-dot" id="cycleTheme" title="تبديل الثيم">🎨</button>
+  </div>
+</header>
+
+<!-- القائمة الجانبية للأقسام -->
+<div class="drawer-back" id="drawerBack" hidden></div>
+<aside class="drawer" id="drawer" hidden>
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <h2>أقسام المتجر</h2>
+    <button type="button" class="btn ghost" id="closeMenu" style="padding:4px 10px">×</button>
+  </div>
+  <button type="button" class="cat-link active" data-cat="oud">
+    <span style="font-size:22px">🌿</span>
+    <div>قسم العود<small>أعواد العود الهندي والكمبودي والعطور</small></div>
+  </button>
+  <button type="button" class="cat-link" data-cat="digital">
+    <span style="font-size:22px">💻</span>
+    <div>قسم المنتجات الإلكترونية<small>حسابات بلايستيشن، نتفليكس، واشتراكات</small></div>
+  </button>
+  <button type="button" class="cat-link" data-cat="all">
+    <span style="font-size:22px">🛍️</span>
+    <div>عرض كل الأقسام<small>تصفح جميع منتجات المتجر معاً</small></div>
+  </button>
+  <div class="drawer-foot">
+    جميع المنتجات متزامنة سحابياً ومقسمة تلقائياً لمنع أي تداخل.
+  </div>
+</aside>
+
+<main class="wrap">
+  <div class="cat-bar">
+    <h1 id="sectionTitle">🌿 قسم العود</h1>
+    <div class="pills">
+      <button type="button" class="pill active" data-cat="oud">🌿 العود</button>
+      <button type="button" class="pill" data-cat="digital">💻 الإلكترونيات</button>
+      <button type="button" class="pill" data-cat="all">الكل</button>
+    </div>
+  </div>
+
+  <div class="grid" id="prodGrid">
+    <p style="color:var(--mute)">جارٍ تحميل المنتجات...</p>
+  </div>
+</main>
+
+<!-- نافذة إتمام الطلب -->
+<div class="modal-back" id="orderModal" hidden>
+  <div class="modal">
+    <h2 id="ordTitle">إتمام الطلب</h2>
+    <form id="orderForm">
+      <input type="hidden" id="oProdId">
+      <label>الاسم الكامل *<input id="oName" required placeholder="أدخل اسمك"></label>
+      <label>رقم الهاتف (واتساب) *<input id="oPhone" type="tel" required placeholder="9XXXXXXX"></label>
+      <div id="addrWrap">
+        <label>الولاية / المدينة *<input id="oCity" placeholder="مسقط، السيب، نزوى..."></label>
+        <label>العنوان التفصيلي<input id="oAddr" placeholder="المنطقة / الشارع"></label>
+      </div>
+      <label>الكمية<input id="oQty" type="number" min="1" value="1"></label>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button type="submit" class="btn" id="ordSubmit" style="flex:1">تأكيد وإرسال الطلب</button>
+        <button type="button" class="btn ghost" id="ordCancel">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const STORE_CFG = {
+  binId: "6b283b1226847e55ce66f9d3",
+  workerUrl: "https://snowy-shadow-1a0f.3zzeezb.workers.dev"
+};
+
+const THEMES = [
+  { id:"ivory",    bg:"#0d0806", card:"#1a110b", card2:"#24160e", line:"#332216", line2:"#4e3623", ink:"#f2e8d5", mute:"#a89478", gold:"#c9963f", gold2:"#e8c07a", gold3:"#f5d9a0" },
+  { id:"obsidian", bg:"#090a0d", card:"#13161c", card2:"#1b2029", line:"#272d38", line2:"#3d4656", ink:"#eef1f6", mute:"#9aa5b4", gold:"#d4af37", gold2:"#f0d06b", gold3:"#fff0b8" },
+  { id:"organic",  bg:"#09100c", card:"#111e16", card2:"#182a1f", line:"#233b2c", line2:"#365843", ink:"#e9f2ec", mute:"#98b0a1", gold:"#8fae6a", gold2:"#b6d490", gold3:"#dcf0c2" },
+  { id:"heritage", bg:"#120907", card:"#21110d", card2:"#2e1812", line:"#44241c", line2:"#63362a", ink:"#f7eae3", mute:"#bfa194", gold:"#c97a4b", gold2:"#e6a173", gold3:"#ffd1b0" }
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let PRODUCTS = [];
+let ACTIVE_CAT = "oud";
+let ACTIVE_PROD = null;
+let THEME_IDX = Number(localStorage.getItem("pf_theme_idx") || 0) % THEMES.length;
+
+function applyTheme(i){
+  const t = THEMES[i % THEMES.length];
+  const r = document.documentElement.style;
+  Object.entries(t).forEach(([k,v]) => { if (k !== "id") r.setProperty(`--${k}`, v); });
+  localStorage.setItem("pf_theme_idx", String(i % THEMES.length));
+}
+applyTheme(THEME_IDX);
+$("#cycleTheme").onclick = () => { THEME_IDX = (THEME_IDX + 1) % THEMES.length; applyTheme(THEME_IDX); };
+
+function toast(m){
+  const d = document.createElement("div");
+  d.className = "toast"; d.textContent = m;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 2500);
+}
+
+/* فتح وإغلاق القائمة الجانبية (☰) */
+function openDrawer(){ $("#drawerBack").hidden = false; $("#drawer").hidden = false; }
+function closeDrawer(){ $("#drawerBack").hidden = true; $("#drawer").hidden = true; }
+$("#openMenu").onclick = openDrawer;
+$("#closeMenu").onclick = closeDrawer;
+$("#drawerBack").onclick = closeDrawer;
+
+function setCategory(cat){
+  ACTIVE_CAT = cat;
+  const titles = {
+    oud: "🌿 قسم العود",
+    digital: "💻 قسم المنتجات الإلكترونية",
+    all: "🛍️ جميع الأقسام"
+  };
+  $("#sectionTitle").textContent = titles[cat] || titles.oud;
+  document.querySelectorAll("[data-cat]").forEach(el => {
+    el.classList.toggle("active", el.dataset.cat === cat);
+  });
+  closeDrawer();
+  renderGrid();
+}
+document.querySelectorAll("[data-cat]").forEach(el => {
+  el.onclick = () => setCategory(el.dataset.cat);
+});
+
+async function loadProducts(){
+  try {
+    const r = await fetch(`https://api.jsonbin.io/v3/b/${STORE_CFG.binId}/latest?meta=false`, { cache: "no-store" });
+    const d = await r.json();
+    const list = Array.isArray(d && d.products) ? d.products : [];
+    PRODUCTS = list.filter(p => p.active !== false);
+    renderGrid();
+  } catch (e) {
+    $("#prodGrid").innerHTML = `<p style="color:var(--bad)">تعذّر تحميل المنتجات حالياً.</p>`;
+  }
+}
+
+function renderGrid(){
+  const list = ACTIVE_CAT === "all"
+    ? PRODUCTS
+    : PRODUCTS.filter(p => {
+        const c = (p.category === "digital" || p.type === "digital") ? "digital" : "oud";
+        return c === ACTIVE_CAT;
+      });
+  const grid = $("#prodGrid");
+  if (!list.length) {
+    grid.innerHTML = `<p style="color:var(--mute)">لا توجد منتجات في هذا القسم حالياً.</p>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const isDigi = (p.category === "digital" || p.type === "digital");
+    const img = (Array.isArray(p.images) && p.images[0]) ? p.images[0] : (p.image || "./oud2.JPEG");
+    return `<article class="card">
+      <img class="card-img" src="${esc(img)}" alt="${esc(p.name)}">
+      <div class="card-body">
+        <span class="badge ${isDigi ? "digi" : "oud"}">${esc(p.badge || (isDigi ? "💻 منتج إلكتروني" : "🌿 عود فاخر"))}</span>
+        <h3 class="card-title">${esc(p.name)}</h3>
+        <p class="card-desc">${esc(p.desc || "")}</p>
+        <div class="card-foot">
+          <span class="price">${Number(p.price || 0).toFixed(3)} ر.ع</span>
+          <button type="button" class="btn" onclick="openOrder('${esc(p.id)}')">اطلب الآن</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+window.openOrder = id => {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  ACTIVE_PROD = p;
+  const isDigi = (p.category === "digital" || p.type === "digital");
+  $("#oProdId").value = p.id;
+  $("#ordTitle").textContent = "طلب: " + p.name;
+  $("#addrWrap").hidden = isDigi;
+  $("#orderModal").hidden = false;
+};
+$("#ordCancel").onclick = () => { $("#orderModal").hidden = true; };
+
+$("#orderForm").onsubmit = async e => {
+  e.preventDefault();
+  if (!ACTIVE_PROD) return;
+  const qty = Math.max(1, Number($("#oQty").value || 1));
+  const total = Number(ACTIVE_PROD.price || 0) * qty;
+  const payload = {
+    orderNo: "PO-" + Date.now().toString(36).toUpperCase(),
+    productId: ACTIVE_PROD.id,
+    productName: ACTIVE_PROD.name,
+    category: (ACTIVE_PROD.category === "digital" || ACTIVE_PROD.type === "digital") ? "digital" : "oud",
+    name: $("#oName").value.trim(),
+    phone: $("#oPhone").value.trim(),
+    city: $("#oCity").value.trim(),
+    addr: $("#oAddr").value.trim(),
+    qty,
+    total,
+    pay: "COD"
+  };
+  const btn = $("#ordSubmit");
+  btn.disabled = true; btn.textContent = "جارٍ الإرسال...";
+  try {
+    await fetch(`${STORE_CFG.workerUrl}/new-order`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    $("#orderModal").hidden = true;
+    $("#orderForm").reset();
+    toast("✅ تم استلام طلبك بنجاح: " + payload.orderNo);
+  } catch (err) {
+    toast("⚠️ تعذّر إرسال الطلب، حاول مجدداً.");
+  }
+  btn.disabled = false; btn.textContent = "تأكيد وإرسال الطلب";
+};
+
+loadProducts();
+</script>
+</body>
+</html>
